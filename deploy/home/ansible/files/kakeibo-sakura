@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""さくらのAIのトークンを入れ、家計簿が使う機能に答えるかを確かめる。
+
+    kakeibo-sakura --set-token   トークンを入れて確認し、家計簿に反映する
+    kakeibo-sakura               今の設定で確認だけを行う
+
+確認では架空の明細だけを送る。無料枠を最大4リクエスト使う。
+"""
+
+import argparse
+import getpass
+import json
+import os
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ENV_FILE = Path(os.environ.get("KAKEIBO_ENV", "/opt/kakeibo/.env"))
+SCHEMA = {
+    "type": "object",
+    "properties": {"category": {"type": "string", "enum": ["食費", "交通費"]}},
+    "required": ["category"],
+    "additionalProperties": False,
+}
+CLASSIFY = '「架空スーパー 1,200円」の分類を {"category": "食費" または "交通費"} のJSONだけで答えてください。'
+
+
+class ApiError(Exception):
+    pass
+
+
+def read_env():
+    pairs = (line.split("=", 1) for line in ENV_FILE.read_text().splitlines() if "=" in line and line[0] != "#")
+    return dict(pairs)
+
+
+def write_env(changes):
+    kept = [line for line in ENV_FILE.read_text().splitlines() if line.split("=", 1)[0] not in changes]
+    new = ENV_FILE.with_name(".env.new")
+    new.unlink(missing_ok=True)
+    with os.fdopen(os.open(new, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as file:
+        file.write("\n".join(kept + [f"{key}={value}" for key, value in changes.items()]) + "\n")
+    new.replace(ENV_FILE)
+
+
+def chat(env, token, prompt, **extra):
+    body = {"model": env["OPENAI_MODEL"], "messages": [{"role": "user", "content": prompt}], "max_tokens": 1024, **extra}
+    request = urllib.request.Request(
+        env["OPENAI_URI_BASE"].rstrip("/") + "/chat/completions",
+        data=json.dumps(body).encode(),
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+    )
+    started = time.monotonic()
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            message = json.load(response)["choices"][0]["message"]
+    except urllib.error.HTTPError as error:
+        hint = {401: "トークンが違います", 403: "このトークンでは使えません", 429: "混雑か、無料枠の上限です"}.get(error.code, "")
+        detail = error.read(300).decode(errors="replace").replace(token, "***")
+        raise ApiError(f"HTTP {error.code} {hint} {detail}".strip()) from None
+    except (OSError, ValueError, KeyError, IndexError, TypeError) as error:
+        raise ApiError(f"応答を読めません: {type(error).__name__}") from None
+    return message, time.monotonic() - started
+
+
+def is_category(message):
+    try:
+        return json.loads(message.get("content") or "").get("category") == "食費"
+    except (ValueError, AttributeError):
+        return False
+
+
+def calls_tool(message):
+    try:
+        call = message["tool_calls"][0]["function"]
+        return call["name"] == "get_accounts" and isinstance(json.loads(call["arguments"] or "{}"), dict)
+    except (KeyError, IndexError, TypeError, ValueError):
+        return False
+
+
+def check(env, token):
+    """使える JSON の指定方法を返す。会話かツール呼び出しが使えなければ None。"""
+
+    def attempt(label, passes, prompt, **extra):
+        try:
+            message, seconds = chat(env, token, prompt, **extra)
+        except ApiError as error:
+            print(f"× {label}: {error}")
+            return False
+        ok = passes(message)
+        print(f"{'○' if ok else '×'} {label}: {seconds:.1f}秒" + ("" if ok else "（期待した形の答えではありません）"))
+        return ok
+
+    if not attempt("会話", lambda m: bool(m.get("content")), "「はい」とだけ答えてください。"):
+        return None
+    tool = {
+        "type": "function",
+        "function": {
+            "name": "get_accounts",
+            "description": "口座の一覧と残高を返す",
+            "parameters": {"type": "object", "properties": {}},
+        },
+    }
+    if not attempt("家計簿のデータの呼び出し", calls_tool, "口座の残高を調べてください。", tools=[tool]):
+        return None
+    strict = {"type": "json_schema", "json_schema": {"name": "result", "strict": True, "schema": SCHEMA}}
+    if attempt("自動分類（strict）", is_category, CLASSIFY, response_format=strict):
+        return "strict"
+    if attempt("自動分類（json_object）", is_category, CLASSIFY, response_format={"type": "json_object"}):
+        return "json_object"
+    return "none"
+
+
+def main():
+    parser = argparse.ArgumentParser(description="さくらのAIの設定と確認")
+    parser.add_argument("--set-token", action="store_true", help="トークンを入力して保存する")
+    args = parser.parse_args()
+
+    env = read_env()
+    token = env.get("OPENAI_ACCESS_TOKEN", "")
+    if args.set_token:
+        token = getpass.getpass("さくらのAIのアカウントトークン（画面には出ません）: ").strip()
+    if not token or not token.isascii() or not token.isprintable() or any(c in token for c in " '\"$#\\"):
+        sys.exit("トークンがないか、形式が違います。kakeibo-sakura --set-token で入れてください。")
+
+    mode = check(env, token)
+    if mode is None:
+        sys.exit("使えませんでした。設定は変えていません。")
+    if args.set_token:
+        write_env({"OPENAI_ACCESS_TOKEN": token, "LLM_JSON_MODE": mode})
+        subprocess.run(["/usr/local/sbin/kakeibo-up"], check=True)
+        print(f"保存して反映しました（JSONの指定方法: {mode}）。")
+    elif mode != env.get("LLM_JSON_MODE"):
+        print(f"JSONの指定方法は {mode} が合っています。--set-token で入れ直すと反映されます。")
+
+
+if __name__ == "__main__":
+    main()
