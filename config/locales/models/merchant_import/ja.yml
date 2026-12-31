@@ -1,0 +1,8 @@
+---
+ja:
+  activerecord:
+    errors:
+      models:
+        merchant_import:
+          missing_columns: "必要な列がありません: %{columns}"
+          duplicate_columns: "列名が重複しています: %{columns}"

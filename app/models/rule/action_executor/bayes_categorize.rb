@@ -3,7 +3,7 @@
 # Free, so offered without a provider. Never overrides a lock.
 class Rule::ActionExecutor::BayesCategorize < Rule::ActionExecutor
   def label
-    "Categorize with the classifier (no AI)"
+    translated_label("Categorize with the classifier (no AI)")
   end
 
   def claimed_attributes

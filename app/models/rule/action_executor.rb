@@ -14,7 +14,7 @@ class Rule::ActionExecutor
   end
 
   def label
-    key.humanize
+    translated_label
   end
 
   def type
@@ -134,6 +134,12 @@ class Rule::ActionExecutor
   end
 
   protected
+    # The action's name in the user's language, or the English text where no
+    # translation exists.
+    def translated_label(default = key.humanize)
+      I18n.t("rules.action_executors.#{key}", default: default)
+    end
+
     # Helper method to track modified count during enrichment
     # The block should return true if the resource was modified, false otherwise
     # If the block doesn't return a value, we'll check previous_changes as a fallback

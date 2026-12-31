@@ -1,0 +1,39 @@
+---
+ja:
+  recurring_transactions:
+    allocator:
+      missing_rate: "%{from}から%{to}への為替レートがありません。金額を直接入力してください"
+      unmeasurable: "この入出金には%{currency}に換算できない割り当てがあるため、残額を計算できません。%{date}の為替レートを追加するか、先に既存の支払いを削除してください"
+      over_allocated: "割り当てる%{amount}が、入出金の残額%{capacity} %{currency}を超えています"
+      entry_exhausted: この入出金の全額が、すでにほかの支払いに割り当てられています
+      split_counterpart_allocated: この入出金は分割されていて、もとの支払いかその一部が、すでに請求に割り当てられています
+      already_allocated: この入出金は、すでにこの請求に割り当てられています
+      exceeds_remaining: "%{amount}が、今回の残額%{remaining}を超えています"
+  activerecord:
+    attributes:
+      recurring_transaction:
+        payment_url: 支払いリンク
+        bank_reference: 支払いの照合番号
+        frequency_interval: 繰り返しの間隔
+    errors:
+      models:
+        recurring_transaction:
+          merchant_or_name_required: 支払先か名称のどちらかを入力してください
+          attributes:
+            bank_reference:
+              needs_account_and_expense: は、その口座の支払いと照合するため、口座を指定した支出の請求でのみ使えます
+            payment_url:
+              invalid_scheme: は、http://またはhttps://で始まる正しいアドレスにしてください
+            anchor_date:
+              required_for_intervals: は、2期間以上の間隔で繰り返す場合に必要です
+            bill_type:
+              transfer_shape_mismatch: を振替にできるのは、振替先の口座を設定した場合だけです
+            expected_amount_min:
+              greater_than_max: は、予定の最大金額以下にしてください
+            account:
+              required_for_transfer: は、定期的な振替では必須です
+              wrong_family: は、この家族のものにしてください
+            destination_account:
+              same_as_source: は、振替元と別の口座にしてください
+              family_mismatch: は、振替元と同じ家族の口座にしてください
+              wrong_family: は、この家族のものにしてください

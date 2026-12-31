@@ -1,9 +1,9 @@
 class Rule::ActionExecutor::AutoDetectMerchants < Rule::ActionExecutor
   def label
     if rule.family.self_hoster?
-      "Auto-detect merchants with AI ($$)"
+      translated_label("Auto-detect merchants with AI ($$)")
     else
-      "Auto-detect merchants"
+      translated_label("Auto-detect merchants")
     end
   end
 

@@ -1,0 +1,10 @@
+---
+ja:
+  activerecord:
+    models:
+      rule_group:
+        one: グループ
+        other: グループ
+    attributes:
+      rule_group:
+        name: 名前

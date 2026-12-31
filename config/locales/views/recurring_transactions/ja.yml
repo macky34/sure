@@ -1,0 +1,252 @@
+---
+ja:
+  recurring_transactions:
+    title: 定期的な入出金
+    upcoming: 今後の定期的な入出金
+    projected: 見込み
+    recurring: 定期的
+    expected_today: 今日の予定
+    expected_in:
+      one: "%{count}日後の予定"
+      other: "%{count}日後の予定"
+    day_of_month: "毎月%{day}日"
+    frequency_presets:
+      once: 1回だけ
+      monthly: 毎月
+      weekly: 毎週
+      biweekly: 2週間ごと
+      semimonthly: 月2回
+      quarterly: 3か月ごと
+      semiannual: 6か月ごと
+      annual: 毎年
+      custom: 個別の設定
+      interval: 間隔を指定
+    frequency_interval_units:
+      weekly: 週
+      monthly: か月
+      yearly: 年
+    # %{day}には「15日」のように「日」が付いた値が入る
+    frequency:
+      monthly: "毎月%{day}"
+      weekly: "毎週%{weekday}"
+      biweekly: "2週間ごとの%{weekday}"
+      semimonthly: "毎月%{first}と%{second}"
+      quarterly: "3か月ごとの%{day}"
+      semiannual: "6か月ごとの%{day}"
+      annual: "毎年%{month}%{day}"
+      once: 1回だけ
+      once_on: "%{date}に1回だけ"
+      every_n_weeks: "%{interval}週間ごとの%{weekday}"
+      every_n_months: "%{interval}か月ごとの%{day}"
+      every_n_years: "%{interval}年ごとの%{month}%{day}"
+      custom: 個別の設定
+      last_day: 末日
+    identify_patterns: 自動で検出
+    cleanup_stale: 古いものを整理
+    actions:
+      edit_payment_link: 支払いリンクを編集
+      pause: 一時停止
+      resume: 再開
+      delete: 削除
+    pay_action:
+      pay: 支払う
+      pay_aria: "「%{name}」を支払う（新しいタブで開きます）"
+      add_link: リンクを追加
+      add_link_aria: "「%{name}」の支払いリンクを追加"
+      autopay: 自動支払い
+      autopay_aria: "「%{name}」は自動支払いです。支払いサイトを新しいタブで開きます"
+    new:
+      title: 請求を追加
+      income_title: 収入を追加
+      start_from_title: 検出した定期的な支払いから作成
+      start_from_income_title: 検出した定期的な入金から作成
+      start_from_hint: 任意です。選ぶとフォームに入力されますが、後から変更できます。
+      candidate_meta: "%{count}回・最終%{date}"
+      search_all_prompt: 探しているものが見つかりませんか？
+      search_all_cta: すべての入出金を検索
+      pick_different: 別の入出金から作成
+      smart_fill: AIで入力
+      smart_fill_applied: 支払い履歴をもとにAIが提案した値です。保存する前に確認してください。
+      covered_title: この入出金は、すでに請求に含まれています
+      covered_body: "この支払いは「%{name}」で管理しています。新しい請求を作ると二重に計上されます。"
+      covered_open: 請求を開く
+      covered_suggested_title: この支払いの請求は、すでに提案されています
+      covered_suggested_body: "「%{name}」が提案にあります。確定すると管理が始まり、この支払いを二重に計上せずに済みます。条件に合う支払いは自動で紐づきます。この支払いは、請求の画面から紐づけられます。"
+      covered_confirm: 請求を確定
+      covered_create_anyway: 別の請求として作成
+      covered_income_title: この入金は、すでに収入に含まれています
+      covered_income_body: "この入金は「%{name}」で管理しています。もう一度追加すると二重に計上されます。"
+      covered_income_open: 収入を開く
+      covered_income_suggested_title: この収入は、すでに提案されています
+      covered_income_suggested_body: "「%{name}」が提案にあります。追加すると管理が始まり、この入金を二重に計上せずに済みます。条件に合う入金は自動で紐づきます。この入金は、収入の画面から紐づけられます。"
+      covered_income_confirm: 収入を追加
+      covered_income_create_anyway: 別の収入として追加
+    smart_fills:
+      stop: 停止
+      create:
+        failed: 支払い履歴を分析できませんでした。フォームには入出金の値が残っています。
+        waiting: 支払い履歴を読み取り、請求の詳細を提案しています。
+        worker_unhealthy: AIの処理を実行するワーカーが停止しているか、混み合っている可能性があります。
+      result:
+        failed: 支払い履歴を分析できませんでした。入出金の値はそのまま残っています。
+        stopped: 停止しました。AIの処理が最後まで続くことがありますが、ここの内容は変わりません。
+        no_changes: 分析が終わりましたが、変更の提案はありませんでした。
+        access_revoked: この入出金を閲覧できなくなったため、提案を表示できません。
+    pick_entry:
+      title: もとにする入出金を探す
+      income_title: もとにする入金を探す
+      hint: 選ぶとフォームに入力されますが、後から変更できます。
+      search_placeholder: 名称、メモ、支払先で検索
+      back: フォームに戻る
+      showing_recent: "最近の%{count}件を表示しています。検索すると絞り込めます。"
+      no_results: "「%{query}」に一致するものがありません。言葉を減らすか、フォームに戻って入力してください。"
+    picker_row:
+      claimed: "「%{name}」に含まれています"
+    create:
+      success: 請求を追加しました
+      success_income: 収入を追加しました
+      due_date_required: 請求の次の期限日を入力してください
+      amount_invalid: 金額は数字だけで入力してください
+      amount_too_precise: 小数点以下は4桁までにしてください
+      account_invalid: 請求を追加できる口座を選ぶか、空欄にしてください
+      category_invalid: 自分のカテゴリを選ぶか、空欄にしてください
+      already_exists: この請求はすでにあります
+    edit:
+      trigger_label: 請求を編集
+      title: "「%{name}」を編集"
+      income_title: "収入を編集・%{name}"
+    form:
+      payment_url_label: 支払いリンク
+      payment_url_placeholder: bank.example.com/pay
+      payment_url_hint: この請求を支払うページです。定期的な入出金と今後の予定の一覧から、新しいタブで開けます。
+      bank_reference_label: 支払いの照合番号
+      bank_reference_placeholder: 契約番号またはお客様番号
+      reference_only_label: 照合番号だけで照合する
+      reference_only_hint: 請求の名称と支払先は無視し、メモに照合番号を含む支払いだけを照合します。照合番号の入力が必要です。
+      bank_reference_hint: 支払いのメモに毎回含まれる番号です。この口座の支払いで、メモにこの番号を含むものは、金額や日付に関係なくこの請求と照合します。ただし、支払先を指定した請求では、支払先が異なる支払いは照合しません。3文字以上の、ほかと重ならない番号を使ってください。
+      autopay_label: 自動で支払われる
+      autopay_hint: 請求の一覧には残しますが、対応が必要なものとして扱いません。
+      more_options: その他の設定
+      notes_label: メモ
+      notes_placeholder: "例: お客様番号4821、カード払い"
+      notes_hint: 支払うときに確認したいことを書けます。請求の画面に表示されます。
+      apply_to_siblings:
+        one: "「%{name}」のほかの請求にも、このリンクを使う"
+        other: "「%{name}」のほかの請求%{count}件にも、このリンクを使う"
+      submit: 請求を保存
+      submit_income: 収入を保存
+      income_name_label: 収入源
+      income_name_placeholder: 勤務先、取引先、副業
+      income_amount_label: 1回あたりの金額
+      income_due_on_label: 次の収入日
+      income_account_label: 入金先
+      income_frequency_hint: 収入がある間隔です。収入日に合わせて日付の詳細を選んでください。
+      income_frequency_label: 収入の間隔
+      income_frequency_new_hint: 収入日の詳細は、上の日付から決まります。保存後に調整できます。
+      income_notes_placeholder: 2つの口座に分けて振り込み
+      income_notes_hint: この収入について覚えておきたいことを書けます。
+      name_label: 名称
+      name_placeholder: 家賃、電気代、動画配信
+      amount_label: 金額
+      first_due_on_label: 次の期限
+      account_label: 支払い元
+      account_blank: すべての口座
+      bill_type_label: 種類
+      installment_count_label: 支払い回数
+      installment_count_hint: この回数を支払うと終了します。それまでは進み具合を表示します。
+      renews_on_label: 更新日
+      trial_ends_on_label: 試用の終了日
+      amount_edit_hint: 今後の請求に適用されます。すでに期限が来ている請求の金額は変わりません。
+      income_amount_edit_hint: 今後の収入に適用されます。すでに予定日が来ている収入の金額は変わりません。
+      cancelled_on_label: 解約日
+      cancelled_on_hint: 控えとして記録する日付です。今後の請求を表示しないようにするには、請求を一時停止してください。
+      category_blank: カテゴリなし
+      frequency_new_hint: 日付の詳細は、上の期限日から決まります。保存後に調整できます。
+      frequency_label: 間隔
+      frequency_hint: この請求の間隔です。明細に合わせて日付の詳細を選んでください。
+      once_on_label: 期限日
+      income_once_on_label: 日付
+      once_hint: この日に1回だけの請求で、繰り返しません。平均の計算から除くには、入出金を「一時的」にしてください。
+      income_once_hint: この日に1回だけの収入で、繰り返しません。平均の計算から除くには、入出金を「一時的」にしてください。
+      once_new_hint: 上の日付に1回だけの請求で、繰り返しません。平均の計算から除くには、入出金を「一時的」にしてください。
+      income_once_new_hint: 上の日付に1回だけの収入で、繰り返しません。平均の計算から除くには、入出金を「一時的」にしてください。
+      frequency_day_label: 日
+      frequency_interval_label: 繰り返しの間隔
+      frequency_interval_unit_label: 単位
+      frequency_second_day_label: 2回目の日
+      frequency_weekday_label: 曜日
+      frequency_month_label: 月
+    update:
+      success: 請求を更新しました
+      once_date_locked: この支払いはすでに記録されているため、日付を変更できません。
+      success_with_siblings:
+        one: 請求を更新し、ほかの請求1件にも支払いリンクをコピーしました
+        other: "請求を更新し、ほかの請求%{count}件にも支払いリンクをコピーしました"
+    manage:
+      title: 請求は「請求」ページで管理します
+      description: 登録、編集、一時停止、支払いは、すべて「請求」ページで行えます。このページでは自動検出を管理します。
+      cta: すべての請求を開く
+    settings:
+      enable_label: 定期的な入出金を有効にする
+      enable_description: 定期的な入出金を自動で検出し、今後の見込みを表示します。
+    settings_updated: 定期的な入出金の設定を更新しました
+    info:
+      title: 自動検出
+      manual_description: 上のボタンで、検出と古い定期的な入出金の整理を手動で実行できます。
+      automatic_description: "次の場合にも自動で検出します:"
+      triggers:
+        - CSVの取り込み（入出金、売買、口座など）が完了したとき
+        - 連携サービスの同期が完了したとき
+    identified: "定期的な入出金を%{count}件検出しました"
+    identify_already_running: 検出はすでに実行中です。しばらくしてから確認してください。
+    cleaned_up: "古い定期的な入出金を%{count}件整理しました"
+    marked_inactive: 一時停止しました。再開するまで表示されません。
+    marked_active: 再開しました。
+    deleted: 請求を削除しました。入出金は変更されていません。
+    deleted_income: 収入を削除しました。入出金は変更されていません。
+    confirm_delete: "「%{name}」を請求から削除しますか？削除されるのは請求と支払いの予定だけで、入出金はそのまま残ります。"
+    confirm_delete_income: "「%{name}」を収入から削除しますか？削除されるのは収入とその予定だけで、入出金はそのまま残ります。"
+    marked_as_recurring: 定期的な入出金にしました
+    already_exists: 手動で登録した同じ定期的な入出金が、すでにあります
+    already_covered: この入出金は、すでにある定期的な入出金と一致します
+    creation_failed: 定期的な入出金を作成できませんでした。入出金の内容を確認して、もう一度お試しください。
+    unexpected_error: 定期的な入出金の作成中に、予期しないエラーが発生しました
+    amount_range: "範囲: %{min}から%{max}"
+    empty:
+      title: 定期的な入出金が見つかりません
+      description: 「自動で検出」を押すと、入出金の履歴から定期的な入出金を探します。
+    table:
+      merchant: 名称
+      amount: 金額
+      frequency: 間隔
+      next_date: 次回
+      last_occurrence: 前回
+      status: 状態
+      actions: 操作
+    status:
+      active: 有効
+      inactive: 一時停止中
+      suggested: 請求の候補
+      paused: 一時停止中
+      ended: 対象外
+    suggested:
+      title: 新しい請求の候補
+      seen_count:
+        one: 1回検出
+        other: "%{count}回検出"
+      collapsed_hint: 押して確認
+      confirm: 請求を追加
+      dismiss: 請求ではない
+    suggested_income:
+      title: 新しい収入の候補
+      confirm: 収入を追加
+      dismiss: 収入ではない
+    confirmed: 請求を定期的な入出金に追加しました
+    confirmed_income: 収入を定期的な入出金に追加しました
+    dismissed: 対象外にしました。今後は提案しません。
+    badges:
+      manual: 手動
+    transfer_marked_as_recurring: 定期的な振替にしました
+    transfer_already_exists: 同じ口座間の定期的な振替が、すでにあります
+    transfer_creation_failed: 定期的な振替を作成できませんでした。振替の内容を確認して、もう一度お試しください。
+    transfer_feature_disabled: この家族では、定期的な入出金が無効になっています

@@ -1,6 +1,6 @@
 class Rule::ActionExecutor::SetInvestmentActivityLabel < Rule::ActionExecutor
   def label
-    "Set investment activity label"
+    translated_label("Set investment activity label")
   end
 
   def type

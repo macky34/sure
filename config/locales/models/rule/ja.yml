@@ -1,0 +1,47 @@
+---
+ja:
+  activerecord:
+    attributes:
+      rule:
+        new_rule_group_name: 新しいグループ
+        rule_group: グループ
+    errors:
+      models:
+        rule:
+          conflicting_note_actions: 1つのルールで、メモの設定とメモへの行の追加を同時に使うことはできません
+          min_actions: には1つ以上の処理が必要です
+          duplicate_actions: "ルールの処理が重複しています: %{types}"
+          nested_conditions: 条件グループの中に条件グループは入れられません
+          split_not_alone: 分割のルールには、ほかの処理を追加できません
+        rule/action:
+          attributes:
+            value:
+              invalid_config: の分割の設定が正しくありません
+              invalid_split_count: "の分割は%{min}件から%{max}件までにしてください"
+              split_name_required: "の分割%{index}に名称がありません"
+              split_name_too_long: "の分割%{index}の名称が長すぎます（255文字まで）"
+              split_name_invalid: "の分割%{index}の名称に使えない文字が含まれています"
+              split_type_invalid: "の分割%{index}の種類は、固定額または割合にしてください"
+              split_share_invalid: "の分割%{index}には正の数を入力してください"
+              split_category_invalid: "の分割%{index}のカテゴリは、この家族のものではありません"
+              split_merchant_invalid: "の分割%{index}の支払先は、この家族のものではありません"
+              split_tags_invalid: "の分割%{index}に、この家族のものではないタグがあります"
+              percentages_must_total_100: "の割合の合計は100にしてください（現在は%{total}）"
+              fixed_requires_exact_amount_condition: "を固定額で分割するには、入出金の金額を指定する条件（例: 金額 = 42.00）が必要です。条件がないと、合計が入出金の金額と一致しない場合があります"
+              fixed_shares_must_equal_condition_amount: "の分割の合計は、このルールの条件で指定した金額%{amount}と一致させてください"
+
+        rule/condition:
+          attributes:
+            value:
+              regex_invalid: は正しい正規表現ではありません
+              regex_too_complex: は複雑すぎるため、安全に実行できません
+              regex_too_long: "が長すぎます（最大%{count}文字）"
+              regex_backreference: "では後方参照（\\1から\\9）を使えません"
+  rule:
+    actions:
+      set_transaction_merchant:
+        not_accessible: 閲覧できない口座の支払先
+        unassigned: "%{name}（割り当て解除済み）"
+        unavailable: 利用できなくなった支払先
+    conditions:
+      unsupported_label: "未対応（%{type}）"

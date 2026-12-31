@@ -61,7 +61,7 @@ class Rule::ConditionFilter
   end
 
   def label
-    key.humanize
+    I18n.t("rules.condition_filters.#{key}.label", default: key.humanize)
   end
 
   def options

@@ -163,6 +163,10 @@ ja:
           mb: MB
           pb: PB
           tb: TB
+    # 序数は日付の「N日」にだけ使われる
+    nth:
+      ordinalized: "%{number}日"
+      ordinals: 日
     percentage:
       format:
         delimiter: ''
