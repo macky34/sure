@@ -442,6 +442,22 @@ class Family::BayesCategorizerTest < ActiveSupport::TestCase
                  tokens.call(include_notes: false, bigrams: true)
   end
 
+  test "the default settings learn from Japanese shop names" do
+    food = @family.categories.create!(name: "食費")
+    transport = @family.categories.create!(name: "交通費")
+    10.times do
+      create_transaction(account: @account, name: "スーパー山田 新宿店", amount: 1200, currency: "JPY", category: food)
+      create_transaction(account: @account, name: "東都交通 乗車券", amount: 1200, currency: "JPY", category: transport)
+    end
+    shop = create_transaction(account: @account, name: "スーパー山田 渋谷店", amount: 1200, currency: "JPY").transaction
+
+    category_id, _confidence = Family::BayesCategorizer.new(@family).classify(shop)
+    assert_equal food.id, category_id
+
+    ascii = Family::BayesCategorizer.new(@family, settings: Family::BayesSettings.new(word_split: "ascii"))
+    assert_nil ascii.classify(shop)&.first
+  end
+
   test "settings: merchant name words and the merchant id" do
     txn = create_transaction(account: @account, name: "Card payment", merchant: @starbucks).transaction
 

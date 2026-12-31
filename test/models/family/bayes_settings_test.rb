@@ -23,7 +23,7 @@ class Family::BayesSettingsTest < ActiveSupport::TestCase
     assert_equal false, settings.skip_self_labels
     assert_equal true, settings.bigrams
     assert_equal 100, settings.max_training_transactions
-    assert_equal "ascii", settings.word_split
+    assert_equal "unicode", settings.word_split
     assert_equal %w[a b], settings.excluded_category_ids
     assert_not settings.values.key?(:bogus)
   end

@@ -4,7 +4,8 @@
 # default. DEFAULTS reproduce the original categorizer (multinomial NB, add-1,
 # uniform prior, words from name, notes and merchant name), so the page
 # compares any tuning with it, except that Bayes' own unconfirmed guesses
-# don't train it (skip_self_labels).
+# don't train it (skip_self_labels) and that words of any script count
+# (word_split): with a–z and 0–9 only, Japanese shop names teach it nothing.
 class Family::BayesSettings
   DEFAULTS = {
     # Training
@@ -24,7 +25,7 @@ class Family::BayesSettings
     include_notes: true,
     # How the text splits into words: a–z and 0–9 only (the original), letters of
     # any script, or any script with symbols inside words kept (CHOICES).
-    word_split: "ascii",
+    word_split: "unicode",
     drop_numbers: false,
     keep_single_chars: true,
     drop_codes: false,
