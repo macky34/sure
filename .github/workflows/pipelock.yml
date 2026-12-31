@@ -44,6 +44,7 @@ jobs:
             config/locales/views/reports/fr.yml
             config/locales/views/reports/hu.yml
             config/locales/views/reports/it.yml
+            config/locales/views/reports/ja.yml
             config/locales/views/reports/nl.yml
             config/locales/views/reports/pl.yml
             config/locales/views/reports/pt-BR.yml
