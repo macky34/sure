@@ -1,0 +1,74 @@
+---
+ja:
+  settings:
+    preferences:
+      show:
+        show_balance_updates: 同期した残高の更新
+        show_balance_updates_hint: 銀行の同期で記録される毎日の残高を、連携口座の履歴に常に表示します
+        country: 国
+        currency: 通貨
+        date_format: 日付の形式
+        general_subtitle: 基本的な設定を変更します
+        general_title: 一般
+        transactions_title: 入出金
+        transactions_subtitle: 入出金の動作を設定します
+        manual_reconciliation: 手動での照合
+        manual_reconciliation_hint: 手入力の口座に照合用の操作を表示します。銀行連携の口座では、代わりに明細書で照合します。
+        default_period: 既定の期間
+        default_account_order: 口座の既定の並び順
+        default_account_order_hint: 「手動」を選ぶと、サイドバーの口座をドラッグして並べ替えられます。
+        language: 言語
+        language_auto: ブラウザーの言語
+        page_title: 基本設定
+        timezone: タイムゾーン
+        translations_notice: 翻訳は作業中のため、一部が英語で表示される場合があります。
+        rule_suggestions: ルールの提案
+        rule_suggestions_hint: 入出金のカテゴリを変更した後に、ルールの作成を提案します
+        budget_title: 予算
+        budget_subtitle: 予算の動作を設定します
+        month_start_day: 予算月の開始日
+        month_start_day_hint: 給料日など、予算月が始まる日を設定します
+        month_start_day_warning: 予算と月初からの集計には、毎月1日ではなくこの開始日を使います。
+        investment_contributions_as_spending: 投資を支出として数える
+        investment_contributions_as_spending_hint: 投資口座に移したお金を、予算、レポート、収支グラフで支出として数えます。無効にすると、投資として表示します。
+        investments_title: 投資
+        investments_subtitle: ポートフォリオ画面の比較に使う設定です
+        risk_free_rate_percent: 無リスク金利（年率%）
+        risk_free_rate_percent_hint: 預金や短期国債の金利など、リスクなしで得られる利回りです。シャープレシオとソルティノレシオの計算に使います。空欄にすると、これらを表示しません。
+        personal_budgets: 個人の予算
+        personal_budgets_hint: 家族それぞれの予算を使えるようにします。
+        household_budget_enabled: 世帯の予算
+        household_budget_enabled_hint: 個人の予算と並行して、共有の世帯予算を使います。無効にすると、個人の予算だけを使います。
+        budget_sharing_title: 予算の共有
+        budget_sharing_subtitle: 他のメンバーが、あなたの個人予算を閲覧または編集できるようにします
+        budget_sharing_no_members: "%{moniker}に、共有できる他のメンバーがいません"
+        budget_sharing_permission_label: "%{name}さんの権限"
+        budget_sharing_permissions:
+          none: 権限なし
+          read_only: 閲覧のみ
+          read_write: 編集可能
+        currencies_title: "%{moniker}の通貨"
+        currencies_subtitle: "%{moniker}の金額欄に表示する通貨を選びます"
+        base_currency_label: 基準通貨
+        base_currency_badge: 基準通貨
+        additional_currencies_label: 追加の通貨
+        no_additional_currencies: 選択なし
+        currencies_more: "ほか%{count}件"
+        manage_currencies: 通貨を管理
+        manage_currencies_subtitle: 使わない通貨の選択を外すか、必要な通貨だけに絞ってください。
+        select_all_currencies: すべて選択
+        select_base_only: 基準通貨のみ
+        currency_search_placeholder: 通貨を検索
+        no_matching_currencies: 通貨が見つかりません
+        selected_currencies_count:
+          one: "%{count}件選択中"
+          other: "%{count}件選択中"
+        save_currencies: 通貨を保存
+        sharing_title: "%{moniker}での共有"
+        sharing_subtitle: "%{moniker}での口座の共有方法を設定します"
+        sharing_default_label: 新しい口座の共有設定
+        sharing_shared: すべてのメンバーと共有
+        sharing_private: 自分だけが見られる
+        preview:
+          title: プレビュー機能を有効にする
+          description: 貯蓄目標、請求、ポートフォリオ画面など、開発中の機能を使えるようにします。

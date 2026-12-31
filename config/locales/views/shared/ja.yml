@@ -1,0 +1,90 @@
+---
+ja:
+  concerns:
+    self_hostable:
+      redis_configured: Redisが正しく設定されました。Sureの設定を始められます。
+  shared:
+    ai_turn_on:
+      button: AIを有効にする
+      description: "%{feature}はAIを使いますが、現在AIは無効です。"
+    ai_suggestion_failure:
+      generation_failed: 分析を完了できませんでした。入出金は変更されていません。
+    preview: プレビュー
+    holding_value:
+      no_exchange_rate: 為替レートなし
+      unavailable: "—"
+      unvalued_positions:
+        one: "為替レートのない保有銘柄が%{count}件"
+        other: "為替レートのない保有銘柄が%{count}件"
+    exchange_rate_notes:
+      missing:
+        one: "%{currencies}から%{currency}への為替レートがまだないため、一部の合計に%{currencies}の金額が含まれない場合があります。"
+        other: "%{currencies}から%{currency}への為替レートがまだないため、一部の合計にこれらの通貨の金額が含まれない場合があります。"
+      stale:
+        one: "%{currency}への最新の為替レートが古くなっています（%{rates}）。今日の合計にはこのレートを使っています。"
+        other: "%{currency}への最新の為替レートが古くなっています（%{rates}）。今日の合計にはこれらのレートを使っています。"
+      stale_rate: "%{from}は%{date}時点"
+    dot_separator: "·"
+    pagination:
+      per_page: 1ページの件数
+    sync_toast:
+      message: 新しいデータがあります
+      refresh: 更新
+    confirm_modal:
+      accept: 実行
+      body_html: "<p>この操作は取り消せません</p>"
+      cancel: キャンセル
+      title: よろしいですか？
+    money_field:
+      above_max: "%{max}以下の金額を入力してください。"
+      below_min: "%{min}以上の金額を入力してください。"
+      invalid_amount: 正しい金額または計算式を入力してください。
+      label: 金額
+      operator_add: 足す
+      operator_subtract: 引く
+      operator_multiply: 掛ける
+      operator_divide: 割る
+      operator_equals: 計算
+      calculator_show: 電卓を表示
+      calculator_hide: 電卓を隠す
+      expression_placeholder: "例: %{example}"
+    exchange_rate_tabs:
+      calculate_rate_tab: 為替レートを計算
+      convert_tab: 為替レートで換算
+      destination_amount: 換算後の金額
+      exchange_rate: 為替レート
+      exchange_rate_help: 金額の入力方法を選んでください。
+    syncing_notice:
+      syncing: 口座データを同期しています...
+    require_admin: この操作は管理者のみ実行できます
+    require_non_guest: ゲストはこの操作を実行できません
+    require_connector_owner: 管理できるのは自分が追加した連携のみです
+    custom_confirm:
+      default_title: よろしいですか？
+      default_body: この操作は取り消せません。
+      default_btn_text: 実行
+      resource_deletion_title: "%{resource}を削除しますか？"
+      resource_deletion_body: "%{resource}を削除してもよろしいですか？この操作は取り消せません。"
+      resource_deletion_btn_text: "%{resource}を削除"
+    family_moniker:
+      group_plural: グループ
+      group_singular: グループ
+      plural: 家族
+      singular: 家族
+    trend_change:
+      no_change: 変化なし
+    cancel: キャンセル
+    transaction_tabs:
+      expense: 支出
+      income: 収入
+      transfer: 振替
+    sidekiq_health_banner:
+      title: 一部のデータが古い可能性があります
+      body: バックグラウンド処理が動いていないため、残高、純資産、口座の同期が古いか、欠けている可能性があります。
+      cta: システムの状態を見る
+      reasons:
+        redis_unreachable: Redisに接続できません。REDIS_URLと、Redisが起動しているかを確認してください。
+        no_worker_processes: Sidekiqのワーカーが接続されていません。ワーカーのコンテナまたはsystemdユニットを起動してください。
+        stale_heartbeat: Sidekiqのワーカーからしばらく応答がありません。停止または異常終了した可能性があります。
+        ai_queues_not_polled: AI用のキュー（チャット、支払先の検出、カテゴリ分け）を処理するワーカーがありません。ワーカーがconfig/sidekiq.ymlを読み込んでいるか確認してください。
+        queue_backed_up: 最も古いジョブの待ち時間が許容範囲を超えています。ワーカーは動いていますが、処理が追いついていません。

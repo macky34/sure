@@ -1,0 +1,56 @@
+---
+ja:
+  period:
+    last_day:
+      label_short: 1日
+      label: 直近1日
+      comparison_label: 昨日との比較
+    current_week:
+      label_short: 今週
+      label: 今週
+      comparison_label: 週初めとの比較
+    last_7_days:
+      label_short: 7日
+      label: 直近7日
+      comparison_label: 1週間前との比較
+    current_month:
+      label_short: 今月
+      label: 今月
+      comparison_label: 月初との比較
+    last_month:
+      label_short: 先月
+      label: 先月
+      comparison_label: 先月との比較
+    last_30_days:
+      label_short: 30日
+      label: 直近30日
+      comparison_label: 30日前との比較
+    last_90_days:
+      label_short: 90日
+      label: 直近90日
+      comparison_label: 90日前との比較
+    current_year:
+      label_short: 今年
+      label: 今年
+      comparison_label: 年初との比較
+    last_365_days:
+      label_short: 365日
+      label: 直近365日
+      comparison_label: 1年前との比較
+    last_5_years:
+      label_short: 5年
+      label: 直近5年
+      comparison_label: 5年前との比較
+    last_10_years:
+      label_short: 10年
+      label: 直近10年
+      comparison_label: 10年前との比較
+    all_time:
+      label_short: 全期間
+      label: 全期間
+      comparison_label: 開始時との比較
+    custom:
+      label_short: 期間指定
+      label: 期間を指定
+      comparison_label: "%{start_date}〜%{end_date}"
+    range: "%{start_date}〜%{end_date}"

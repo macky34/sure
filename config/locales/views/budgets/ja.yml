@@ -1,0 +1,138 @@
+---
+ja:
+  budgets:
+    switcher:
+      aria_label: 予算を切り替え
+      household: 世帯
+    budget_donut:
+      spent: 使った金額
+      new_budget: 予算を作成
+      of_budget: "予算%{amount}のうち"
+      unused: 未使用
+    budget_header:
+      today: 今日
+    budget_nav:
+      categories: カテゴリ
+      setup: 設定
+    over_allocation_warning:
+      over_allocated_message: 割り当てが予算を超えています。割り当てを調整してください。
+      fix_allocations: 割り当てを調整
+    actuals_summary:
+      income: 収入
+      expenses: 支出
+    budgeted_summary:
+      expected_income: 見込み収入
+      budgeted: 予算
+      earned: "%{amount}の収入"
+      over: "%{amount}超過"
+      left: "残り%{amount}"
+      spent: "%{amount}使用"
+    edit:
+      setup_title: 予算を設定
+      setup_description: 今月使う予定の金額を入力してください。収入も管理する場合は、見込み収入を追加してください。
+      budgeted_spending: 支出の予算
+      expected_income: 見込み収入
+      autosuggest_title: 収入と支出の予算を自動で提案
+      autosuggest_description: 過去の入出金から、普段の1か月の収入と支出を入力します。続ける前に金額を確認してください。
+      continue: 続ける
+    name:
+      custom_range: "%{start}〜%{end_date}"
+      month_year: "%{month}"
+    available_cash:
+      heading: 手元の現金
+      subtitle: 上の計画とは別の金額です。
+      available: 使える現金
+      earmarked: 目標のために確保済み
+      free: 自由に使える金額
+      goals_link: 目標を見る
+      currency_warning: "%{currency}への為替レートがまだないため、%{currencies}の残高は含まれていません。"
+    show:
+      categories:
+        amount: 金額
+        edit: 編集
+        title: カテゴリ
+      on_track_categories:
+        short_title: 予算内
+        title: 予算内
+      over_budget_categories:
+        short_title: 予算超過
+        title: 予算超過
+      filter:
+        all: すべて
+        aria_label: 予算カテゴリを絞り込む
+        on_track: 予算内
+        over_budget: 予算超過
+      goals_hint_html: "貯蓄目標も設定できます。これはプレビュー機能です。使うには、%{link}でプレビュー機能を有効にしてください。"
+      goals_hint_link: 基本設定
+      tabs:
+        actual: 実績
+        budgeted: 予算
+    copy_previous_prompt:
+      title: 予算を設定
+      description: "%{source_name}の予算をコピーするか、最初から作成できます。"
+      copy_button: "%{source_name}からコピー"
+      fresh_button: 最初から作成
+    copy_previous:
+      success: "%{source_name}の予算をコピーしました"
+      no_source: コピーできる過去の予算がありません
+      already_initialized: この予算はすでに設定されています
+  budget_categories:
+    bills_reserved: "請求のために%{amount}を確保"
+    bills_reserved_unconvertible:
+      one: 為替レートがないため、請求1件は確保されていません
+      other: "為替レートがないため、請求%{count}件は確保されていません"
+    allocation_progress:
+      budget_exceeded_html: '予算を<span class="text-red-500 privacy-sensitive">%{amount}</span>超えています'
+      left_to_allocate: 未割り当て
+      over_set: 100%を超えて設定
+      percent_set: "%{percent}設定済み"
+    budget_category:
+      rolled_over: "+%{amount}繰り越し"
+    budget_category_form:
+      monthly_average: "月平均%{amount}"
+      rollover_label: 繰り越し
+      rollover_title: このカテゴリの使い残しを翌月に繰り越します
+      shared_placeholder: 共有
+      shared_title: 空欄にすると、親カテゴリの予算を共有します
+    confirm_button:
+      confirm: 確定
+    move:
+      button_title: このカテゴリから予算を移す
+      cancel: キャンセル
+      dialog_title: 予算を移す
+      no_destination: 現在、予算を移せる相手がありません。親カテゴリと子カテゴリの間では移せません。
+      submit: 移す
+      amount_label: 金額
+      available: "%{amount}まで移せます"
+      from_label: 移動元
+      to_label: 移動先
+      success: 予算を移しました。
+      errors:
+        different_budgets: 同じ予算に属するカテゴリを選んでください。
+        insufficient_funds: このカテゴリに割り当てた金額を超えています。
+        non_positive_amount: 0より大きい金額を入力してください。
+        parent_child: 親カテゴリとサブカテゴリの間では予算を移せません。サブカテゴリの予算を直接変更してください。
+        same_category: 別のカテゴリを移動先に選んでください。
+        uncategorized: 未分類は予算の対象ではないため、予算を出し入れできません。
+    no_categories:
+      oops: カテゴリがありません
+      no_categories_message: 支出のカテゴリがまだ作成されていないか、入出金に設定されていません。
+      use_defaults: 標準カテゴリを使う（推奨）
+      new_category: カテゴリを作成
+    index:
+      title: カテゴリ別の予算を編集
+      description: カテゴリごとの予算を調整して、支出の上限を設定します。割り当てていない金額は自動的に未分類になります。
+    show:
+      category: カテゴリ
+      overview: 概要
+      spending: "%{date}の支出"
+      status: 状態
+      overspent: 超過
+      left: 残り
+      budgeted: 予算
+      rolled_over: 繰り越し
+      monthly_average_spending: 月間支出の平均
+      monthly_median_spending: 月間支出の中央値
+      recent_transactions: 最近の入出金
+      view_all_transactions: このカテゴリの入出金をすべて見る
+      no_transactions: この予算期間の入出金はありません。

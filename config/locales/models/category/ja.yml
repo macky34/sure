@@ -1,0 +1,29 @@
+---
+ja:
+  models:
+    category:
+      uncategorized: 未分類
+      other_investments: その他の投資
+      investment_contributions: 投資への入金
+      defaults:
+        income: 収入
+        food_and_drink: 外食
+        groceries: 食料品
+        shopping: 買い物
+        transportation: 交通費
+        travel: 旅行
+        entertainment: 娯楽
+        healthcare: 医療費
+        personal_care: 美容・日用品
+        home_improvement: 住まいの修繕
+        mortgage_rent: 住宅ローン・家賃
+        utilities: 水道・光熱費
+        subscriptions: サブスクリプション
+        insurance: 保険
+        sports_and_fitness: スポーツ・運動
+        gifts_and_donations: 贈り物・寄付
+        taxes: 税金
+        loan_payments: ローンの返済
+        services: サービス
+        fees: 手数料
+        savings_and_investments: 貯蓄・投資

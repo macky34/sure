@@ -1,0 +1,211 @@
+---
+ja:
+  pages:
+    feedback:
+      title: フィードバック
+      heading: フィードバックを送る
+      description: ご意見をお聞かせください。動画やスクリーンショットへのリンクも添えられます。
+      feature_request: 機能を提案する
+      bug_report: 不具合を報告する
+      discuss: "%{product}について他の人と話す"
+    intro:
+      not_authorized: この画面はゲストのみ利用できます。
+      welcome: ようこそ
+      coming_soon: 紹介画面は準備中です
+      description: 目標や節目、日々のニーズに合わせた初期設定を準備しています。今はチャットのサイドバーからSureに話しかけ、家計の状況を教えてください。
+      start_chatting: チャットを始める
+    redis_configuration_error:
+      page_title: Redisの設定が必要です - Sure
+      heading: Redisの設定が必要です
+      subheading: セルフホストのSureを使うには、Redisを正しく設定する必要があります。
+      why_required_title: Redisが必要な理由
+      why_required_body: Sureは、口座データの同期やインポートなどのバックグラウンド処理をSidekiqで行うためにRedisを使います。
+      view_setup_guide: 設定ガイドを見る
+      setup_guide_hint: Dockerの設定ガイドに沿ってRedisを設定してください
+      refresh_hint: Redisを設定したら、このページを再読み込みしてください。
+      refresh_page: ページを再読み込み
+    changelog:
+      title: 新機能
+    release_notes_unavailable:
+      name: リリースノートを表示できません
+      body_html: "<p>最新のリリースノートを取得できませんでした。しばらくしてからもう一度確認するか、<a href='https://github.com/we-promise/sure/releases' target='_blank' rel='noopener noreferrer'>GitHubのリリースページ</a>をご覧ください。</p>"
+    privacy:
+      title: プライバシーポリシー
+      heading: プライバシーポリシー
+      placeholder: プライバシーポリシーの内容がここに表示されます。
+    terms:
+      title: 利用規約
+      heading: 利用規約
+      placeholder: 利用規約の内容がここに表示されます。
+    dashboard:
+      welcome: "おかえりなさい、%{name}さん"
+      welcome_no_name: おかえりなさい
+      subtitle: 家計の状況をお知らせします
+      new: 新規
+      sections_aria_label: ダッシュボードの項目
+      toggle_section: 項目の表示を切り替え
+      customize:
+        start: カスタマイズ
+        done: 完了
+        hide: "%{title}を非表示"
+        hidden_title: 非表示のウィジェット
+        hidden_description: ウィジェットをダッシュボードに戻せます。
+        none_hidden: すべてのウィジェットを表示しています。目のボタンで非表示にできます。
+        all_hidden_title: すべてのウィジェットが非表示です
+        all_hidden_description: ダッシュボードをカスタマイズして、ウィジェットを戻してください。
+      widget_size:
+        label: サイズを変更
+        width_label: 幅
+        half: 半分
+        full: 全体
+        height_label: 高さ
+        compact: 低め
+        auto: 自動
+        tall: 高め
+      net_worth_chart:
+        data_not_available: 選択した期間のデータはありません
+        title: 純資産
+      no_account_empty_state:
+        new_account: 口座を追加
+        no_account_subtitle: 口座がまだないため、表示できるデータがありません。最初の口座を追加してください。
+        no_account_title: 口座がありません
+      balance_sheet:
+        title: バランスシート
+        no_items: "%{name}はまだありません"
+        add_accounts: "%{name}の口座を追加すると、内訳を確認できます"
+        no_asset: 資産はまだありません
+        no_liability: 負債はまだありません
+        add_asset_accounts: 資産の口座を追加すると、内訳を確認できます
+        add_liability_accounts: 負債の口座を追加すると、内訳を確認できます
+        name: 名前
+        weight: 割合
+        value: 金額
+        expand_all: すべて開く
+        collapse_all: すべて閉じる
+        classifications:
+          asset: 資産
+          liability: 負債
+        net_cash: 正味の現金
+        net_cash_hint: 選択した口座の現金から負債を引いた金額
+        net_cash_accounts:
+          one: 1口座
+          other: "%{count}口座"
+        search_accounts: 口座を検索
+        apply: 適用
+      insights_feed:
+        title: インサイト
+      cashflow_preview:
+        opt_in_title: 新しいグラフを表示
+        opt_in_description: 試験中のサンキー図を上のグラフと比べられます。いつでも無効にできます。
+        node_labels:
+          cash_flow: 収支
+          surplus: 黒字
+          deficit: 赤字
+          invested: 投資
+        title: 新しいサンキー図
+        preview: プレビュー
+        preview_tooltip: モバイルアプリと共通の新しいAPIを使うグラフです。将来、上のグラフと置き換わります。
+        group_by_label: 表示の単位
+        group_by_category: カテゴリ
+        group_by_account: 口座
+        feedback_prompt: 上の元のグラフと比べて、並び順以外に違いがあれば教えてください。
+        positive: 問題なさそう
+        negative: おかしい点がある
+        feedback_title: 収支グラフのフィードバック
+        feedback_loading: フォームを読み込んでいます…
+        feedback_unavailable: 現在フィードバックを送れません。しばらくしてからもう一度お試しください。
+        feedback_thanks: ご協力ありがとうございます。
+        feedback_privacy: 回答はPostHogに送信されます。口座番号、残高などの個人的な情報は書かないでください。
+        feedback_submit: フィードバックを送る
+        sort_label: 並び順
+        sort_auto: 自動
+        sort_ascending: 小さい順
+        sort_descending: 大きい順
+      cashflow_sankey:
+        loading: 収支を読み込んでいます…
+        load_error: 収支を読み込めませんでした。もう一度お試しください。
+        retry: 再試行
+        title: 収支の流れ
+        zoom_out: 全体に戻る
+        show_all_labels: すべてのカテゴリ名を表示
+        compact_labels: 簡易表示
+        no_data_title: この期間の収支データはありません
+        no_data_description: 入出金を追加するか、期間を広げてください
+        add_transaction: 入出金を追加
+      no_accounts:
+        title: 口座がありません
+        description: 連携、インポート、手入力のいずれかで口座を追加してください。
+        add_account: 口座を追加
+        import: 他のツールからインポート
+        connect_bank: 銀行と連携
+        sample_data: サンプルデータで試す
+        guide: 初めての方向けガイドを読む
+      outflows_donut:
+        title: 支出
+        total_outflows: 支出合計
+        categories: カテゴリ
+        value: 金額
+        weight: 割合
+      cashflow_donut:
+        title: 収支リング
+        date_range: "%{start_date}〜%{end_date}"
+        month_picker_aria_label: 月を選択
+        filter_accounts: "口座を絞り込む（%{count}）"
+        filter_accounts_all: すべての口座
+        period_scope_hint: ここで選んだ月を表示します。ダッシュボード上部の期間とは連動しません。
+        search_accounts: 口座を検索
+        apply: 適用
+        no_data: この月の収支はありません
+        spent: 使った金額
+        of_income: "収入%{amount}のうち"
+        left_amount: "残り%{amount}"
+        over_amount: "%{amount}超過"
+        left: 使える残り
+        over: 収入を超過
+        inflows: 入金
+        outflows: 出金
+        weight: 割合
+      investment_summary:
+        title: 投資
+        total_return: トータルリターン
+        holding: 銘柄
+        weight: 割合
+        value: 評価額
+        return: リターン
+        top_holdings_label: 上位の保有銘柄
+        period_activity: "%{period}の動き"
+        contributions: 入金
+        withdrawals: 出金
+        trades: 売買
+        no_investments: 投資口座がありません
+        add_investment: 投資口座を追加すると、ポートフォリオを管理できます
+      money_flow:
+        title: 入金と出金
+        date_range: "%{start_date}〜%{end_date}"
+        month_picker_aria_label: 月を選択
+        filter_accounts: "口座を絞り込む（%{count}）"
+        filter_accounts_all: すべての口座
+        period_scope_hint: ここで選んだ月を表示します。ダッシュボード上部の期間とは連動しません。
+        search_accounts: 口座を検索
+        apply: 適用
+        balance: 入出金の差額
+        chart_span: "直近%{count}か月"
+        income: 収入
+        expenses: 支出
+      spending_trend:
+        title: 支出の推移
+        date_range: "%{start_date}〜%{end_date}"
+        date_range_short: "%{year}年 %{start_date}〜%{end_day}日"
+        date_range_short_single: "%{year}年 %{date}"
+        month_picker_aria_label: 月を選択
+        compare_picker_aria_label: 比較する月数を選択
+        compare_months:
+          one: 先月との比較
+          other: "直近%{count}か月との比較"
+        filter_categories: "カテゴリを絞り込む（%{count}）"
+        filter_categories_all: すべてのカテゴリ
+        search_categories: カテゴリを検索
+        apply: 適用
+        period_scope_hint: ここで選んだ月を表示します。ダッシュボード上部の期間とは連動しません。
+        no_data: この月の支出データはありません
+        previous_comparison_days: "（1〜%{end_day}日）"

@@ -1,0 +1,55 @@
+---
+ja:
+  settings:
+    encryption_migration_guide: 暗号化の設定と移行ガイド
+    settings_nav:
+      accounts_label: 口座
+      advanced_section_title: 詳細設定
+      ai_prompts_label: AIプロンプト
+      auto_matches_label: 自動照合
+      classifier_label: 自動分類
+      background_jobs_label: バックグラウンド処理
+      api_key_label: APIキー
+      payment_label: 支払い
+      categories_label: カテゴリ
+      feedback_label: フィードバック
+      general_section_title: 一般
+      imports_label: インポート
+      exports_label: エクスポート
+      llm_usage_label: LLMの使用量
+      logout: ログアウト
+      merchants_label: 支払先
+      providers_label: 連携サービス
+      guides_label: ガイド
+      other_section_title: その他
+      preferences_label: 基本設定
+      profile_label: プロフィール
+      recurring_transactions_label: 定期的な入出金
+      rules_label: ルール
+      mcp_label: MCP
+      security_label: セキュリティ
+      self_hosting_label: セルフホスト
+      sso_providers_label: SSOプロバイダー
+      statement_vault_label: 明細書の保管庫
+      system_health_label: システムの状態
+      tags_label: タグ
+      transactions_section_title: 入出金
+      users_label: ユーザー
+      whats_new_label: 新機能
+      api_keys_label: APIキー
+      appearance_label: 外観
+      bank_sync_label: 銀行連携
+      debug_label: デバッグ
+    settings_search:
+      aria_label: 設定を検索
+      no_results: 一致する設定がありません。
+      placeholder: 設定を検索
+      results_label: 一致した設定
+    settings_nav_link_large:
+      next: 次へ
+      previous: 戻る
+    user_avatar_field:
+      accepted_formats: JPGまたはPNG、5MBまで
+      choose: 写真をアップロード
+      choose_label: （任意）
+      change: 写真を変更

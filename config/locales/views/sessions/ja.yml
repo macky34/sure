@@ -1,0 +1,39 @@
+---
+ja:
+  sessions:
+    create:
+      invalid_credentials: メールアドレスまたはパスワードが正しくありません。
+      local_login_disabled: パスワードでのログインは無効です。シングルサインオンをご利用ください。
+      account_deactivated: このアカウントは無効になっています。管理者にお問い合わせください。
+    destroy:
+      logout_successful: ログアウトしました。
+    post_logout:
+      logout_successful: ログアウトしました。
+    openid_connect:
+      account_linked: "%{provider}と連携しました"
+      failed: OpenID Connectで認証できませんでした。
+      legacy_issuer_relink_required: 以前のOIDC連携を再確認する必要があります。Sureのパスワードを入力して再連携してください。パスワードがない場合は、管理者にお問い合わせください。
+    failure:
+      failed: 認証できませんでした。
+      sso_provider_unavailable: SSOプロバイダーを現在利用できません。しばらくしてからもう一度試すか、管理者にお問い合わせください。
+      sso_invalid_response: SSOプロバイダーから無効な応答を受け取りました。もう一度お試しください。
+      sso_failed: シングルサインオンで認証できませんでした。もう一度お試しください。
+    mobile_sso_start:
+      redirecting_html: "ログイン画面へ移動しています。移動しない場合は<a href=\"%{url}\">こちら</a>を押してください。"
+    new:
+      email: メールアドレス
+      email_placeholder: you@example.com
+      forgot_password: パスワードをお忘れですか？
+      password: パスワード
+      submit: ログイン
+      title: Sure
+      password_placeholder: パスワードを入力
+      openid_connect: OpenID Connectでログイン
+      oidc: OpenID Connectでログイン
+      google_auth_connect: Googleでログイン
+      local_login_admin_only: パスワードでのログインは管理者のみ利用できます。
+      passkey_button: パスキーでログイン
+      passkey_unsupported: このブラウザーはパスキーに対応していません。
+      no_auth_methods_enabled: 有効な認証方法がありません。管理者にお問い合わせください。
+      demo_banner_title: デモモード
+      demo_banner_message: これはデモ環境です。ログイン情報は入力済みです。実際の情報や機密情報は入力しないでください。

@@ -1,0 +1,475 @@
+---
+ja:
+  transactions:
+    bulk_deletions:
+      create:
+        part_transferred:
+          one: 分割された入出金1件は、一部が振替に紐づいているため削除しませんでした。先に振替を解除してください。
+          other: "分割された入出金%{count}件は、一部が振替に紐づいているため削除しませんでした。先に振替を解除してください。"
+    bulk_updates:
+      new:
+        cancel: キャンセル
+        category_label: カテゴリ
+        category_prompt: カテゴリを選択
+        date_label: 日付
+        header_title: 入出金を編集
+        merchant_label: 支払先
+        merchant_prompt: 支払先を選択
+        name_label: 名前
+        name_placeholder: 選択した入出金に設定する名前を入力
+        no_change: （変更しない）
+        none: （なし）
+        notes_label: メモ
+        notes_placeholder: 選択した入出金に設定するメモを入力
+        overview: 概要
+        reconciled_status_hint: 手入力の口座（銀行連携なし）にのみ適用されます。
+        reconciled_status_label: 照合の状態
+        transfer_fields_hint: 振替の日付と支払先は変わりません。カテゴリは、設定できる振替の出金側にのみ適用されます。
+        save: 保存
+        tags_label: タグ
+        transactions_section: 入出金
+    unknown_name: 不明な入出金
+    selection_bar:
+      duplicate: 複製
+      edit: 編集
+      reconcile: 照合
+      selected: 件選択中
+    form:
+      details: 詳細
+      account: 口座
+      account_prompt: 口座を選択
+      amount: 金額
+      category: カテゴリ
+      category_label: カテゴリ
+      category_prompt: カテゴリを選択
+      category_search_placeholder: カテゴリを検索
+      create_category: "「%{name}」を作成"
+      create_category_error: カテゴリを作成できませんでした
+      create_as_subcategory: サブカテゴリとして追加…
+      choose_parent: "「%{name}」の親カテゴリ:"
+      back_to_categories: 戻る
+      date: 日付
+      description: 内容
+      description_placeholder: 入出金の内容
+      description_placeholder_optional: 空欄にするとカテゴリ名や支払先名を使います。先にどちらかを選んでください
+      expense: 支出
+      income: 収入
+      merchant_label: 支払先
+      none: （なし）
+      note_label: メモ
+      note_placeholder: メモを入力
+      create_tag: 作成
+      create_merchant: 作成
+      create_merchant_error: 支払先を作成できませんでした
+      merchant_search_placeholder: 支払先を検索または作成
+      no_matching_categories: 一致するカテゴリがありません
+      submit: 入出金を追加
+      tag_search_placeholder: タグを検索または作成
+      tags_label: タグ
+      tags_save_error: タグを保存できませんでした。もう一度変更するか、ページを再読み込みしてください。
+      transfer: 振替
+    create:
+      created: 入出金を追加しました
+    update:
+      updated: 入出金を更新しました
+    new:
+      new_transaction: 新しい入出金
+    transaction_category:
+      set_on_outflow: カテゴリはこの振替の出金側に属しているため、出金側でのみ変更できます
+    show:
+      category_set_on_hidden_outflow: これは振替の入金側です。カテゴリは、アクセス権のない口座の出金側に属しているため、出金側でのみ変更できます。
+      category_set_on_outflow: これは振替の入金側です。予算で二重に数えないよう、カテゴリは出金側でのみ変更できます。
+      keep_both: いいえ、両方残す
+      loan_payment: ローンの返済
+      mark_recurring: 定期的な入出金にする
+      create_bill: 請求を作成
+      mark_recurring_subtitle: 定期的な入出金として管理します。金額の変動幅は、過去6か月の似た入出金から自動で計算されます。
+      mark_recurring_title: 定期的な入出金
+      create_rule: ルールを作成
+      create_rule_subtitle: 今後の似た入出金を自動で処理します。
+      create_rule_title: ルールを作成
+      applied_to_title: この入出金で支払った請求
+      applied_to_detail: "%{date}期限の請求に%{amount}"
+      applied_to_unreviewed: 要確認
+      merge_duplicate: はい、統合する
+      potential_duplicate_description: この未確定の入出金は、下の確定済みの入出金と同じ可能性があります。同じ場合は、二重計上を防ぐため統合してください。
+      potential_duplicate_title: 重複の可能性があります
+      transfer: 振替
+      account_label: 口座
+      amount: 金額
+      balance_unavailable: 残高はまだ利用できません
+      labels: タグ
+      transfer_tooltip: "%{type}: %{from_account} %{arrow} %{to_account}"
+      transfer_tooltip_account_only: "%{type}: %{account}"
+      category_label: カテゴリ
+      date_label: 日付
+      delete: 削除
+      delete_subtitle: 入出金を完全に削除します。過去の残高にも影響し、取り消せません。
+      delete_title: 入出金を削除
+      details: 詳細
+      attachments: 添付ファイル
+      exclude: 除外
+      exclude_description: 除外した入出金は、予算の計算とレポートに含まれません。
+      activity_type: 取引の種類
+      activity_type_description: 投資取引の種類（買付、売却、配当など）です。自動で判定されるか、手動で設定します。
+      one_time_title: "一時的な%{type}"
+      one_time_description: 一時的な入出金を一部の予算計算とレポートから除き、普段の状況を見やすくします。
+      convert_to_trade_title: 証券の売買に変換
+      convert_to_trade_description: この入出金を銘柄情報付きの買付または売却に変換し、ポートフォリオで管理します。
+      convert_to_trade_button: 売買に変換
+      transfer_matcher_description: この入出金を、別の口座の対応する入出金と紐づけます。
+      pending_duplicate_merger_title: 確定済みの入出金と重複していますか？
+      pending_duplicate_merger_description: この未確定の入出金を、確定済みの入出金と手動で統合します。
+      pending_duplicate_merger_button: 統合画面を開く
+      merchant_label: 支払先
+      name_label: 名前
+      nature: 種類
+      none: （なし）
+      note_label: メモ
+      note_placeholder: メモを入力
+      overview: 概要
+      settings: 設定
+      tags_label: タグ
+      tab_transactions: 入出金
+      tab_upcoming: 今後の予定
+      uncategorized: （未分類）
+      additional_details: その他の詳細
+      payee: 受取人
+      description: 内容
+      memo: 摘要
+      original_description: 元の内容
+      payment_channel: 支払方法
+      transaction_code: 取引コード
+      provider_extras: 連携サービスの追加情報
+      plaid_payment_meta_label: "支払情報 · %{name}"
+      plaid_counterparty_label: "取引相手%{index}"
+      provider_extra_fields:
+        by_order_of: 依頼人
+        confidence_level: 信頼度
+        entity_id: エンティティID
+        logo_url: ロゴのURL
+        name: 名前
+        payee: 受取人
+        payer: 支払人
+        phone_number: 電話番号
+        ppd_id: PPD ID
+        reason: 理由
+        reference_number: 参照番号
+        type: 種類
+        website: ウェブサイト
+      transfer_or_debt_payment: 振替または返済ですか？
+      open_matcher: 照合画面を開く
+      convert: 変換
+      account: 口座
+      notes: メモ
+    activity_labels:
+      buy: 買付
+      sell: 売却
+      sweep_in: スイープ入金
+      sweep_out: スイープ出金
+      dividend: 配当
+      reinvestment: 再投資
+      interest: 利息
+      fee: 手数料
+      transfer: 振替
+      contribution: 入金
+      withdrawal: 出金
+      exchange: 交換
+      other: その他
+    mark_recurring: 定期的な入出金にする
+    mark_recurring_subtitle: 定期的な入出金として管理します。金額の変動幅は、過去6か月の似た入出金から自動で計算されます。
+    mark_recurring_title: 定期的な入出金
+    potential_duplicate_title: 重複の可能性があります
+    potential_duplicate_description: この未確定の入出金は、下の確定済みの入出金と同じ可能性があります。同じ場合は、二重計上を防ぐため統合してください。
+    keep_both: いいえ、両方残す
+    split_parent_row:
+      split_label: 分割
+    transfer_match:
+      auto_matched: 一致？
+      auto_matched_short: 一致？
+      auto_matched_tooltip_html: "%{account}の%{date}の%{amount}と一致しました。押すと確認できます。"
+      auto_matched_tooltip_hidden: アクセス権のない口座の入出金です。
+      confirm_match: 一致を確定
+      payment_confirmed: 支払いを確認済み
+      reject_match: 一致を却下
+      transfer_confirmed: 振替を確認済み
+    category_provenance:
+      title: 自動カテゴリ分け
+      assigned: "%{time_ago}前に%{source}が「%{category}」を設定しました。"
+      changed_afterwards: その後、カテゴリが変更されました。
+      deleted_category: 削除済みのカテゴリ
+      sources:
+        ai: AI
+        bayes: ローカルのベイズ分類器
+      labels:
+        ai:
+          current: AI
+          history: AIの履歴
+        bayes:
+          current: ベイズ
+          history: ベイズの履歴
+    transaction:
+      one_time_income_tooltip: 一時的な収入（平均に含めません）
+      one_time_expense_tooltip: 一時的な支出（平均に含めません）
+      pending: 未確定
+      pending_tooltip: 未確定の入出金です。確定時に変わる場合があります
+      linked_with_provider: "%{provider}と連携済み"
+      activity_type_tooltip: 投資取引の種類
+      possible_duplicate: 重複？
+      potential_duplicate_tooltip: 別の入出金と重複している可能性があります
+      review_recommended: 確認
+      review_recommended_tooltip: 金額の差が大きいため、重複かどうかの確認をおすすめします
+      scheduled: 予定
+      scheduled_tooltip: 未来の日付です。その日まで残高に影響しません
+      split: 分割
+      split_tooltip: この入出金は複数に分割されています
+      split_child_tooltip: 分割された入出金の一部です
+      transfer_hint: 振替？
+      transfer_hint_dismiss: 振替ではない
+      transfer_hint_tooltip: 別の口座に、振替の相手と思われる入出金があります。押すと紐づけられます
+      view_merchant: 支払先を見る
+    merge_duplicate:
+      success: 入出金を統合しました
+      failure: 入出金を統合できませんでした
+    dismiss_duplicate:
+      success: 別々の入出金として残しました
+      failure: 重複の候補を取り消せませんでした
+    reconcile:
+      success: "「%{status}」にしました"
+      failure: 照合の状態を更新できませんでした
+      unavailable: この家族では照合が有効になっていません
+      not_manual_account: 照合の状態は手入力の口座（銀行連携なし）にのみ設定できます
+      statuses:
+        unreconciled: 未照合
+        cleared: 確認済み
+        reconciled: 照合済み
+      badge:
+        unreconciled_tooltip: まだ明細と照合していません。押すと確認済みになります。
+        cleared_tooltip: 明細で確認しましたが、照合は完了していません。押すと照合済みになります。
+        reconciled_tooltip: この明細期間は照合済みです。押すと未照合に戻ります。
+    pending_duplicate_merge:
+      possible_duplicate: 重複？
+      possible_duplicate_short: 重複？
+      review_recommended: 確認
+      review_recommended_short: 確認
+      confirm_title: "確定済みの入出金（%{posted_amount}）と統合"
+      reject_title: 別々の入出金として残す
+    summary:
+      total_transactions: 入出金の件数
+      scheduled_count:
+        one: "予定%{count}件を含む"
+        other: "予定%{count}件を含む"
+      income: 収入
+      expenses: 支出
+      inflow: 入金
+      outflow: 出金
+    header:
+      edit_categories: カテゴリを編集
+      edit_imports: インポートを編集
+      edit_merchants: 支払先を編集
+      edit_tags: タグを編集
+      import: インポート
+    index:
+      title: 入出金
+      transaction: 入出金
+      transactions: 入出金
+      import: インポート
+      new_rule: 新しいルール
+      edit_rules: ルールを編集
+      edit_categories: カテゴリを編集
+      edit_tags: タグを編集
+      edit_merchants: 支払先を編集
+      edit_imports: インポートを編集
+      new_transaction: 新しい入出金
+      categorize_button:
+        one: カテゴリ分け（1）
+        other: "カテゴリ分け（%{count}）"
+    categorizes:
+      show:
+        exit: 終了
+        skip: スキップ
+        remaining:
+          one: 未分類の入出金は残り1件です
+          other: "未分類の入出金は残り%{count}件です"
+        transaction_count:
+          one: 入出金1件
+          other: "入出金%{count}件"
+        transactions_hint: チェックを外すと除外できます。行ごとに別のカテゴリを設定することもできます。
+        assign_category: カテゴリを設定
+        assign_category_prompt: "→ 設定"
+        filter_placeholder: カテゴリを検索...
+        col_transaction: 入出金
+        col_date: 日付
+        col_amount: 金額
+        col_category: カテゴリ
+        type_income: 収入
+        type_expense: 支出
+        create_rule_label: カテゴリ分けのルールを作成
+        rule_description_prefix: "今後の%{type}のうち、名前に次の文字を含むもの:"
+        rule_description_suffix: にも、このカテゴリを設定します。
+        no_categories: 一致するカテゴリがありません
+        all_done: すべての入出金をカテゴリ分けしました
+      create:
+        categorized:
+          one: 入出金1件をカテゴリ分けしました
+          other: "入出金%{count}件をカテゴリ分けしました"
+        rule_creation_failed: 入出金はカテゴリ分けしましたが、ルールを作成できませんでした（すでにある可能性があります）。
+      entry_row:
+        include_checkbox: "%{name}を含める"
+        assign_category_select: "%{name}のカテゴリを設定"
+    list:
+      drag_drop_title: CSVをドロップしてインポート
+      drag_drop_subtitle: 入出金を直接アップロードします
+      transaction: 入出金
+      transactions: 入出金
+    toggle_recurring_section: 今後の定期的な入出金の表示を切り替え
+    search:
+      filters:
+        balance_updates: 残高
+        account: 口座
+        date: 日付
+        type: 種類
+        status: 状態
+        reconcile_status: 照合
+        reconcile_status_hint: 手入力の口座のみが対象です。
+        amount: 金額
+        category: カテゴリ
+        tag: タグ
+        merchant: 支払先
+        ai: AI
+        attachment: 添付ファイル
+    convert_to_trade:
+      title: 証券の売買に変換
+      description: この入出金を銘柄情報付きの売買に変換します
+      date_label: "日付:"
+      account_label: "口座:"
+      amount_label: "金額:"
+      security_label: 銘柄
+      security_prompt: 銘柄を選択...
+      security_custom: "+ ティッカーを入力"
+      security_not_listed_hint: 銘柄が見つからない場合は、一覧の一番下にある「ティッカーを入力」を選んでください。
+      ticker_placeholder: AAPL
+      ticker_hint: "株式やETFのティッカーを入力してください（例: AAPL、MSFT）"
+      ticker_search_placeholder: ティッカーを検索...
+      ticker_search_hint: ティッカーや会社名で検索するか、ティッカーを直接入力してください
+      price_mismatch_title: 価格が一致しない可能性があります
+      price_mismatch_message: "入力した価格（1株%{entered_price}）は、%{ticker}の現在の市場価格（%{market_price}）と大きく異なります。銘柄の選択が誤っている場合は、「ティッカーを入力」で正しい銘柄を指定してください。"
+      quantity_label: 数量（株数）
+      quantity_placeholder: "例: 20"
+      quantity_hint: 売買した株数
+      price_label: 1株あたりの価格
+      price_placeholder: "例: 52.15"
+      price_hint: "1株あたりの価格（%{currency}）"
+      qty_or_price_hint: "数量と価格の少なくとも一方を入力してください。もう一方は入出金の金額（%{amount}）から計算されます。"
+      trade_type_label: 売買の種類
+      trade_type_hint: 証券の買付または売却
+      exchange_label: 取引所（任意）
+      exchange_placeholder: XNAS
+      exchange_hint: 空欄にすると自動で判定します
+      cancel: キャンセル
+      submit: 売買に変換
+      success: 入出金を売買に変換しました
+      conversion_note: "変換元の入出金: %{original_name}（%{original_date}）"
+      errors:
+        not_investment_account: 売買に変換できるのは投資口座の入出金のみです
+        already_converted: この入出金はすでに変換または除外されています
+        enter_ticker: ティッカーを入力してください
+        security_not_found: 選択した銘柄はもう存在しません。別の銘柄を選んでください。
+        select_security: 銘柄を選択または入力してください
+        enter_qty_or_price: 数量または1株あたりの価格を入力してください。もう一方は入出金の金額から計算されます。
+        invalid_qty_or_price: 数量または価格が正しくありません。正の値を入力してください。
+        conversion_failed: "入出金を変換できませんでした: %{error}"
+        unexpected_error: "変換中に予期しないエラーが発生しました: %{error}"
+    searches:
+      filters:
+        balance_updates_filter:
+          always_shown: 常に表示する設定になっています。変更は次の画面で行います：
+          hint: この表示にのみ適用されます。常に表示するには、次の画面で有効にしてください：
+          preferences_link: 基本設定
+          show: 同期した残高の更新を表示
+        account_filter:
+          filter_accounts: 口座を絞り込む
+        category_filter:
+          filter_category: カテゴリを絞り込む
+        date_filter:
+          start_date: 開始日
+          end_date: 終了日
+        merchant_filter:
+          filter_merchants: 支払先を絞り込む
+        tag_filter:
+          filter_tags: タグを絞り込む
+        amount_filter:
+          equal_to: 等しい
+          greater_than: より大きい
+          less_than: より小さい
+          placeholder: '0'
+        badge:
+          balance_updates: 同期した残高
+          expense: 支出
+          income: 収入
+          on_or_after: "%{date}以降"
+          on_or_before: "%{date}以前"
+          transfer: 振替
+          confirmed: 確定済み
+          pending: 未確定
+          ai_current: AI
+          ai_history: AIの履歴
+          attachment_with: 添付あり
+          attachment_without: 添付なし
+          budget: "予算: %{name}"
+        attachment_filter:
+          with: 添付あり
+          without: 添付なし
+        ai_filter:
+          current: AI
+          current_description: 自動（AIまたはベイズ）で設定されたカテゴリのままです。
+          history: AIの履歴
+          history_description: 自動でカテゴリ分けされた後、カテゴリが変更されています。
+        type_filter:
+          expense: 支出
+          income: 収入
+          transfer: 振替
+        status_filter:
+          confirmed: 確定済み
+          pending: 未確定
+      menu:
+        account_filter: 口座
+        amount_filter: 金額
+        apply: 適用
+        cancel: キャンセル
+        category_filter: カテゴリ
+        clear_filters: 絞り込みを解除
+        date_filter: 日付
+        loading: 絞り込み条件を読み込んでいます...
+        merchant_filter: 支払先
+        reconcile_status_filter: 照合
+        status_filter: 状態
+        tag_filter: タグ
+        type_filter: 種類
+      search:
+        equal_to: 等しい
+        greater_than: より大きい
+        less_than: より小さい
+      form:
+        toggle_selection_checkboxes: すべてのチェックボックスを切り替え
+        search_placeholder: 入出金を検索...
+        filter: 絞り込み
+    attachments:
+      too_many_parts: "一度に送れるファイルは%{count}件までです"
+      cannot_exceed: "入出金1件に添付できるファイルは%{count}件までです"
+      uploaded_one: 添付ファイルをアップロードしました
+      uploaded_many: "添付ファイル%{count}件をアップロードしました"
+      failed_upload: "添付ファイルをアップロードできませんでした: %{error}"
+      no_files_selected: アップロードするファイルが選択されていません
+      attachment_deleted: 添付ファイルを削除しました
+      failed_delete: "添付ファイルを削除できませんでした: %{error}"
+      upload_failed: 添付ファイルをアップロードできませんでした。もう一度試すか、サポートにお問い合わせください。
+      delete_failed: 添付ファイルを削除できませんでした。もう一度試すか、サポートにお問い合わせください。
+      upload: アップロード
+      no_attachments: 添付ファイルはありません
+      select_up_to: "ファイルを%{count}件まで選択できます（画像またはPDF、1件%{size}MBまで） • %{count}件中%{used}件使用"
+      files:
+        one: ファイル（1）
+        other: "ファイル（%{count}）"
+      browse_to_add: ファイルを選択して追加
+      max_reached: "ファイル数の上限に達しました（%{count}/%{max}）。追加するには、既存のファイルを削除してください。"

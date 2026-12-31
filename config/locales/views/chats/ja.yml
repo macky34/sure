@@ -1,0 +1,52 @@
+---
+ja:
+  chats:
+    demo_banner_title: デモモード
+    demo_banner_message: "Vercel AI Gatewayの無料枠を使っています。テストのためモデルを頻繁に変えるので、結果が変わる場合があります。会話の送信先はVercelのドキュメントをご確認ください。🤖"
+    thinking: 考えています...
+    waiting_in_line: 順番を待っています...
+    reservation:
+      ready_html: "メッセージにすぐ対応できるよう、一部のバックグラウンド処理を後回しにしました。%{countdown}秒後に再開します。そのまま入力してください。"
+      busy: バックグラウンド処理がまもなく終わります。そのまま入力してください。
+    worker_unhealthy_warning: バックグラウンド処理が停止または混雑しているため、AIの回答が届かない可能性があります。Sidekiqのワーカーが動いているか確認してください。
+    ai_greeting:
+      greeting: "こんにちは、%{name}さん。家計についてお手伝いするAIです。Webと口座のデータを利用できます。"
+      there: お客様
+      commands_hint_html: "<span class=\"bg-container border border-secondary px-1.5 py-0.5 rounded font-mono text-xs\">/</span>でコマンドを使えます"
+      questions_intro: "質問の例:"
+      evaluate_portfolio: 投資ポートフォリオを評価する
+      spending_insights: 支出の傾向を見る
+      unusual_patterns: 普段と違う動きを探す
+    chat:
+      edit_chat_title: チャットの名前を編集
+      delete_chat: チャットを削除
+    chat_nav:
+      all_chats: すべてのチャット
+      start_new_chat: 新しいチャットを始める
+      edit_chat_title: チャットの名前を編集
+      delete_chat: チャットを削除
+    error:
+      retry: 再試行
+    destroy:
+      notice: チャットを削除しました
+    index:
+      chats: チャット
+      new_chat: 新しいチャット
+    new:
+      default_title: "新しいチャット %{timestamp}"
+    update:
+      success: チャットを更新しました
+    ai_consent:
+      title: AIチャットを有効にする
+      available_description: AIチャットは、データをもとに家計の質問に答えたり、傾向を示したりします。使うには、この機能を有効にしてください。
+      unavailable_description_html: "AIアシスタントを使うには、環境変数<code class=\"bg-surface-inset px-1 py-0.5 rounded font-mono text-xs\">OPENAI_ACCESS_TOKEN</code>を設定するか、セルフホストの設定画面で設定してください。"
+      enable_button: AIチャットを有効にする
+      disable_note: いつでも無効にできます。有効にすると、チャット、請求、書類検索でAIを使い、メッセージ、入出金、書類を匿名化せずにAIの提供元へ送信します。
+      family_note: 家族の管理者が有効にすると、AIによるカテゴリ分けと支払先の検出も家族全体で有効になります。その際、入出金の名前、メモ、金額、支払先名、収入・支出の区別、カテゴリ名を送信します。
+  assistant_messages:
+    assistant_message:
+      assistant_reasoning: アシスタントの考え方
+    tool_calls:
+      tool_calls: ツールの呼び出し
+      function: "関数:"
+      arguments: "引数:"

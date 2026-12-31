@@ -40,7 +40,7 @@ module LanguagesHelper
     hy: "Armenian",
     id: "Indonesian",
     it: "Italian",
-    ja: "Japanese",
+    ja: "日本語",
     ko: "Korean",
     lt: "Lithuanian",
     lv: "Latvian",
