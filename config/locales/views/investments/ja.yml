@@ -1,0 +1,206 @@
+---
+ja:
+  investments:
+    edit:
+      edit: "%{account}を編集"
+    form:
+      none: なし
+      subtype_prompt: 投資の種類を選択
+    new:
+      title: 口座の残高を入力
+    show:
+      chart_title: 評価額の合計
+    subtypes:
+      brokerage:
+        short: "証券口座"
+        long: "証券口座"
+      cash_management:
+        short: "CMA"
+        long: "現金管理口座（CMA）"
+      401k:
+        short: "401(k)"
+        long: "401(k)"
+      roth_401k:
+        short: "Roth 401(k)"
+        long: "Roth 401(k)"
+      403b:
+        short: "403(b)"
+        long: "403(b)"
+      457b:
+        short: "457(b)"
+        long: "457(b)"
+      tsp:
+        short: "TSP"
+        long: "連邦職員向け貯蓄制度（TSP）"
+      ira:
+        short: "IRA"
+        long: "個人退職口座（Traditional IRA）"
+      roth_ira:
+        short: "Roth IRA"
+        long: "Roth IRA"
+      sep_ira:
+        short: "SEP IRA"
+        long: "SEP IRA"
+      simple_ira:
+        short: "SIMPLE IRA"
+        long: "SIMPLE IRA"
+      529_plan:
+        short: "529プラン"
+        long: "教育資金積立プラン（529）"
+      hsa:
+        short: "HSA"
+        long: "医療貯蓄口座（HSA）"
+      ugma:
+        short: "UGMA"
+        long: "未成年者向け管理口座（UGMA）"
+      utma:
+        short: "UTMA"
+        long: "未成年者向け管理口座（UTMA）"
+      stock_plan:
+        short: "株式報酬"
+        long: "勤務先の株式報酬（RSU、ストックオプション）"
+      isa:
+        short: "ISA"
+        long: "個人貯蓄口座（ISA、英国）"
+      lisa:
+        short: "LISA"
+        long: "ライフタイムISA（英国）"
+      sipp:
+        short: "SIPP"
+        long: "自己投資型個人年金（SIPP、英国）"
+      workplace_pension_uk:
+        short: "職域年金"
+        long: "職域年金（英国）"
+      rrsp:
+        short: "RRSP"
+        long: "登録退職貯蓄プラン（RRSP、カナダ）"
+      tfsa:
+        short: "TFSA"
+        long: "非課税貯蓄口座（TFSA、カナダ）"
+      resp:
+        short: "RESP"
+        long: "登録教育貯蓄プラン（RESP、カナダ）"
+      lira:
+        short: "LIRA"
+        long: "固定型退職口座（LIRA、カナダ）"
+      rrif:
+        short: "RRIF"
+        long: "登録退職所得ファンド（RRIF、カナダ）"
+      super:
+        short: "Super"
+        long: "スーパーアニュエーション（豪州）"
+      smsf:
+        short: "SMSF"
+        long: "自己管理型年金基金（SMSF、豪州）"
+      pea:
+        short: "PEA"
+        long: "Plan d'Épargne en Actions"
+      pillar_3a:
+        short: "Pillar 3a"
+        long: "個人年金（Pillar 3a、スイス）"
+      riester:
+        short: "Riester"
+        long: "Riester-Rente"
+      ike:
+        short: "IKE"
+        long: "個人退職口座（IKE、ポーランド）"
+      ikze:
+        short: "IKZE"
+        long: "個人退職保障口座（IKZE、ポーランド）"
+      nps:
+        short: "NPS"
+        long: "国民年金制度（NPS、インド）"
+      apy:
+        short: "APY"
+        long: "Atal Pension Yojana"
+      indian_stocks:
+        short: "インド株"
+        long: "インド株（Demat）"
+      indian_equity:
+        short: "インド株式"
+        long: "インド株式"
+      indian_etf:
+        short: "インドETF"
+        long: "インドETF"
+      life_insurance:
+        short: "生命保険"
+        long: "生命保険"
+      epf:
+        short: "EPF"
+        long: "従業員積立基金（EPF、インド）"
+      ppf:
+        short: "PPF"
+        long: "公的積立基金（PPF、インド）"
+      ssy:
+        short: "SSY"
+        long: "Sukanya Samriddhi Yojana"
+      nsc:
+        short: "NSC"
+        long: "国民貯蓄証書（NSC、インド）"
+      scss:
+        short: "SCSS"
+        long: "高齢者貯蓄制度（SCSS、インド）"
+      fd:
+        short: "定期預金"
+        long: "定期預金（FD）"
+      rd:
+        short: "積立預金"
+        long: "積立定期預金（RD）"
+      pomis:
+        short: "POMIS"
+        long: "郵便局の月次収入制度（POMIS、インド）"
+      kvp:
+        short: "KVP"
+        long: "Kisan Vikas Patra"
+      gold_etf:
+        short: "金ETF"
+        long: "金ETF"
+      gold_mf:
+        short: "金投資信託"
+        long: "金投資信託"
+      sgb:
+        short: "SGB"
+        long: "ソブリン金債券（SGB、インド）"
+      g_sec:
+        short: "国債"
+        long: "国債（G-Sec、インド）"
+      sdl:
+        short: "SDL"
+        long: "州開発債（SDL、インド）"
+      corporate_bond:
+        short: "社債"
+        long: "社債"
+      infrastructure_bond:
+        short: "インフラ債"
+        long: "インフラ債"
+      tax_free_bond:
+        short: "非課税債"
+        long: "非課税債"
+      pension:
+        short: "年金"
+        long: "年金"
+      retirement:
+        short: "退職口座"
+        long: "退職口座"
+      mutual_fund:
+        short: "投資信託"
+        long: "投資信託"
+      gold:
+        short: "金"
+        long: "金（現物またはデジタル）"
+      angel:
+        short: "エンジェル投資"
+        long: "エンジェル投資"
+      trust:
+        short: "信託"
+        long: "信託"
+      other:
+        short: "その他"
+        long: "その他の投資"
+    value_tooltip:
+      cash: 現金
+      holdings: 保有銘柄
+      projected: 見込み残高
+      scheduled: 予定
+      total: 資産残高
+      total_value_tooltip: 資産残高は、証券口座の現金（取引に使える金額）と、保有銘柄の現在の時価を合計した金額です。

@@ -1,0 +1,218 @@
+---
+# 日本から使わない銀行の連携パネルと、IBKRの画面に出る英語の項目名は、あえて英語のまま（未定義）にしている
+ja:
+  settings:
+    providers:
+      update:
+        updated_successfully: 連携サービスの設定を更新しました
+        no_changes: 変更はありませんでした
+      not_authorized: 権限がありません
+      bank_sync:
+        page_title: 口座の連携
+        lede: 外部の口座とつなぐと、入出金、残高、保有銘柄がSureに自動で取り込まれます。
+      status:
+        ok: 連携中
+        warn: 対応が必要
+        err: エラー
+        "off": 未設定
+      maturity:
+        beta: ベータ版
+        alpha: アルファ版
+      drawer_trust_statement: 読み取り専用で接続します。Sureがお金を動かすことはできません。認証情報は暗号化して保存します。
+      drawer_trust_statement_encryption_unconfigured: 読み取り専用で接続します。Sureがお金を動かすことはできません。本番環境で認証情報を保存する前に、暗号化キーを明示的に設定してください。
+      provider_setup_encryption_warning:
+        title: 暗号化キーがありません
+        message: このサーバーには、Active Recordの暗号化キーが明示的に設定されていません。本番環境で認証情報を保存する前に、primary_key、deterministic_key、key_derivation_saltを設定してください。
+      setup_steps:
+        eyebrow: 設定手順
+        need_help: お困りですか？
+      connect: 連携
+      financekit:
+        app_store: App Store
+        coming_soon: 近日公開
+        description: Apple Walletの連携は、iOS版のSureアプリで管理します。同期されるのはアプリを開いている間だけで、バックグラウンドでの自動同期にはまだ対応していません。
+        summary: Walletの同期
+        accounts: 連携中の口座
+        linked_accounts:
+          one: 1口座を連携中
+          other: "%{count}口座を連携中"
+        status:
+          active: 同期は有効です
+          repair_required: 修復が必要です。iOS版のSureアプリを開いてください
+        last_accepted_at: Sureが最後に受信した日時
+        last_imported_at: 家族のデータに最後に取り込んだ日時
+        not_yet: まだありません
+      groups:
+        your_connections: 連携中のサービス
+        available: 利用できるサービス
+        empty_available: 利用できるサービスはすべて連携済みです。
+      health_strip:
+        connected: 連携中
+        needs_attention: 要対応
+        accounts_syncing: 同期中の口座
+        last_synced: "最終同期: %{time}前"
+      meta:
+        sync_error: 同期エラー
+        no_recent_sync: 同期が遅れています
+        reconsent_required: 再同意が必要
+        login_required: ログインが必要
+        login_expires_soon: "ログインの期限まであと%{time}（%{at}）"
+        reconsent_needed:
+          one: 1日以内に再同意が必要
+          other: "%{count}日以内に再同意が必要"
+        last_synced: "%{time}前に同期"
+      sync_all: すべて同期
+      sync_all_in_progress: 連携中のサービスをすべて同期しています…
+      sync_all_recently: すでに同期中です。しばらくしてからもう一度お試しください。
+      sync_provider: 今すぐ同期
+      sync_provider_in_progress: 同期を始めました。
+      recently_synced: 同期したばかりです。しばらくしてからもう一度お試しください。
+      taglines:
+        financekit: iOS版のSureアプリを通じて、FinanceKitの口座（一部）を同期します。
+        akahu: Akahuを通じて、ニュージーランドの金融機関を同期します。
+        simplefin: SimpleFINプロトコルで、米国の銀行口座と連携します。
+        lunchflow: 英国、EU、米国など40か国以上、2万以上の銀行と連携します。
+        redbark: Redbarkのオープンバンキングで、オーストラリアの銀行口座を同期します。
+        up: 個人用アクセストークンで、オーストラリアのUpの口座を同期します。
+        monobank: 個人用APIトークンで、ウクライナのMonobankのカードと貯金を同期します。
+        fio: 読み取り専用のAPIトークンで、Fio bankaの口座を同期します。
+        enable_banking: PSD2のオープンバンキングで、欧州の銀行口座を同期します。
+        truelayer: TrueLayerのオープンバンキングで、英国の銀行口座とクレジットカードを同期します。
+        coinstats: 複数のウォレットと取引所にある暗号資産をまとめて記録します。
+        wise: Wiseの多通貨残高と海外送金を自動で同期します。
+        mercury: Mercuryの法人口座を自動で同期します。
+        brex: 読み取り専用で、Brexの現金と法人カードの利用を同期します。
+        coinbase: Coinbaseの暗号資産を取り込み、運用成績を記録します。
+        binance: 読み取り専用のAPIキーで、Binanceの現物残高を同期します。
+        kraken: 読み取り専用のAPIキーで、Krakenの残高と現物取引の約定を同期します。
+        coinspot: 読み取り専用のAPIキーで、CoinSpotの残高、豪ドル評価額、送受信、入出金、注文履歴を同期します。
+        onchain_wallet: 自分で管理するBitcoin、EVM、Solana、Cosmos、Polkadotのウォレットを、公開アドレスで記録します。
+        snaptrade: SnapTradeを通じて、証券口座と連携します。
+        trading212: 読み取り専用のAPIキーで、Trading 212の投資資産を同期します。
+        sharesight: SharesightのAPIで、記録しているポートフォリオを同期します。
+        trade_republic: 読み取り専用の安全なWebログインで、Trade Republicの投資口座を同期します。
+        ibkr: Flex Queryで、Interactive Brokersの投資口座を同期します。
+        questrade: QuestradeのAPIで、Questradeの投資口座を直接同期します。
+        indexa_capital: Indexa Capitalの自動運用資産を記録します。
+        sophtron: 米国とカナダの銀行や公共料金と連携します。
+        plaid: Plaidを通じて、米国の数千の金融機関と連携します。
+        plaid_eu: Plaidを通じて、欧州の金融機関と連携します（PSD2・オープンバンキング）。
+      search_filters:
+        aria_label: 連携サービスを検索
+        placeholder: 連携サービスを検索
+        chips:
+          all: すべて
+          bank: 銀行
+          crypto: 暗号資産
+          investment: 投資
+      empty_filter: 条件に合う連携サービスがありません。
+      clear_filter: 絞り込みを解除
+      encryption_error:
+        title: 暗号化キーがありません
+        message: 口座の連携には、Active Recordの暗号化の設定が必要です。Railsのcredentialsまたは環境変数で、primary_key、deterministic_key、key_derivation_saltを設定してください。
+      provider_form:
+        save_and_connect: 保存して連携
+      not_found: 連携サービスが見つかりません。
+      sync_provider_no_items: 同期できる連携がありません。
+      coinbase_panel:
+        setup_instructions: "Coinbaseと連携する手順:"
+        step1_html: <a href="https://portal.cdp.coinbase.com/projects/api-keys" target="_blank" rel="noopener noreferrer" class="text-primary underline">CoinbaseのAPI設定</a>を開きます
+        step2: 読み取り専用の権限（口座の表示、取引の表示）で、新しいAPIキーを作成します
+        step3: APIキーとAPIシークレットをコピーして、下に貼り付けます
+        api_key_label: APIキー
+        api_key_placeholder: CoinbaseのAPIキーを入力
+        api_secret_label: APIシークレット
+        api_secret_placeholder: CoinbaseのAPIシークレットを入力
+        connect_button: Coinbaseと連携
+        syncing: 同期しています...
+        sync: 同期
+        disconnect: 連携を解除
+        disconnect_confirm: このCoinbaseの連携を解除しますか？同期した口座は、手入力の口座になります。
+      binance_panel:
+        setup_instructions: "Binanceと連携するには、読み取り専用のAPIキーを作成します:"
+        step1_html: <a href="https://www.binance.com/en/my/settings/api-management" target="_blank" rel="noopener noreferrer" class="underline">BinanceのAPI管理</a>を開きます
+        step2: 「Enable Reading」の権限だけを付けて、新しいAPIキーを作成します
+        step3: APIキーとシークレットを下に貼り付けます
+        no_withdraw_title: 読み取り専用のキーだけを使ってください
+        no_withdraw_body: BinanceのAPIキーを作成するときは、出金の権限を有効にしないでください。Sureに必要なのは読み取りの権限だけです。
+        ip_hint_title: IPアドレスの許可が必要です
+        ip_hint_body: "BinanceのAPIキーの許可リストに、このサーバーの送信元IPアドレスを追加してください:"
+        ip_hint_contact_admin: このサーバーの送信元IPアドレスは、管理者に確認してください。
+        api_key_label: APIキー
+        api_key_placeholder: BinanceのAPIキーを貼り付け
+        api_secret_label: APIシークレット
+        api_secret_placeholder: BinanceのAPIシークレットを貼り付け
+        connect_button: Binanceと連携
+        syncing: 同期しています...
+        sync: 同期
+        historical_import: 過去のデータの取り込み設定
+        sync_start_date_label: 取り込みの開始日
+        sync_start_date_help: 過去の取引をいつまでさかのぼって取得するかを選んでください。
+        disconnect: 連携を解除
+        disconnect_confirm: Binanceの連携を解除しますか？
+      kraken_panel:
+        step1_html: <a href="https://pro.kraken.com/app/settings/api" target="_blank" rel="noopener noreferrer" class="underline">KrakenのAPI設定</a>を開きます
+        step2: 「Query Funds」と「Query Closed Orders & Trades」の権限だけを付けて、APIキーを作成します。
+        step3: APIキーと秘密鍵を下に貼り付けます。
+        read_only_title: 読み取り専用で同期します
+        read_only_body: 取引、取り消し、出金、エクスポート、台帳、Earn、ステーキング、送金の権限は付けないでください。Sureが取り込むのは、残高、保有銘柄、現物取引の約定だけです。
+        default_connection_name: Kraken
+        add_connection: Krakenの連携を追加
+        update_connection: 連携を更新
+        connection_name_label: 連携の名前
+        connection_name_placeholder: "例: メインのKraken"
+        api_key_label: APIキー
+        api_key_placeholder: KrakenのAPIキーを貼り付け
+        keep_api_key_placeholder: 現在のAPIキーを使い続ける場合は空欄
+        api_secret_label: 秘密鍵
+        api_secret_placeholder: Krakenの秘密鍵を貼り付け
+        keep_api_secret_placeholder: 現在の秘密鍵を使い続ける場合は空欄
+        setup_accounts: 口座を設定
+        syncing: 同期しています...
+        sync: 同期
+        disconnect: 連携を解除
+        disconnect_confirm: "%{name}の連携を解除しますか？"
+      onchain_wallet_panel:
+        add_wallet: ウォレットを追加
+        advanced: 詳細設定
+        disconnect_all: すべてのウォレットの連携を解除
+        disconnect_all_confirm: 記録しているすべてのアドレスと、その口座を削除します。続けますか？
+        etherscan_api_key_label: EtherscanのAPIキー（任意）
+        etherscan_api_key_placeholder: EtherscanのAPIキーを貼り付け
+        etherscan_hint: Ethereumの読み取りにキーは必要ありません。Etherscanのキーを追加すると、Ethereumのアクセス上限だけが上がります。
+        keep_etherscan_api_key: 現在のキーを使い続ける場合は空欄
+        manage_wallets: ウォレットを管理
+        keyless_body: Sureが読み取るのは、ブロックチェーン上の公開データだけです。秘密鍵、シードフレーズ、署名は使わず、資産を動かすことはできません。
+        keyless_title: 読み取り専用で、秘密鍵は不要です
+        save: 保存
+        sync_start_date_hint: この日より前の送受信は無視します。空欄にすると、エクスプローラーが返すすべての送受信を取り込みます。
+        sync_start_date_label: この日より前の送受信を無視
+      ibkr_panel:
+        add_connection: Interactive Brokersの連携を追加
+        connection_name_label: 連携の名前
+        connection_name_placeholder: "例: IBKR メイン口座"
+        disconnect: 連携を解除
+        disconnect_confirm_named: "%{name}の連携を解除しますか？"
+        setup_accounts: 口座を設定
+        steps:
+          step_1: IBKRのクライアントポータルで、「Performance & Reports」→「Flex Queries」を開きます。
+          step_2: 「Activity Flex Query」の「+」アイコンを押して、新しいクエリを作成します。
+          step_3: クエリに名前（例「Sure Sync」）を付けます。次に、下の「Flex Query」の詳細を見ながら、記載の項目と設定を有効にします。
+          step_4: クエリを保存して「Query ID」を控えます。続いて「Flex Web Service Configuration」の歯車アイコンから、アクセス用のトークンを発行します。
+          step_5: Query IDとトークンを下に貼り付けて保存します。その後、「口座」画面で、見つかったIBKRの口座を連携します。
+        flex_query_details:
+          eyebrow: Flex Query
+          title: セクション、項目、設定
+          summary: 開くと、IBKRのActivity Flex Queryに必要なセクション、項目、設定を確認できます。
+          sections_heading: 有効にするセクションと項目（IBKRの画面の表記）
+          configuration_heading: クエリの設定（IBKRの画面の表記）
+        report_window_note: IBKRのFlexレポートに含まれるのは、IBKRで設定した期間のデータだけです。Sureは、現在の保有銘柄のすべてと、このレポートから直近365日までの取引を取り込みます。
+        sync: 同期
+        query_id_label: Query ID
+        query_id_placeholder_new: IBKRのFlex Query IDを入力
+        query_id_placeholder_existing: 現在のQuery IDを使い続ける場合は空欄
+        token_label: トークン
+        token_placeholder_new: IBKRのFlex Web Serviceのトークンを入力
+        token_placeholder_existing: 現在のトークンを使い続ける場合は空欄
+        update_configuration: 設定を更新
+        not_configured: 未設定です。

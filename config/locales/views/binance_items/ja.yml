@@ -1,0 +1,81 @@
+---
+ja:
+  binance_items:
+    create:
+      default_name: Binance
+      success: Binanceと連携しました。口座を同期しています。
+    update:
+      success: Binanceの設定を更新しました。
+    destroy:
+      success: Binanceの連携の削除を予約しました。
+    select_accounts:
+      connection_unavailable: このBinanceの連携は利用できません。連携サービスの設定で選び直してください。
+      no_credentials_configured: 口座を追加する前に、連携サービスの設定でBinanceと連携してください。
+      select_connection: 連携サービスの設定でBinanceの連携を選んでください。
+    setup_accounts:
+      title: Binanceの口座を取り込む
+      historical_import: 過去のデータの取り込み
+      subtitle: 記録するポートフォリオを選択
+      instructions: 取り込むBinanceのポートフォリオを選んでください。残高があるものだけを表示しています。
+      no_accounts: 取り込める口座はすべて取り込み済みです。
+      accounts_count:
+        one: "取り込める口座: %{count}件"
+        other: "取り込める口座: %{count}件"
+      select_all: すべて選択
+      import_selected: 選択した口座を取り込む
+      cancel: キャンセル
+      creating: 取り込んでいます...
+    complete_account_setup:
+      invalid_sync_start_date: 同期の開始日には、過去の正しい日付を指定してください。
+      success:
+        one: "口座を%{count}件取り込みました"
+        other: "口座を%{count}件取り込みました"
+      none_selected: 口座が選択されていません
+      no_accounts: 取り込める口座がありません
+    binance_item:
+      provider_name: Binance
+      syncing: 同期しています...
+      reconnect: 認証情報の更新が必要です
+      deletion_in_progress: 削除しています...
+      sync_status:
+        no_accounts: 口座が見つかりません
+        all_synced:
+          one: "%{count}口座を同期済み"
+          other: "%{count}口座を同期済み"
+        partial_sync: "%{linked_count}件を同期済み、%{unlinked_count}件は設定が必要"
+      status: "最終同期: %{timestamp}前"
+      status_with_summary: "最終同期: %{timestamp}前・%{summary}"
+      status_never: 未同期
+      delete: 削除
+      no_accounts_title: 口座が見つかりません
+      no_accounts_message: 同期が終わると、Binanceのポートフォリオがここに表示されます。
+      update_credentials: 認証情報を更新
+      setup_needed: 口座を取り込めます
+      setup_description: 記録するBinanceのポートフォリオを選んでください。
+      setup_action: 口座を取り込む
+      import_accounts_menu: 口座を取り込む
+      stale_rate_warning: "%{date}の正確な為替レートを取得できなかったため、残高は概算です。次回の同期で更新します。"
+    select_existing_account:
+      title: Binanceの口座と連携
+      no_accounts_found: Binanceの口座が見つかりません。
+      wait_for_sync: Binanceの同期が終わるまでお待ちください
+      check_provider_health: BinanceのAPIの認証情報が有効か確認してください
+      currently_linked_to: "現在の連携先: %{account_name}"
+      link: 連携
+      cancel: キャンセル
+    link_existing_account:
+      success: Binanceの口座と連携しました
+      errors:
+        only_manual: Binanceと連携できるのは、手入力の口座だけです
+        invalid_binance_account: Binanceの口座が正しくありません
+  binance_item:
+    syncer:
+      checking_credentials: 認証情報を確認しています...
+      credentials_invalid: APIの認証情報が正しくありません。APIキーとシークレットを確認してください。
+      importing_accounts: Binanceから口座を取り込んでいます...
+      checking_configuration: 口座の設定を確認しています...
+      accounts_need_setup:
+        one: "%{count}口座の設定が必要です"
+        other: "%{count}口座の設定が必要です"
+      processing_accounts: 口座のデータを処理しています...
+      calculating_balances: 残高を計算しています...

@@ -1,0 +1,22 @@
+---
+ja:
+  activerecord:
+    errors:
+      models:
+        transfer:
+          attributes:
+            base:
+              inflow_cannot_be_in_multiple_transfers: 入金の明細を複数の振替に含めることはできません
+              must_be_from_different_accounts: 振替には異なる口座を指定してください
+              must_be_from_same_family: 振替は同じ家族の口座間で行ってください
+              must_be_within_date_range: 振替の入出金の日付は、4日以内の差にしてください
+              must_have_opposite_amounts: 振替の入出金は、金額の正負が逆である必要があります
+              must_have_single_currency: 振替の通貨は1つにしてください
+              outflow_cannot_be_in_multiple_transfers: 出金の明細を複数の振替に含めることはできません
+          different_accounts: 異なる口座を指定してください
+          same_family: 同じ家族の口座を指定してください
+          opposite_amounts: 金額の正負が逆である必要があります
+          within_days: "%{count}日以内にしてください"
+  transfer:
+    name: "%{to_account}への振替"
+    payment_name: "%{to_account}への支払い"

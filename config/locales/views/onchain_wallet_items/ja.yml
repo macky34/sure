@@ -1,0 +1,111 @@
+---
+ja:
+  onchain_wallet_items:
+    choose_chain:
+      activity_found: 取引あり
+      explanation: このアドレスの形式は複数のネットワークで使われており、残高はネットワークごとに異なります。記録したいネットワークを選んでください。
+      no_activity_found: 取引なし
+      subtitle: "%{address}"
+      title: どのネットワークですか？
+    destroy:
+      success: 自己管理ウォレットの連携の削除を予約しました。
+    disconnect_asset:
+      success: "%{symbol}の記録を停止しました。口座と履歴は残しています。"
+    disconnect_wallet:
+      success:
+        one: このアドレスの資産1件の記録を停止しました。
+        other: "このアドレスの資産%{count}件の記録を停止しました。"
+    enable_crypto_prices:
+      not_self_hosted: この環境では、市場データの取得元はサーバーの運営者が設定します。
+      success: 暗号資産の価格取得を有効にしました。次回の同期後に、ウォレットの評価額が表示されます。
+    errors:
+      address_required: ウォレットのアドレスを入力してください。
+      already_linked: このネットワークの同じアドレスは、すでに記録しています。記録する資産を変更するには「トークンを確認」を使ってください。
+      chain_unreachable: このネットワークの公開エクスプローラーに接続できませんでした。しばらくしてからもう一度お試しください。
+      rate_limited: 公開エクスプローラーのアクセス制限に達しています。数分後にもう一度お試しください。
+      unexpected: このウォレットの読み取り中に問題が発生しました。詳細はサポート用に記録しました。
+      unrecognized_address: 対応しているネットワークのアドレスではないようです。
+      wallet_not_found: このウォレットは、この連携では記録していません。
+    link_wallet:
+      errors:
+        none_tracked: "%{assets}を追加できず、何も記録されませんでした。しばらくしてからもう一度お試しください。"
+        nothing_selected: 記録する資産を1つ以上選んでください。
+        some_failed: "%{assets}は記録できなかったため、除外しました。"
+      success:
+        one: このウォレットの資産1件の記録を始めました。
+        other: "このウォレットの資産%{count}件の記録を始めました。"
+    manage:
+      assets_truncated: "このアドレスには一度に表示できる数を超えるトークンがあるため、信頼性の高い%{count}件だけを表示しています。すでに記録しているものは、引き続き同期します。"
+      disconnect_asset: 記録を停止
+      disconnect_asset_confirm: "%{symbol}の記録を停止しますか？口座と履歴は残りますが、更新されなくなります。"
+      disconnect_wallet: ウォレットの連携を解除
+      disconnect_wallet_confirm: このアドレスにあるすべての資産の記録を停止しますか？
+      history_note: 連携を解除しても口座と履歴は残り、更新だけが止まります。
+      history_truncated: このアドレスの送受信の一部を読み取れませんでした。1回の同期で取得できる量を超えているか、エクスプローラーに拒否されています。残高は正確ですが、一部の送受信が表示されていません。
+      native: ネイティブ通貨
+      no_wallets: 記録しているウォレットはまだありません。
+      review_tokens: トークンを確認
+      subtitle: この連携で読み取るアドレスと、それぞれで記録している資産です。
+      title: 自己管理ウォレットの管理
+    new_wallet:
+      address_label: ウォレットのアドレス
+      address_placeholder: bc1...、0x...、またはSolanaのアドレス
+      bitcoin_single_address_note: ビットコインは、1つのアドレスごとに記録します。拡張公開鍵（xpub、ypub、zpub）には対応していません。複数の派生アドレスに資金が分かれているウォレットでは、入力したアドレスの残高だけが表示されます。
+      chain_auto_detect: 自動で判別
+      chain_label: ネットワーク
+      continue: 続ける
+      read_only_note: 読み取るのは、ブロックチェーン上の公開データだけです。シードフレーズや秘密鍵は絶対に入力しないでください。
+      subtitle: 自分で鍵を管理しているウォレットを、公開アドレスで記録します。
+      title: 自己管理ウォレットを追加
+    onchain_wallet_item:
+      assets_tracked:
+        one: 資産1件を記録中
+        other: "資産%{count}件を記録中"
+      sync: 今すぐ同期
+      syncing: 同期しています...
+    wallet_card:
+      addresses_tracked:
+        one: アドレス1件を記録中
+        other: "アドレス%{count}件を記録中"
+      deletion_in_progress: 削除しています...
+      delete: 連携を削除
+      needs_attention: 確認が必要です
+      no_wallets_message: 連携サービスの設定でアドレスを追加すると、ここに表示されます。
+      no_wallets_title: 連携しているウォレットはまだありません
+      status: "%{timestamp}前に同期"
+      sync: 今すぐ同期
+      status_never: 未同期
+      syncing: 同期しています...
+    price_provider_warning:
+      body: 暗号資産の価格を取得できる市場データの取得元が有効になっていません。ウォレットの数量は記録されますが、評価額は0と表示されます。
+      enable: 暗号資産の価格取得を有効にする
+      exchange_rate_body: "暗号資産の価格は米ドル建てですが、%{currency}に換算するための為替レートの取得元が設定されていません。ウォレットの数量は記録されますが、評価額は0と表示されます。EXCHANGE_RATE_PROVIDERを設定してください。FrankfurterならAPIキーは不要です。"
+      exchange_rate_title: 為替レートの取得元が設定されていません
+      link: 市場データの設定を開く
+      title: 暗号資産の価格取得が設定されていません
+    provider_connection:
+      description: 自分で鍵を管理しているウォレットを、公開アドレスで記録します。
+      name: 自己管理ウォレット
+    review_tokens:
+      save: 記録する資産を保存
+      subtitle: "%{chain}・%{address}"
+      title: 記録する資産の確認
+    token_review:
+      import_selected: 選択した資産を記録
+      subtitle: "%{chain}・%{address}"
+      title: 記録する資産を選択
+    token_review_form:
+      assets_truncated: "このアドレスには一度に表示できる数を超えるトークンがあるため、信頼性の高い%{count}件だけを表示しています。"
+      cancel: キャンセル
+      explanation: 価格がわかる資産は、あらかじめ選択しています。それ以外は選択していません。ウォレットには迷惑目的のエアドロップが届くことがあり、記録しても評価額は付きません。
+      native: ネイティブ通貨
+      no_price: 価格を取得できないため、数量だけを記録します
+      nothing_found: このネットワークでは、このアドレスに確認できる資産がありません。
+    update:
+      success: 自己管理ウォレットの連携を更新しました。
+    update_tokens:
+      errors:
+        no_changes: 選択した資産が同じため、変更はありません。
+        none_tracked: "%{assets}を追加できず、何も変更されませんでした。しばらくしてからもう一度お試しください。"
+        some_failed: "%{assets}は記録できなかったため、除外しました。"
+      success: "記録する資産を更新しました（追加%{created}件、削除%{removed}件）。"

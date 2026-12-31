@@ -1,0 +1,19 @@
+---
+ja:
+  activemodel:
+    attributes:
+      portfolio/rebalance_plan:
+        cash: 新たに投資する現金
+    errors:
+      models:
+        portfolio/allocation_targets:
+          attributes:
+            weights:
+              out_of_range: "の%{class_name}は0から100までの数値にしてください"
+              total: "の合計は、%{total}ではなく100にしてください"
+              unknown_class: "に不明な資産クラス「%{class_name}」が含まれています"
+        portfolio/rebalance_plan:
+          attributes:
+            base:
+              missing_rates: "%{currencies}の為替レートがないため、一部の保有銘柄が計画から除かれてしまいます"
+              no_targets: 先に、合計が100%になる目標配分を設定してください

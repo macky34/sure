@@ -1,0 +1,79 @@
+---
+ja:
+  trades:
+    api_errors:
+      activity_label_must_match_type: "typeが%{type}の場合、investment_activity_labelは%{label}にしてください"
+      invalid_activity_label: 投資取引のラベルが正しくありません
+      invalid_type: 種類が正しくありません
+      supported_types: "typeは次のいずれかにしてください: %{types}"
+    form:
+      account: 振替先の口座（任意）
+      account_prompt: 口座を検索
+      amount: 金額
+      fee: 取引手数料
+      holding: ティッカー
+      holding_optional: ティッカー（任意）
+      price: 単価
+      qty: 数量
+      submit: 取引を追加
+      ticker_placeholder: AAPL
+      type: 種類
+      type_buy: 買付
+      type_sell: 売却
+      type_deposit: 入金
+      type_withdrawal: 出金
+      type_dividend: 配当
+      type_interest: 利息
+      dividend_requires_security: 配当には銘柄の指定が必要です
+      security_required: 銘柄（ティッカー）を指定してください
+      trade_requires_security: 買付と売却には銘柄（ティッカー）の指定が必要です
+    trade:
+      scheduled: 予定
+      scheduled_tooltip: 未来の日付です。その日まで残高には影響しません
+    header:
+      buy: 買付
+      sell: 売却
+      dividend: 配当
+      interest: 利息
+      contribution: 拠出
+      exchange: 交換
+      fee: 手数料
+      other: その他
+      reinvestment: 再投資
+      sweep_in: 自動振替（入金）
+      sweep_out: 自動振替（出金）
+      transfer: 振替
+      withdrawal: 出金
+      current_market_price_label: 現在の市場価格
+      overview: 概要
+      purchase_price_label: 買付単価
+      purchase_qty_label: 買付数量
+      symbol_label: シンボル
+      total_return_label: 含み損益
+    new:
+      title: 取引を追加
+    show:
+      additional: その他
+      amount_label: 金額
+      buy: 買付
+      category_label: カテゴリ
+      cost_per_share_label: 単価
+      date_label: 日付
+      delete: 削除
+      fee_label: 取引手数料
+      lot_label: 売却した買付分
+      lot_oldest_first: 古い順
+      lot_option: "%{date}・数量%{qty}・単価%{price}"
+      delete_subtitle: この操作は取り消せません
+      delete_title: 売買を削除
+      details: 詳細
+      provider_disabled_warning: "%{provider}が無効なため、価格の更新を停止しています。設定で有効にするか、保有銘柄を別の取得元に変更してください。"
+      exclude_subtitle: この売買をレポートと集計に含めません
+      exclude_title: 集計から除外
+      no_category: カテゴリなし
+      note_label: メモ
+      note_placeholder: 補足のメモを入力...
+      quantity_label: 数量
+      sell: 売却
+      settings: 設定
+      type_label: 種類

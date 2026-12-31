@@ -1,0 +1,209 @@
+---
+ja:
+  UI:
+    period_picker:
+      aria_label: "期間: %{period}"
+    account:
+      activity_feed:
+        toggle_selection_checkboxes: 選択の表示を切り替え
+      balance_reconciliation:
+        labels:
+          adjustments: 調整
+          buys: 買付
+          change_in_brokerage_cash: 証券口座の現金の増減
+          change_in_holdings_market: 保有銘柄の増減（値動き）
+          change_in_holdings_trades: 保有銘柄の増減（売買）
+          charges: 利用額
+          end_balance: 終了時の残高
+          end_principal: 終了時の元本
+          end_value: 終了時の評価額
+          final_balance: 最終残高
+          final_principal: 最終元本
+          final_value: 最終評価額
+          market_changes: 値動き
+          net_cash_flow: 入出金の差額
+          net_principal_change: 元本の増減
+          net_value_change: 評価額の増減
+          payments: 支払い
+          sells: 売却
+          start_balance: 開始時の残高
+          start_principal: 開始時の元本
+          start_value: 開始時の評価額
+        tooltips:
+          adjustments: 手動の照合やその他の調整
+          adjustments_asset: 評価額の手動調整または査定
+          buys: この日に購入した暗号資産
+          change_in_brokerage_cash: 入金、出金、売買による現金の増減
+          change_in_holdings_market: 値動きによる保有銘柄の評価額の増減
+          change_in_holdings_trades: 銘柄の売買による保有銘柄の増減
+          charges: この日の新しい利用額
+          end_balance: すべての入出金を反映した計算上の残高
+          end_balance_investment: すべての取引を反映した計算上の残高
+          end_principal: すべての入出金を反映した計算上の元本
+          end_value: すべての変更を反映した計算上の評価額
+          final_balance: この日の最終的な口座残高
+          final_balance_credit: この日の最終的な利用残高
+          final_balance_crypto: この日の最終的な暗号資産の評価額
+          final_balance_investment: この日の最終的な資産の評価額
+          final_principal: この日の最終的な元本
+          final_value: この日の最終的な資産の評価額
+          market_changes: 値動きによる評価額の増減
+          net_cash_flow: この日のすべての入出金による残高の増減
+          net_principal_change: この日の元本の返済と新たな借り入れ
+          net_value_change: 改修や減価を含む、評価額のすべての増減
+          payments: この日のカードへの支払い
+          sells: この日に売却した暗号資産
+          start_balance: この日の開始時の口座残高
+          start_balance_credit: この日の開始時の利用残高
+          start_balance_crypto: この日の開始時の暗号資産の評価額
+          start_balance_investment: この日の開始時の資産の評価額
+          start_principal: この日の開始時の元本
+          start_value: この日の開始時の資産の評価額
+      chart:
+        credit_card:
+          balance: 残高
+          credit_limit: 利用限度額
+          legend: グラフの系列
+          near_limit: "限度額の%{share}以上"
+        loan:
+          actual: 記録された残高
+          scheduled: 当初の返済予定
+          projected: 今日からの見込み
+          today: 今日
+          interactive_chart: 操作できるグラフ
+          no_payoff: 現在の返済額では完済できません
+          aria_description: "ローン残高のグラフ。記録された残高は%{current_balance}。当初の完済予定は%{scheduled_payoff_date}。今日の残高からの完済見込みは%{projected_payoff_date}。"
+          aria_extra_payoff: "繰り上げ返済をした場合の完済見込みは%{date}。"
+          extra: 繰り上げ返済をした場合
+          aria_actual_history_starts: "残高の記録は%{date}から始まります。"
+          aria_interest_share: "支払額に占める利息の割合は、最初の1年間が約%{first}%、最後の1年間が約%{last}%です。"
+          aria_interest_share_overall: "返済全体で、支払額の約%{share}%が利息です。"
+          aria_composition: "各回の返済予定のツールチップに、%{principal}と%{interest}の内訳を表示します。"
+          interest_share: 利息の割合
+          principal_share: 元本の割合
+          projected_payoff: 完済見込み
+          months_saved:
+            one: "予定より%{count}か月早い"
+            other: "予定より%{count}か月早い"
+          on_schedule: 予定どおり
+          interest_saved: 軽減できる利息
+          not_converged: "現在の返済額では当初の満期までに完済できず、%{balloon}が残ります。"
+          projection_basis: 今日の記録上の残高と、同じ日の返済予定上の残高を比べています。予定日より前に記録した返済は、その日までは「早い」と表示され、予定日より後に記録した返済は「遅い」と表示されます。
+          legend: グラフの系列
+          since_start: ローンの開始時から
+        net_contributions:
+          difference: 差額
+          incomplete: 評価できない入金または出金があるため、純入金額が正確でない可能性があります。
+          label: 純入金額
+          legend: グラフの系列
+        no_data_available: データがありません
+        title:
+          balance: 残高
+          cash_value: 現金
+          debt_balance: 負債の残高
+          estimated_property_value: 不動産の推定評価額
+          estimated_vehicle_value: 車両の推定評価額
+          holdings_value: 保有銘柄の評価額
+          loan_remaining_balance: 残高
+          remaining_principal_balance: 元本の残高
+          total_account_value: 口座の評価額の合計
+          total_gains: 損益の合計
+        views:
+          cash: 現金
+          gains: 損益・収益率
+          holdings: 保有銘柄
+          total_value: 評価額の合計
+        vs_available_history: 記録がある期間との比較
+      activity_date:
+        balance_tooltip: すべての入出金と調整を反映した、この日の終了時の残高
+        no_balance_data: この日の残高データはありません
+        projected: 見込み
+        projected_balance_tooltip: 現在の残高に、この日までに予定されている入出金を加えた推定値です
+  ds:
+    alert:
+      variants:
+        info: 情報
+        success: 成功
+        warning: 警告
+        error: エラー
+        destructive: エラー
+    pill:
+      aria_label: "%{label}"
+      default_label: プレビュー
+    dialog:
+      close: 閉じる
+    popover:
+      avatar_default_label: メニューを開く
+    tooltip:
+      trigger_label: 詳細情報
+    link:
+      opens_in_new_tab: （新しいタブで開きます）
+    icon_picker:
+      no_matching_icons: 一致するアイコンがありません
+      search_placeholder: アイコンを検索...
+  provider_sync_summary:
+    title: 同期の概要
+    last_sync: "最終同期: %{time_ago}前"
+    accounts:
+      title: 口座
+      total: "合計: %{count}"
+      linked: "連携済み: %{count}"
+      unlinked: "未連携: %{count}"
+      institutions: "金融機関: %{count}"
+    transactions:
+      title: 入出金
+      seen: "確認: %{count}"
+      imported: "取り込み: %{count}"
+      updated: "更新: %{count}"
+      skipped: "スキップ: %{count}"
+      fetching: 証券会社から取得しています...
+      protected:
+        one: "%{count}件を保護しました（上書きなし）"
+        other: "%{count}件を保護しました（上書きなし）"
+      view_protected: 保護した明細を表示
+    skip_reasons:
+      excluded: 除外済み
+      user_modified: ユーザーが変更
+      import_locked: CSVから取り込み
+      protected: 保護
+    holdings:
+      title: 保有銘柄
+      found: "検出: %{count}"
+      processed: "処理済み: %{count}"
+    trades:
+      title: 売買
+      imported: "取り込み: %{count}"
+      skipped: "スキップ: %{count}"
+      fetching: 証券会社から取引を取得しています...
+    health:
+      title: 状態
+      view_error_details: エラーの詳細を表示
+      rate_limited: "アクセス制限（%{time_ago}）"
+      recently: 最近
+      errors: "エラー: %{count}"
+      sync_failed: 前回の同期に失敗しました
+      pending_reconciled:
+        one: "重複した未確定の入出金%{count}件を照合しました"
+        other: "重複した未確定の入出金%{count}件を照合しました"
+      view_reconciled: 照合した入出金を表示
+      duplicate_suggestions:
+        one: "重複の可能性がある%{count}件を確認してください"
+        other: "重複の可能性がある%{count}件を確認してください"
+      view_duplicate_suggestions: 重複の候補を表示
+      stale_pending:
+        one: "長期間未確定の入出金が%{count}件あります（予算から除外）"
+        other: "長期間未確定の入出金が%{count}件あります（予算から除外）"
+      view_stale_pending: 該当する口座を表示
+      stale_pending_count:
+        one: "%{count}件"
+        other: "%{count}件"
+      stale_unmatched:
+        one: "未確定の入出金%{count}件を手動で確認してください"
+        other: "未確定の入出金%{count}件を手動で確認してください"
+      view_stale_unmatched: 確認が必要な入出金を表示
+      stale_unmatched_count:
+        one: "%{count}件"
+        other: "%{count}件"
+      data_warnings: "データの警告: %{count}"
+      notices: "お知らせ: %{count}"
+      view_data_quality: データ品質の詳細を表示

@@ -1,0 +1,53 @@
+---
+ja:
+  account_order:
+    balance_asc:
+      label: 残高（少ない順）
+      label_short: 残高 ↑
+    balance_desc:
+      label: 残高（多い順）
+      label_short: 残高 ↓
+    manual:
+      label: 手動（ドラッグで並べ替え）
+      label_short: 手動
+    name_asc:
+      label: 名前（昇順）
+      label_short: 名前 ↑
+    name_desc:
+      label: 名前（降順）
+      label_short: 名前 ↓
+  activerecord:
+    attributes:
+      account:
+        balance: 残高
+        currency: 通貨
+        family: "%{moniker}"
+        family_id: "%{moniker}"
+        logo: アイコン
+        name: 口座名
+        subtype: 種類
+      depository:
+        subtype: 口座の種類
+      investment:
+        subtype: 投資の種類
+      loan:
+        subtype: ローンの種類
+    errors:
+      models:
+        account:
+          attributes:
+            logo:
+              invalid_content_type: はPNG、JPEG、GIF、WebP、ICOのいずれかの画像にしてください
+              too_large: "は%{max_size} MB未満にしてください"
+            base:
+              cost_tag_other_family: 費用のタグには、自分のタグを指定してください
+    models:
+      account: 口座
+      account/credit: クレジットカード
+      account/depository: 預金口座
+      account/investment: 投資
+      account/loan: ローン
+      account/other_asset: その他の資産
+      account/other_liability: その他の負債
+      account/property: 不動産
+      account/vehicle: 車両

@@ -1,0 +1,82 @@
+---
+ja:
+  coinbase_items:
+    create:
+      default_name: Coinbase
+      success: Coinbaseと連携しました。口座を同期しています。
+    update:
+      success: Coinbaseの設定を更新しました。
+    destroy:
+      success: Coinbaseの連携の削除を予約しました。
+    select_accounts:
+      connection_unavailable: このCoinbaseの連携は利用できません。連携サービスの設定で選び直してください。
+      no_credentials_configured: ウォレットを追加する前に、連携サービスの設定でCoinbaseと連携してください。
+      select_connection: 連携サービスの設定でCoinbaseの連携を選んでください。
+    setup_accounts:
+      title: Coinbaseのウォレットを取り込む
+      subtitle: 記録するウォレットを選択
+      instructions: 取り込むウォレットを選んでください。選択しなかったウォレットも、後から追加できます。
+      no_accounts: 取り込めるウォレットはすべて取り込み済みです。
+      accounts_count:
+        one: "取り込めるウォレット: %{count}件"
+        other: "取り込めるウォレット: %{count}件"
+      select_all: すべて選択
+      import_selected: 選択したウォレットを取り込む
+      cancel: キャンセル
+      creating: 取り込んでいます...
+    complete_account_setup:
+      success:
+        one: "ウォレットを%{count}件取り込みました"
+        other: "ウォレットを%{count}件取り込みました"
+      none_selected: ウォレットが選択されていません
+      no_accounts: 取り込めるウォレットがありません
+    coinbase_item:
+      provider_name: Coinbase
+      syncing: 同期しています...
+      reconnect: 認証情報の更新が必要です
+      deletion_in_progress: 削除しています...
+      sync_status:
+        no_accounts: 口座が見つかりません
+        all_synced:
+          one: "%{count}口座を同期済み"
+          other: "%{count}口座を同期済み"
+        partial_sync: "%{linked_count}件を同期済み、%{unlinked_count}件は設定が必要"
+      status: "最終同期: %{timestamp}前"
+      status_with_summary: "最終同期: %{timestamp}前・%{summary}"
+      status_never: 未同期
+      delete: 削除
+      no_accounts_title: 口座が見つかりません
+      no_accounts_message: 同期が終わると、Coinbaseのウォレットがここに表示されます。
+      update_credentials: 認証情報を更新
+      setup_needed: ウォレットを取り込めます
+      setup_description: 記録するCoinbaseのウォレットを選んでください。
+      setup_action: ウォレットを取り込む
+      import_wallets_menu: ウォレットを取り込む
+      more_wallets_available:
+        one: "ほかに%{count}件のウォレットを取り込めます"
+        other: "ほかに%{count}件のウォレットを取り込めます"
+    select_existing_account:
+      title: Coinbaseの口座と連携
+      no_accounts_found: Coinbaseの口座が見つかりません。
+      wait_for_sync: Coinbaseの同期が終わるまでお待ちください
+      check_provider_health: CoinbaseのAPIの認証情報が有効か確認してください
+      balance: 残高
+      currently_linked_to: "現在の連携先: %{account_name}"
+      link: 連携
+      cancel: キャンセル
+    link_existing_account:
+      success: Coinbaseの口座と連携しました
+      errors:
+        only_manual: Coinbaseと連携できるのは、手入力の口座だけです
+        invalid_coinbase_account: Coinbaseの口座が正しくありません
+  coinbase_item:
+    syncer:
+      checking_credentials: 認証情報を確認しています...
+      credentials_invalid: APIの認証情報が正しくありません。APIキーとシークレットを確認してください。
+      importing_accounts: Coinbaseから口座を取り込んでいます...
+      checking_configuration: 口座の設定を確認しています...
+      accounts_need_setup:
+        one: "%{count}口座の設定が必要です"
+        other: "%{count}口座の設定が必要です"
+      processing_accounts: 口座のデータを処理しています...
+      calculating_balances: 残高を計算しています...

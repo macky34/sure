@@ -1,0 +1,29 @@
+---
+ja:
+  depositories:
+    edit:
+      edit: "%{account}を編集"
+    form:
+      none: なし
+      subtype_prompt: 口座の種類を選択
+    new:
+      title: 口座の残高を入力
+    subtypes:
+      cash:
+        long: 現金
+        short: 現金
+      cd:
+        long: 定期預金
+        short: 定期
+      checking:
+        long: 普通預金
+        short: 普通
+      hsa:
+        long: 医療貯蓄口座（HSA）
+        short: HSA
+      money_market:
+        long: マネーマーケット口座
+        short: MM
+      savings:
+        long: 貯蓄預金
+        short: 貯蓄

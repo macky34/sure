@@ -1,0 +1,20 @@
+---
+ja:
+  cryptos:
+    edit:
+      edit: "%{account}を編集"
+    form:
+      subtype_label: 口座の種類
+      subtype_prompt: 口座の種類を選択
+      subtype_none: なし
+      tax_treatment_label: 税務上の扱い
+      tax_treatment_hint: 暗号資産の多くは課税対象の口座で保有されています。税制優遇のある口座で保有している場合は、別の項目を選んでください。
+    new:
+      title: 口座の残高を入力
+    subtypes:
+      wallet:
+        short: ウォレット
+        long: 暗号資産ウォレット
+      exchange:
+        short: 取引所
+        long: 暗号資産取引所
