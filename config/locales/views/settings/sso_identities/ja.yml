@@ -1,0 +1,7 @@
+---
+ja:
+  settings:
+    sso_identities:
+      destroy:
+        cannot_unlink_last: 最後のログイン方法は解除できません
+        success: 連携を解除しました

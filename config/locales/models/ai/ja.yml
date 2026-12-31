@@ -1,0 +1,36 @@
+---
+ja:
+  ai:
+    availability:
+      capability_missing:
+        admin: "%{feature}は利用できません。設定済みのAIモデルでは対応していないため、「設定」→「セルフホスト」でモデルを確認してください。"
+        member: "%{feature}は利用できません。設定済みのAIモデルでは対応していません。"
+      no_family_consent:
+        member: "%{feature}を使うには、家族の管理者がAIをオンにする必要があります。AIアシスタントの画面からオンにできます。"
+      not_configured:
+        admin: "%{feature}は利用できません。AIモデルが設定されていないため、「設定」→「セルフホスト」で追加してください。"
+        member: "%{feature}は利用できません。このサーバーでは、AIが設定されていません。"
+      user_disabled:
+        member: "%{feature}を使うには、AIをオンにしてください。AIアシスタントの画面からオンにできます。"
+    consent_rows:
+      bill_setup: 請求
+      categorize: カテゴリ
+      chat: チャット
+      detect_merchants: 支払先
+      embed: 書類
+      extract_pdf: PDFの取り込み
+    sends:
+      bill_configuration: 請求の現在の設定
+      category_names: カテゴリ名
+      chat_messages: チャットのメッセージ
+      depends_on_vector_store: アップロードした書類（ベクトルストアにはファイル全体、埋め込みモデルには分割したテキスト）
+      looked_up_financial_data: アシスタントが回答のために調べた家計のデータ
+      merchant_names: 支払先の名前
+      search_query: 検索した文字
+      stored_document_text: 保管庫にある明細のテキスト
+      transaction_amounts: 入出金の金額
+      transaction_dates: 入出金の日付
+      transaction_names: 入出金の名前
+      transaction_notes: 入出金のメモ
+      transaction_types: 入出金が収入か支出か
+      uploaded_document: アップロードする書類

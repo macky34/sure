@@ -1,0 +1,10 @@
+---
+ja:
+  invite_codes:
+    create:
+      success: "コードを発行しました"
+    destroy:
+      success: "コードを削除しました"
+    index:
+      invite_code_description: 新しいコードを発行すると、ここに表示されます。使用済みのコードは表示されなくなります。
+      no_invite_codes: 表示するコードはありません

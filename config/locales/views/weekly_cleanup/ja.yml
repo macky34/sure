@@ -1,0 +1,22 @@
+---
+ja:
+  weekly_cleanup:
+    chat_title: "週次の整理（%{date}の週）"
+    intro: "週次の整理レポートです。確認した方がよい項目が%{count}件見つかりました。下の内容は確認だけで、何も変更していません。"
+    clean: "今週は整理が必要なものはありません。記録はきれいに整っています。"
+    outro: "詳しく調べたいものがあれば、ここに返信してください。カテゴリ分け、支払先の統合、重複の確認をお手伝いします。"
+    detectors:
+      uncategorized_transactions:
+        heading: "未分類の入出金（過去7日）"
+      stale_imports:
+        heading: "止まっているか失敗したインポート"
+      provider_data_gaps:
+        heading: "連携サービスの同期の問題（過去7日）"
+      missing_merchant_info:
+        heading: "支払先の情報がない入出金（過去7日）"
+      duplicate_imported_entries:
+        heading: "重複の可能性がある取り込み（過去30日）"
+      missing_context:
+        heading: "メモや領収書のない大きな支出（過去7日）"
+      merchant_duplicates:
+        heading: "支払先の重複：支払先%{total}件、重複のまとまり%{clusters}件（全体の%{coverage}%）"

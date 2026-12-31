@@ -1,0 +1,16 @@
+---
+ja:
+  password_resets:
+    disabled: Sureではパスワードを再設定できません。ID管理サービスで再設定してください。
+    sso_only_user: このアカウントはSSOでログインします。認証情報については、管理者に問い合わせてください。
+    edit:
+      submit: パスワードを再設定
+      title: パスワードの再設定
+    new:
+      requested: パスワードを再設定するリンクをメールで確認してください。
+      submit: パスワードを再設定
+      title: パスワードの再設定
+      back: 戻る
+    update:
+      invalid_token: リンクが正しくないか、期限が切れています。
+      success: パスワードを再設定しました。

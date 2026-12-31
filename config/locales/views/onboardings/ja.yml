@@ -1,0 +1,114 @@
+---
+ja:
+  onboardings:
+    header:
+      sign_out: ログアウト
+      setup: 初期設定
+      preferences: 基本設定
+      tools: ツール・AI
+      start: 開始
+    logout:
+      sign_out: ログアウト
+    show:
+      title: アカウントを設定しましょう
+      subtitle: まず、プロフィールを設定します。
+      first_name: 名
+      first_name_placeholder: 名
+      last_name: 姓
+      last_name_placeholder: 姓
+      group_name: グループ名
+      group_name_placeholder: グループ名
+      household_name: 世帯名
+      household_name_placeholder: 世帯名
+      moniker_prompt: "%{product_name}を一緒に使う人"
+      moniker_family: 家族（自分だけ、またはパートナーや子どもなどと一緒に）
+      moniker_group: グループ（会社、クラブ、団体など）
+      country: 国
+      submit: 続ける
+      skip: スキップして既定の設定を使う
+    skip:
+      success: "初期設定をスキップしました。主に使う通貨は%{currency}です。"
+    preferences:
+      title: 基本設定
+      subtitle: 表示の設定を選んでください。
+      example: 口座の例
+      preview: 設定した内容での表示例です。
+      color_theme: 配色テーマ
+      theme_system: システム設定に合わせる
+      theme_light: ライト
+      theme_dark: ダーク
+      locale: 言語
+      currency: 通貨
+      date_format: 日付の形式
+      submit: 完了
+    tools:
+      title: 使い方を選びましょう
+      subtitle: "いくつか選んで、%{product_name}を自分に合わせます。"
+      starting_point:
+        eyebrow: これまでの管理方法
+        title: これまで何を使っていましたか？
+        description: 家計の管理に使っているツールを選んでください。
+        select: ツールを選択
+        other_placeholder: その他のツール（任意）
+        hint: 当てはまるものをすべて選んでください。始め方を提案するための質問で、データを取り込めることを示すものではありません。
+        tools:
+          nothing_yet: まだ使っていない
+          actual_budget: Actual Budget
+          banktivity: Banktivity
+          copilot_money: Copilot Money
+          firefly_iii: Firefly III
+          gnucash: GnuCash
+          lunch_money: Lunch Money
+          maybe: Maybe
+          monarch_money: Monarch Money
+          money_manager_ex: Money Manager Ex
+          moneywiz: MoneyWiz
+          pocketsmith: PocketSmith
+          quicken_classic: Quicken Classic
+          quicken_simplifi: Quicken Simplifi
+          ynab: YNAB
+          other: その他
+      ai:
+        eyebrow: AIの使い方
+        title: "%{product_name}をどのように使いますか？"
+        description: 自分に合う使い方を選んでください。
+        default: 既定
+        modes:
+          none:
+            title: AIを使わない
+            description: アプリ内のアシスタントを使わずに家計を管理します。
+          builtin:
+            title: 内蔵のAI
+            description: このサーバーのAIの提供元を使い、アプリ内のアシスタントをオンにします。
+          external:
+            title: 自分のAIエージェント
+            description: 許可した範囲で、自分のアシスタントを接続して使います。
+        panels:
+          admin_on: 管理者が選ぶと、カテゴリ分けなどバックグラウンドで動くAI機能について、世帯としても同意したことになります。
+          admin_off: 管理者が選ぶと、カテゴリ分けなどバックグラウンドで動くAI機能への同意も取り消されます。ほかの管理者がAIをオンにしている場合だけ、引き続き動きます。
+          none:
+            title: アシスタントはオフのままです。
+            body: 自分のアカウントで、アプリ内のアシスタントをオフにします。
+          builtin:
+            title: アシスタントをオンにします。
+            body: 自分のアカウントで、アプリ内のアシスタントをオンにします。使われるAIの提供元と利用の可否は、このサーバーのAI設定によって決まります。
+            not_configured: このサーバーには、AIの提供元がまだ設定されていません。管理者が「設定」→「セルフホスト」で追加できます。
+            unavailable: 世帯の現在のAI設定では、アプリ内のアシスタントが動きません。管理者が設定を変えるまで、回答は返りません。
+          external:
+            title: 準備ができたら、エージェントを接続してください。
+            body: "自分のアカウントではAIが有効のままになります。世帯で外部のチャットを設定している場合は、同じチャット画面で、%{product_name}の内蔵アシスタントの代わりに外部アシスタントが回答します。インポート、カテゴリ分けなど、記録の管理に関わる処理は、引き続き%{product_name}が行います。エージェントはMCPまたはsure-cliで接続できます。接続は「設定」→「MCP」で行ってください。ここで選んでも、チャットの接続先は設定されず、接続の作成、変更、削除も行われません。"
+      submit: 次へ
+    trial:
+      title: Sureを45日間試す
+      data_deletion: 終了後にデータは削除されます
+      description_html: 今日から製品をじっくり試せます。<br/>気に入ったら、セルフホストするか、寄付をしてここで使い続けられます。
+      try_button: Sureを45日間試す
+      continue_trial: 試用を続ける
+      upgrade: アップグレード
+      how_it_works: 試用の流れ
+      today: 今日
+      today_description: AWS上のSureを、45日間無料で使えます。
+      in_40_days: 40日後（%{date}）
+      in_40_days_description: データのエクスポートを忘れないように、お知らせします。
+      in_45_days: 45日後（%{date}）
+      in_45_days_description: データを削除します。寄付をすると、ここで使い続けられます。

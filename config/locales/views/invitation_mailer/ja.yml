@@ -1,0 +1,8 @@
+---
+ja:
+  invitation_mailer:
+    invite_email:
+      accept_button: 招待を承認
+      body: "%{inviter}さんから、%{product_name}の%{family} %{moniker}に招待されています。"
+      expiry_notice: この招待は%{days}日後に期限が切れます
+      greeting: "%{product_name}へようこそ！"

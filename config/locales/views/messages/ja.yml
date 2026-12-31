@@ -1,0 +1,9 @@
+---
+ja:
+  messages:
+    create:
+      chat_not_found: このチャットは利用できなくなりました。
+    chat_form:
+      placeholder: "何でも聞いてください…"
+      disclaimer: "AIの回答は情報提供のみを目的としたもので、金融上の助言ではありません。"
+      coming_soon: 準備中

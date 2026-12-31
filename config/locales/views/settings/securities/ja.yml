@@ -1,0 +1,65 @@
+---
+ja:
+  settings:
+    securities:
+      show:
+        disable_mfa: 二要素認証を無効にする
+        disable_mfa_confirm: 二要素認証を無効にしますか？アカウントの安全性が下がります。
+        enable_mfa: 二要素認証を有効にする
+        mfa_enabled_status_html: 二要素認証は<span class="font-medium text-green-600">有効</span>です
+        mfa_enabled_description: アカウントは二要素認証で保護されています。
+        mfa_disabled_status_html: 二要素認証は<span class="font-medium text-red-600">無効</span>です
+        mfa_disabled_description: 二要素認証を有効にすると、アカウントの安全性が高まります。
+        mfa_description: ログイン時に認証アプリのコードも求めることで、アカウントの安全性を高めます
+        mfa_title: 二要素認証
+        webauthn_add: パスキーまたはセキュリティキーを追加
+        webauthn_added: "%{date}に追加"
+        webauthn_code_label: 認証コードまたはバックアップコード
+        webauthn_code_placeholder: 現在の認証コード、または未使用のバックアップコード
+        webauthn_description: ログイン時の2つ目の認証として、パスキー、Touch ID、Windows Hello、またはハードウェアのセキュリティキーを使います。
+        webauthn_empty: 登録済みのパスキーまたはセキュリティキーはありません。
+        webauthn_last_used: "最終使用：%{time_ago}前"
+        webauthn_name_label: キーの名前
+        webauthn_name_placeholder: MacBookのTouch ID、YubiKeyなど
+        webauthn_remove: 削除
+        webauthn_remove_confirm: このパスキーまたはセキュリティキーを削除しますか？
+        webauthn_remove_confirm_body: ログイン時の確認にもう一度使うには、登録し直す必要があります。
+        webauthn_title: パスキーとセキュリティキー
+        webauthn_unsupported: このブラウザは、パスキーとセキュリティキーに対応していません。
+        page_title: セキュリティ
+        encryption_warning:
+          title: 暗号化キーが設定されていません
+          intro: '重要なデータ（APIキー、連携サービスのトークン、二要素認証の秘密情報、個人情報）が、暗号化されずに保存されています。暗号化を有効にするには、環境変数またはRailsのcredentialsに次のキーを設定してください。'
+          keys:
+          - ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY
+          - ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY
+          - ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT
+          generate: 'キーは次のコマンドで生成できます：bin/rails db:encryption:init'
+        disable_mfa_password_label: パスワードで確認
+        disable_mfa_password_placeholder: パスワードを入力
+        mfa_sso_only: 二要素認証は、ID管理サービスで管理されています。
+        sso_title: 連携中のアカウント
+        sso_subtitle: シングルサインオンの連携を管理します
+        sso_disconnect: 連携を解除
+        sso_last_used: 最終使用
+        sso_never: なし
+        sso_no_email: メールアドレスなし
+        sso_no_identities: 連携中のSSOアカウントはありません
+        sso_connect_hint: アカウントを連携するには、ログアウトしてSSOでログインしてください。
+        sso_confirm_title: 連携を解除しますか？
+        sso_confirm_body: "%{provider}アカウントとの連携を解除しますか？同じサービスでもう一度ログインすれば、あとで再連携できます。"
+        sso_confirm_button: 連携を解除
+        sso_warning_message: これが唯一のログイン方法です。解除する前に、セキュリティ設定でパスワードを設定してください。設定しないと、ログインできなくなる場合があります。
+        compromised_secret_warning:
+          title: 暗号化キーが第三者に知られている可能性があります
+          intro: このサーバーの暗号化キーは、公開されているSECRET_KEY_BASEの値（設定例や構築ガイドにある既定値や仮の値）から自動で作られています。その値を知っている人は同じ暗号化キーを計算できるため、データは実際には保護されていません。
+          generate: '新しいSECRET_KEY_BASEを設定してbackfillを実行するだけでは「いけません」。すでに危険なキーで暗号化されたデータがあると、暗号文と平文を区別できずに二重に暗号化し、復元できなくなります。代わりに、アプリを止めて次の手順で安全に切り替えてください。まずbin/rails db:encryption:initで新しいキーを生成し、ACTIVE_RECORD_ENCRYPTION_*の環境変数に設定します。次に、このコマンドに限り、現在のSECRET_KEY_BASEを環境変数ACTIVE_RECORD_ENCRYPTION_PREVIOUS_SECRET_KEY_BASEに設定して、bin/rails "security:backfill_encryption[100,0]"を実行します。これで既存のデータを復号し、新しいキーに移せます。詳しくは、Docker版の構築ガイドをご覧ください。'
+          settings_secrets: '設定画面で保存したAPIキーとトークンは、SECRET_KEY_BASEから作ったキーで暗号化されているため、上の手順では切り替わりません。SECRET_KEY_BASEを変更したあと、以前の値を環境変数OLD_SECRET_KEY_BASEに設定して、bin/rails "security:rotate_setting_secrets[0]"で暗号化し直してください（Docker版の構築ガイドを参照）。復号できないと表示されたキーは、入力し直してください。'
+  webauthn_credentials:
+    code_already_used: このコードは使用済みです。認証アプリに次のコードが表示されるまでお待ちください。
+    default_name: セキュリティキー
+    failure: パスキーまたはセキュリティキーを保存できませんでした。もう一度お試しください。
+    invalid_code: コードが正しくありません。認証アプリの現在のコードか、未使用のバックアップコードを入力してください。
+    mfa_required: パスキーまたはセキュリティキーを追加する前に、二要素認証を有効にしてください。
+    rate_limited: 試行回数が多すぎます。1分ほど待ってから、もう一度お試しください。
+    success: パスキーまたはセキュリティキーを削除しました。

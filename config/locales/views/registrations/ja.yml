@@ -1,0 +1,31 @@
+---
+ja:
+  helpers:
+    label:
+      user:
+        invite_code: 招待コード
+    submit:
+      user:
+        create: 続ける
+  registrations:
+    closed: 現在、新規登録を受け付けていません。
+    create:
+      failure: 登録できませんでした。
+      invalid_invite_code: 招待コードが正しくありません。もう一度お試しください。
+      success: 登録が完了しました。
+    new:
+      invitation_message: "%{inviter}さんから、%{role}として招待されています"
+      join_family_title: "%{family} %{moniker}に参加"
+      role_admin: 管理者
+      role_guest: ゲスト
+      role_member: メンバー
+      submit: アカウントを作成
+      title: アカウントを作成
+      welcome_body: 使い始めるには、新しいアカウントを登録してください。そのあと、アプリ内でほかの設定を行えます。
+      welcome_title: "セルフホスト版の%{product_name}へようこそ！"
+      password_placeholder: パスワードを入力
+      password_requirements:
+        length: 8文字以上
+        case: 大文字と小文字
+        number: 数字（0〜9）
+        special: "記号（!、@、#、$、%など）"

@@ -1,0 +1,8 @@
+---
+ja:
+  password_mailer:
+    password_reset:
+      cta: パスワードを再設定
+      ignore_if_not_requested: 心当たりがない場合は、このメールを無視してください。
+      request_made: "%{product_name}のパスワードの再設定を受け付けました。リンクを押して再設定してください。"
+      subject: '%{product_name}：パスワードの再設定'

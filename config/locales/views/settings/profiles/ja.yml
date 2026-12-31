@@ -1,0 +1,55 @@
+---
+ja:
+  settings:
+    profiles:
+      destroy:
+        cannot_remove_self: 自分自身は削除できません。
+        member_owns_other_family_data: このメンバーは別の世帯の口座を所有しているため、削除できません。先に、その口座を移すか削除してください。
+        member_removal_failed: メンバーを削除できませんでした。
+        member_removed: メンバーを削除しました。
+        not_authorized: メンバーを削除する権限がありません。
+      show:
+        confirm_delete:
+          body: アカウントを完全に削除しますか？この操作は取り消せません。
+          title: アカウントを削除しますか？
+        confirm_reset:
+          body: アカウントをリセットしますか？口座、カテゴリ、支払先、タグなどのデータがすべて削除されます。この操作は取り消せません。
+          title: アカウントをリセットしますか？
+        confirm_reset_with_sample_data:
+          body: アカウントをリセットして、サンプルデータを読み込みますか？既存のデータは削除され、Sureを試すためのデモデータに置き換わります。
+          title: リセットしてサンプルデータを読み込みますか？
+        confirm_remove_invitation:
+          body: "%{email}への招待を削除しますか？"
+          title: 招待を削除
+        confirm_remove_member:
+          body: "%{name}さんをアカウントから削除しますか？"
+          title: メンバーを削除
+        danger_zone_title: 危険な操作
+        delete_account: アカウントを削除
+        delete_account_warning: アカウントを削除すると、すべてのデータが完全に削除され、元に戻せません。
+        reset_account: アカウントをリセット
+        reset_account_warning: リセットすると、口座、カテゴリ、支払先、タグなどのデータがすべて削除されます。ログイン用のアカウントは残ります。
+        reset_account_with_sample_data: リセットしてサンプルを読み込む
+        reset_account_with_sample_data_warning: 既存のデータをすべて削除してから、新しいサンプルデータを読み込みます。データが入った状態で試せます。
+        email: メールアドレス
+        first_name: 名
+        group_form_input_placeholder: グループ名を入力
+        group_form_label: グループ名
+        group_title: グループのメンバー
+        household_form_input_placeholder: 世帯名を入力
+        household_form_label: 世帯名
+        household_subtitle: "招待した人は%{moniker}アカウントにログインして、共有された情報を利用できます。"
+        household_title: 世帯
+        invitation_link: 招待リンク
+        invite_member: メンバーを追加
+        invite_multiple: 複数のメンバーを追加
+        last_name: 姓
+        page_title: プロフィール
+        pending: 承認待ち
+        profile_subtitle: "%{product_name}での表示内容を設定します"
+        profile_title: 個人情報
+        remove_invitation: 招待を削除
+        remove_member: メンバーを削除
+        resend_confirmation_link: 確認メールを再送
+        save: 保存
+        unconfirmed_email_notice_html: "メールアドレスを%{email}に変更する手続き中です。変更を反映するには、届いたメールで確認してください。メールが届かない場合は、迷惑メールフォルダを確認するか、%{resend_link}してください。"

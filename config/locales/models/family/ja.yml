@@ -1,0 +1,10 @@
+---
+ja:
+  activerecord:
+    attributes:
+      family:
+        ai_prompt_chat_system: "チャットのシステムプロンプト"
+        ai_prompt_categorizer_openai: "入出金のカテゴリ分けのプロンプト（OpenAI）"
+        ai_prompt_categorizer_anthropic: "入出金のカテゴリ分けのプロンプト（Anthropic）"
+        ai_prompt_merchant_openai: "支払先の検出のプロンプト（OpenAI）"
+        ai_prompt_merchant_anthropic: "支払先の検出のプロンプト（Anthropic）"

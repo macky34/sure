@@ -1,0 +1,28 @@
+---
+ja:
+  activerecord:
+    attributes:
+      user:
+        email: メールアドレス
+        family: "%{moniker}"
+        family_id: "%{moniker}"
+        first_name: 名
+        last_name: 姓
+        password: パスワード
+        password_confirmation: パスワード（確認）
+        password_challenge: 現在のパスワード
+    errors:
+      models:
+        user:
+          attributes:
+            base:
+              cannot_deactivate_admin_with_other_users: ほかのユーザーがいる間は、管理者のアカウントを削除できません。先にすべてのメンバーを削除してください。
+              provider_item_has_other_accounts: このユーザーの口座は、別のユーザーの口座と同じ連携を使っています。家族やグループを変える前に、口座を移すか連携を解除してください。
+              cannot_remove_last_super_admin: 最後の全体管理者は削除できません。先に、別のユーザーを全体管理者にしてください。
+            password:
+              missing_case: には大文字と小文字の両方を含めてください
+              missing_number: には数字を1つ以上含めてください
+              missing_special: には記号を1つ以上含めてください
+              too_long: "が長すぎます（上限は%{count}バイトで、日本語や絵文字は1文字で複数バイトになります）"
+            profile_image:
+              invalid_file_size: のファイルサイズは%{max_megabytes}MB未満にしてください

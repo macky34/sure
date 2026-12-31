@@ -1,0 +1,11 @@
+---
+ja:
+  passwords:
+    disabled: "Sureではパスワードを変更できません。ID管理サービスで変更してください。"
+    edit:
+      password: 新しいパスワード
+      password_challenge: 現在のパスワード
+      submit: パスワードを変更
+      title: パスワードの変更
+    update:
+      success: パスワードを変更しました。

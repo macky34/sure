@@ -1,0 +1,16 @@
+---
+ja:
+  rule_notification_mailer:
+    digest:
+      subject:
+        one: "%{product_name}のルールに一致した新しい入出金が1件あります"
+        other: "%{product_name}のルールに一致した新しい入出金が%{count}件あります"
+      heading:
+        one: "ルールに一致した新しい入出金が1件あります"
+        other: "ルールに一致した新しい入出金が%{count}件あります"
+      intro: 'ルール「%{rule}」に一致した入出金です。'
+      date: "日付"
+      name: "名前"
+      account: "口座"
+      amount: "金額"
+      cta: "入出金を見る"

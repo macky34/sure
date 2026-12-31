@@ -1,0 +1,9 @@
+---
+ja:
+  activerecord:
+    errors:
+      models:
+        entry:
+          attributes:
+            base:
+              invalid_sell_quantity: "%{ticker}は%{current_qty}株しか保有していないため、%{sell_qty}株を売却できません"

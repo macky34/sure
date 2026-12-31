@@ -1,0 +1,78 @@
+---
+ja:
+  settings:
+    api_keys_controller:
+      success: "APIキーを作成しました"
+      revoked_successfully: "APIキーを無効にしました"
+      revoke_failed: "APIキーを無効にできませんでした"
+    api_keys:
+      create:
+        success: "APIキーを作成しました"
+        creation_failed: "APIキーを作成できませんでした。もう一度お試しください。"
+      destroy:
+        revoked_successfully: "APIキーを無効にしました"
+        revoke_failed: "APIキーを無効にできませんでした"
+      shared:
+        active: "有効"
+        created_ago: "%{time}前に作成"
+        last_used_ago: "最終使用：%{time}前"
+        never_used: "未使用"
+        scope_read_only: "読み取り専用"
+        scope_read_write: "読み取り・書き込み"
+      index:
+        title: "APIキー"
+        subtitle: "プログラムからデータを利用するためのAPIキーを管理します。"
+        new_key: "APIキーを追加"
+        empty_heading: "APIキーはまだありません"
+        empty_description: "プログラムからデータを利用するには、APIキーを作成してください。"
+        revoke_key: "無効にする"
+        revoke_confirmation: "「%{name}」を無効にしますか？このキーを使うアプリは、すぐに使えなくなります。"
+      key_reveal:
+        copied: "コピーしました"
+      show:
+        title: "APIキーの管理"
+        newly_created:
+          page_title: "APIキーを作成しました"
+          heading: "APIキーを作成しました"
+          key_ready: "新しいAPIキー「%{name}」を作成しました。すぐに使えます。"
+          your_api_key: "APIキー"
+          copy_store_securely: "このキーをコピーして、安全な場所に保管してください。APIを利用するときの認証に必要です。"
+          copy_api_key: "APIキーをコピー"
+          how_to_use: "APIキーの使い方"
+          continue: "APIキーの設定へ進む"
+        current_api_key:
+          title: "APIキー"
+          permissions: "権限"
+          copy_api_key: "APIキーをコピー"
+          copy_store_securely: "このキーをコピーして、安全な場所に保管してください。APIを利用するときの認証に必要です。"
+          usage_instructions_title: "APIキーの使い方"
+          usage_instructions: "%{product_name}のAPIを利用するときは、X-Api-KeyヘッダーにAPIキーを指定してください。"
+          back_to_keys: "APIキーの一覧に戻る"
+          revoke_key: "キーを無効にする"
+          revoke_confirmation: "このAPIキーを無効にしますか？この操作は取り消せません。このキーを使うアプリは、すぐにすべて使えなくなります。"
+      new:
+        title: "APIキーを作成"
+        create_new_api_key: "新しいAPIキーを作成"
+        subtitle: "プログラムからSureのデータを利用するためのAPIキーを発行します。"
+        description: "分かりやすい名前と、必要な権限を設定してください。"
+        name_label: "APIキーの名前"
+        name_placeholder: "例：予算アプリ、資産管理ツール"
+        name_help_text: "あとで見分けられる名前を付けてください。"
+        name_help: "用途が分かる名前を付けてください。"
+        permissions_label: "権限"
+        permissions_help: "このAPIキーに与える権限を選んでください。"
+        scope_read_only: "読み取り専用"
+        scope_read_only_description: "口座、入出金、残高を参照できます"
+        scope_read_write: "読み取り・書き込み"
+        scope_read_write_description: "データの参照と、新しい入出金の作成ができます"
+        scope_details:
+          read_accounts: "口座の情報と残高を参照"
+          read_transactions: "入出金、カテゴリ、入出金の詳細を参照"
+          read_balances: "過去の残高と口座の評価額の推移を参照"
+          write_transactions: "入出金の作成と更新（準備中）"
+        security_warning_title: "セキュリティに関する注意"
+        security_warning_body: "APIキーは、作成後に一度だけ表示されます。必ずコピーして、安全な場所に保管してください。このキーを知っている人は、選んだ権限の範囲でデータを利用できます。"
+        security_warning: "APIキーは、作成後に一度だけ表示されます。安全な場所に保管し、公開しないでください。なくした場合は、新しく作成する必要があります。"
+        create_key: "APIキーを作成"
+        cancel: "キャンセル"
+        save_api_key: "APIキーを保存"

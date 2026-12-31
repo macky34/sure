@@ -1,0 +1,19 @@
+---
+ja:
+  pdf_import_mailer:
+    next_steps:
+      greeting: "%{name}さん"
+      intro: "%{product}にアップロードしたPDFの分析が完了しました。"
+      document_type_label: 書類の種類
+      summary_label: AIによる要約
+      transactions_note: この書類には入出金が含まれているようです。今すぐ読み取って確認できます。
+      review_flag_note: 読み取った入出金の一部が確認に失敗したため、誤りや抜けがある可能性があります。取り込む前に確認してください。
+      unchecked_note: 明細の期首残高と期末残高が見つからなかったため、読み取った入出金を十分に確認できませんでした。取り込む前に確認してください。
+      document_stored_note: この書類は参照用に保存しました。今後のAIとの会話で参考にできます。
+      next_steps_label: 次にできること
+      next_steps_intro: "次の操作を選べます。"
+      option_extract_transactions: この明細から入出金を読み取る
+      option_keep_reference: 今後のAIとの会話のために、この書類を残しておく
+      option_delete: 不要な場合は、このインポートを削除する
+      view_import_button: インポートの詳細を見る
+      footer_note: このメールは自動で送信されています。返信しないでください。

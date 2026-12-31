@@ -1,0 +1,7 @@
+---
+ja:
+  pdf_imports:
+    ai_processings:
+      destroy:
+        stopped: 停止しました。モデル側では、このリクエストの処理が続く場合があります。
+        not_processing: このインポートは、もう処理中ではありません。

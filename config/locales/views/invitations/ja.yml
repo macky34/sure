@@ -1,0 +1,51 @@
+---
+ja:
+  invitations:
+    accept_choice:
+      create_account: 新しいアカウントを作成
+      existing_account_hint: すでにアカウントをお持ちですか？既存のアカウントでは、招待から別の世帯に参加できません。
+      joined_household: 世帯に参加しました。
+      message: "%{inviter}さんから、%{role}として招待されています。"
+      title: "%{family}に参加"
+    bulk_create:
+      download: 結果をダウンロード
+      errors:
+        email_not_queued: 招待は保存しましたが、メールを送信できませんでした。招待を削除して、もう一度お試しください。
+        processing_failed: 招待を処理できませんでした。もう一度試す前に、承認待ちの招待がないか確認してください。
+      invalid_role: まとめて招待できるのは、メンバーとゲストだけです。
+      invite_more: さらに招待
+      no_emails: メールアドレスを1つ以上入力してください。
+      status:
+        invalid: 招待できませんでした
+        link_only: リンクを共有できます
+        sent: 招待を送信しました
+      summary: "送信%{sent}件、共有できるリンク%{link_only}件、失敗%{invalid}件"
+      title: 招待の結果
+      too_many: 一度に招待できるのは%{max}人までです。人数を減らしてください。
+    bulk_new:
+      emails_label: メールアドレス
+      emails_placeholder: カンマまたは改行で区切って入力
+      role_guest: ゲスト
+      role_label: 役割
+      role_member: メンバー
+      submit: 招待を送信
+      subtitle: "%{product_name}の%{moniker}アカウントに、複数の人を招待します"
+      title: 複数の人を招待
+    create:
+      failure: 招待を送信できませんでした
+      own_email: "自分自身は招待できません。"
+      success: 招待を送信しました
+    destroy:
+      failure: 招待を削除できませんでした。
+      not_authorized: 招待を管理する権限がありません。
+      success: 招待を削除しました。
+    new:
+      email_label: メールアドレス
+      email_placeholder: メールアドレスを入力
+      role_admin: 管理者
+      role_guest: ゲスト
+      role_label: 役割
+      role_member: メンバー
+      submit: 招待を送信
+      subtitle: "%{product_name}の%{moniker}アカウントへの招待を送信します"
+      title: メンバーを招待
