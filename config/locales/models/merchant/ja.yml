@@ -1,0 +1,13 @@
+---
+ja:
+  models:
+    merchant:
+      no_merchant: 支払先なし
+  activerecord:
+    errors:
+      models:
+        family_merchant:
+          attributes:
+            logo:
+              invalid_content_type: はJPEG、PNG、WebPのいずれかの画像にしてください
+              invalid_file_size: "は%{max_megabytes}MB未満にしてください"

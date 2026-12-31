@@ -1,0 +1,318 @@
+---
+ja:
+  rules:
+    no_action: 処理なし
+    no_condition: 条件なし
+    unsupported_action: 対応していない処理
+    notification_baseline_timed_out: このルールはまだ無効です。すでに条件に合う入出金の確認に時間がかかりすぎました。確認せずに有効にすると、該当するすべての入出金がメールで通知されます。条件を絞ってから、もう一度有効にしてください。
+    category_rule_cta:
+      close: 閉じる
+      create_rule: ルールを作成
+      description: 似た入出金にも、いつもこのカテゴリを設定しますか？
+      not_today: 今はしない
+      turn_off_suggestions: ルールの提案を無効にする
+      message: "「%{category_name}」に変更しました"
+    classifier_rules:
+      category_classifier: カテゴリの自動分類
+      merchant_matcher: 支払先の自動照合
+    filters:
+      search_label: ルールを検索
+      search_placeholder: 名前、条件、処理で検索
+      reset: リセット
+      button: 絞り込み
+      done: 完了
+      active_label: 適用中の絞り込み
+      remove: "絞り込み「%{filter}」を解除"
+      status:
+        label: 状態
+        all: すべての状態
+        active: 有効
+        inactive: 無効
+      action_type:
+        label: 処理
+        all: すべての処理
+      condition_type:
+        label: 条件
+        all: すべての条件
+      account:
+        label: 口座
+        all: すべての口座
+      group:
+        label: グループ
+        all: すべてのグループ
+        none: グループなし
+    health:
+      page_title: ルールの診断
+      description: ルールは上から順に実行されます。このレポートでは、重複、競合、効果のないルールを確認します。件数は、閲覧できる口座だけを対象にしています。
+      loading: ルールを確認しています…
+      no_findings: 重複、競合、効果のないルールは見つかりませんでした。
+      rule_label: "#%{position} %{name}"
+      inactive: （無効）
+      attributes:
+        category_id: カテゴリ
+        notes: メモ
+        merchant_id: 支払先
+        name: 名称
+        excluded: 除外
+        transfer: 振替または支払い
+        investment_activity_label: 投資取引のラベル
+      duplicates:
+        title: 重複
+        entry_html: "%{rules}は、条件、開始日、処理が同じです。"
+      conflicts:
+        title: 競合
+        entry_html: "%{rules}は条件が同じですが、設定する%{attribute}が異なります。"
+        wins_order_html: "先に実行される%{rule}が優先されます。"
+        wins_stop_html: "%{rule}が優先されます。先に実行され、下のルールを止めます。"
+        no_winner: どのルールも無効なため、同期しても実行されません。
+        uncertain: 条件に合う入出金が確定しないため、優先されるルールは変わる可能性があります。
+        blocked_html: "このグループで優先されるルールはありません。先に実行されるルール（%{rules}）が優先されます。"
+      shadowed:
+        title: 効果のないルール
+        stopped_html: "%{rule}は何も変更しません。条件に合う%{count}件すべてで、%{by}が以降の処理を止めています。"
+        claimed_html: "%{rule}は何も変更しません。条件に合う%{count}件すべてで、%{by}が%{attributes}を設定済みです。"
+      overlaps:
+        title: 条件の重なり
+        entry_html: "%{rule}と、先に実行される%{other}は、どちらも%{attributes}を設定します。"
+        shared:
+          one: "条件に合う%{total}件のうち%{count}件は、上のルールの条件にも合います。"
+          other: "条件に合う%{total}件のうち%{count}件は、上のルールの条件にも合います。"
+        same_text: 条件の文字列が同じか、一方が他方を含んでいます。
+      match_nothing:
+        title: 今は条件に合う入出金がないルール
+      failed:
+        title: 確認できなかったルール
+    similar_rules:
+      title:
+        one: 似たルールがすでにあります
+        other: 似たルールがすでにあります
+      shared:
+        one: 閲覧できる口座の入出金1件が、両方のルールの条件に合います。
+        other: "閲覧できる口座の入出金%{count}件が、両方のルールの条件に合います。"
+      wins: 既存のルールが先に実行されるため、両方の条件に合う入出金では、既存のルールが優先されます。
+      cancel: キャンセル
+      save_anyway: このまま保存
+    group:
+      rules_count:
+        one: ルール1件
+        other: "ルール%{count}件"
+      inactive_count:
+        one: 無効1件
+        other: "無効%{count}件"
+      empty: このグループにルールはまだありません。ルールの編集画面でグループを選んでください。
+      activate_all: すべてのルールを有効にする
+      deactivate_all: すべてのルールを無効にする
+      rename: 名前を変更
+      delete: グループを削除
+      delete_confirm_title: "グループ「%{name}」を削除しますか？"
+      delete_confirm_body: ルールは、グループなしで同じ位置に残ります。ルールは削除されません。
+    rule:
+      edit: 編集
+      re_apply_rule: ルールをもう一度適用
+      delete: 削除
+      then: 処理
+      and_more_conditions:
+        one: ほか1件の条件
+        other: "ほか%{count}件の条件"
+      and_more_actions:
+        one: ほか1件の処理
+        other: "ほか%{count}件の処理"
+      action_label_to: "%{label}: %{value}"
+      all_past_and_future: 過去と今後のすべての入出金
+      on_or_after: "%{date}以降の入出金"
+      stop_processing: 停止
+      stop_processing_hint: このルールの条件に合う入出金は、下のルールで変更されません。
+      apply_immediately: 即時
+      apply_immediately_hint: 手入力、一括編集、カテゴリ分け、API、アシスタント、連携サービスの同期で入出金が追加または変更された直後にも、上にある有効なルールと一緒に実行します。
+    form:
+      rule_name_label: ルール名（任意）
+      rule_name_placeholder: ルール名を入力
+      add_condition: 条件を追加
+      add_condition_group: 条件グループを追加
+      unavailable_selection: この選択肢は利用できなくなりました
+      add_action: 処理を追加
+      all_past_and_future: 過去と今後のすべての入出金
+      starting_from: 開始日を指定
+      then: 処理
+      stop_processing_label: 以降のルールを実行しない
+      stop_processing_description: このルールの条件に合う入出金は、下のルールで変更されません。
+      apply_immediately_label: 新規または変更された入出金にすぐ適用
+      apply_immediately_description: 手入力、一括編集、カテゴリ分け、API、アシスタント、連携サービスの同期で入出金が追加または変更された直後に実行します。夜間の実行も続けます。
+      group_label: グループ（任意）
+      group_select_label: グループ
+      no_group: グループなし
+      new_group_label: または新しいグループ
+      new_group_placeholder: 新しいグループの名前
+      group_hint: グループは一覧を整理するためのものです。グループ内のルールは、一覧でのグループの位置に従って実行されます。
+    index:
+      page_title: ルール
+      delete_all_rules: すべてのルールを削除
+      new_rule: ルールを追加
+      ai_cost_warning: AIを使う処理には費用がかかることがあります。不要な費用を避けるため、条件をできるだけ絞ってください。
+      rules_heading: ルール
+      rule_health: ルールの診断
+      order_hint: ルールは、グループ内も含めて上から順に実行されます。あるルールが入出金の項目を設定すると、下のルールはその項目を変更しません。タグは、条件に合うすべてのルールが追加します。ルールとグループは、ドラッグで並べ替えられます。
+      new_group: グループを追加
+      reorder_group: "グループ「%{name}」を移動。EnterキーまたはSpaceキーで選択し、矢印キーで移動します。"
+      filters:
+        no_matches: 検索または絞り込みの条件に合うルールがありません。
+        drag_disabled: 検索または絞り込み中は並べ替えできません。順番を変えるにはリセットしてください。
+      fold_rule: "ルール「%{name}」の表示を切り替え"
+      reorder_rule: "ルール「%{name}」を移動。EnterキーまたはSpaceキーで選択し、矢印キーで移動します。"
+      no_rules_title: ルールはまだありません
+      no_rules_description: ルールを作ると、口座を同期するたびに、入出金などのデータを自動で処理できます。
+    confirm:
+      title: 変更の確認
+      title_with_name: "「%{name}」の変更の確認"
+      apply_notice_html: "条件に合う<span class=\"text-primary font-medium\">入出金%{count}件</span>に、このルールを適用します。続けてよいか確認してください。"
+      rules_above_notice:
+        one: 上にある有効なルールが先に実行されるため、結果は全体を実行した場合と同じです。
+        other: "上にある有効なルール%{count}件が先に実行されるため、結果は全体を実行した場合と同じです。"
+      ai_cost_title: AIの費用の見積もり
+      ai_cost_with_estimate_html: "AIで入出金%{count}件をカテゴリ分けします。見積もり: <span class=\"font-semibold\">約$%{cost}</span>"
+      ai_cost_no_estimate_html: "AIで入出金%{count}件をカテゴリ分けします。"
+      cost_unavailable_model: "モデル「%{model}」の費用は見積もれません。"
+      cost_unavailable_no_provider: 費用を見積もれません（LLMの提供元が設定されていません）。
+      cost_warning: 費用がかかる場合があります。最新の料金はモデルの提供元で確認してください。
+      view_usage_history: 利用履歴を表示
+      confirm_changes: 変更を確定
+    ai_unavailable:
+      title: "次の機能ではAIが実行されません: %{features}"
+    new:
+      title: 入出金のルールを追加
+    edit:
+      title: 入出金のルールを編集
+      title_with_name: "ルール「%{name}」を編集"
+    action_executors:
+      append_transaction_notes: 入出金のメモに行を追加
+      set_transaction_notes: 入出金のメモを設定
+      set_transaction_category: 入出金のカテゴリを設定
+      set_transaction_tags: 入出金のタグを設定
+      set_transaction_merchant: 入出金の支払先を設定
+      set_transaction_name: 入出金の名称を設定
+      set_as_transfer_or_payment: 振替または支払いに設定
+      set_investment_activity_label: 投資取引のラベルを設定
+      split_transaction: 入出金を分割
+      exclude_transaction: 予算とレポートから除外
+      send_email_notification: メールで通知
+      auto_categorize: AIで入出金を自動カテゴリ分け
+      auto_detect_merchants: AIで支払先を自動検出
+      bayes_categorize: 自動分類でカテゴリ分け（AIなし）
+      fill_similar_merchants: 似た入出金から支払先を補完（AIなし）
+    actions:
+      to_label: 設定値
+      value_placeholder: 値を入力
+      split:
+        type_fixed: 固定額
+        type_percentage: 割合
+        type_label: 分割の種類
+        add_split: 分割を追加
+        name_placeholder: 分割の名称
+        share_label: 分割する金額または割合
+        category_label: 分割のカテゴリ
+        merchant_label: 分割の支払先
+        tags_label: 分割のタグ
+        remove_split: 分割を削除
+        hint: "先に固定額をそのまま差し引き、残りを割合で分けます。すべて固定額で分ける場合は、合計が一致するように、入出金の金額を指定する条件（例: 金額 = 42.00）も追加してください。分割のルールには、ほかの処理を追加できません。"
+        fixed_summary_label: 固定額
+        summary:
+          one: "%{count}件に分割"
+          other: "%{count}件に分割"
+    update:
+      success: ルールを更新しました
+    destroy:
+      success: ルールを削除しました
+    destroy_all:
+      success: すべてのルールを削除しました
+    apply_all:
+      button: すべて適用
+      confirm_title: すべてのルールを適用
+      confirm_message: "ルール%{count}件を、重複を除いた入出金%{transactions}件に適用します。続けてよいか確認してください。"
+      confirm_button: 確定してすべて適用
+      success: すべてのルールの実行を予約しました
+      ai_cost_title: AIの費用の見積もり
+      ai_cost_message: "AIで最大%{transactions}件の入出金をカテゴリ分けします。"
+      estimated_cost: "見積もり: 約$%{cost}"
+      cost_unavailable_model: "モデル「%{model}」の費用は見積もれません。"
+      cost_unavailable_no_provider: 費用を見積もれません（LLMの提供元が設定されていません）。
+      cost_warning: 費用がかかる場合があります。最新の料金はモデルの提供元で確認してください。
+      view_usage: 利用履歴を表示
+    recent_runs:
+      title: 最近の実行
+      description: ルールの実行履歴です。成否と、対象になった入出金の件数を確認できます。
+      unnamed_rule: 名前のないルール
+      columns:
+        date_time: 日時
+        execution_type: 種類
+        status: 状態
+        rule_name: ルール名
+        transactions_counts:
+          queued: 待機
+          processed: 処理済み
+          modified: 変更
+          blocked: 対象外
+      execution_types:
+        manual: 手動
+        scheduled: 定期
+        immediate: 即時
+      statuses:
+        pending: 待機中
+        success: 成功
+        failed: 失敗
+    clear_ai_cache:
+      button: AIのキャッシュをリセット
+      confirm_title: AIのキャッシュをリセットしますか？
+      confirm_body: リセットすると、AIのルールがすべての入出金をもう一度処理できるようになります。APIの費用が追加でかかる場合があります。
+      confirm_button: キャッシュをリセット
+      success: AIのキャッシュを消去しています。しばらくお待ちください。
+    condition_filters:
+      transaction_name:
+        label: 入出金の名称
+      transaction_amount:
+        label: 入出金の金額
+      transaction_merchant:
+        label: 入出金の支払先
+      transaction_category:
+        label: 入出金のカテゴリ
+      transaction_account:
+        label: 入出金の口座
+      transaction_details:
+        label: 入出金の詳細
+      transaction_notes:
+        label: 入出金のメモ
+      transaction_tag:
+        label: 入出金のタグ
+      transaction_additional_detail:
+        label: 追加情報（キー=値）
+      transaction_type:
+        label: 入出金の種類
+        income: 収入
+        expense: 支出
+        transfer: 振替
+        equal_to: 次と等しい
+      operators:
+        contains: 次を含む
+        does_not_contain: 次を含まない
+        starts_with: 次で始まる
+        ends_with: 次で終わる
+        matches_regex: 正規表現に一致
+        equal_to: 次と等しい
+        is_equal_to: 次と等しい
+        not_equal_to: 次と等しくない
+        is_empty: 空
+        is_not_empty: 空ではない
+        greater_than: 次より大きい
+        greater_or_equal_to: 次以上
+        less_than: 次より小さい
+        less_than_or_equal_to: 次以下
+  rule:
+    conditions:
+      condition_group:
+        and_prefix: かつ
+        match: 次の条件の
+        all: すべて
+        any: いずれか
+        of_the_following_conditions: に一致
+        add_condition: 条件を追加
+      condition:
+        value_placeholder: 値を入力

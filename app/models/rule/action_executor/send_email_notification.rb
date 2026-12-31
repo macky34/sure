@@ -1,6 +1,6 @@
 class Rule::ActionExecutor::SendEmailNotification < Rule::ActionExecutor
   def label
-    "Send email notification"
+    translated_label("Send email notification")
   end
 
   # rule_run is accepted for interface compatibility but unused: the digest email

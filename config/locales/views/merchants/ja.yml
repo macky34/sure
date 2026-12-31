@@ -1,0 +1,94 @@
+---
+ja:
+  family_merchants:
+    create:
+      error: "支払先を作成できませんでした: %{error}"
+      success: 支払先を作成しました
+    destroy:
+      success: 支払先を削除しました
+      unlinked_success: 入出金から支払先を外しました
+    edit:
+      title: 支払先を編集
+    form:
+      name_placeholder: 支払先名
+      website_placeholder: "Webサイト（例: starbucks.com）"
+      website_hint: 支払先のWebサイトを入力すると、ロゴが自動で表示されます
+      logo_label: ロゴ
+      logo_hint: "Webサイトのロゴの代わりに使います。JPEG、PNG、WebP、%{max_megabytes}MBまで。"
+      remove_logo_label: アップロードしたロゴを削除
+    index:
+      empty: 支払先はまだありません
+      new: 支払先を追加
+      import: 支払先を取り込む
+      merge: 支払先を統合
+      title: 支払先
+      family_title: "%{moniker}の支払先"
+      family_empty: "%{moniker}の支払先はまだありません"
+      provider_title: 連携サービスの支払先
+      provider_empty: "この%{moniker}に紐づく、連携サービスの支払先はまだありません"
+      provider_read_only: 連携サービスの支払先は、連携中の金融機関から同期されます。ここでは編集できません。
+      provider_info: 銀行の連携またはAIが自動で検出した支払先です。編集すると自分用のコピーを作成できます。削除すると入出金から外れます。
+      enhance_info:
+        one: "連携サービスの支払先%{count}件に、Webサイトの情報がありません。AIで補完すると、Webサイトの検出、ロゴの表示、重複した支払先の統合ができます。"
+        other: "連携サービスの支払先%{count}件に、Webサイトの情報がありません。AIで補完すると、Webサイトの検出、ロゴの表示、重複した支払先の統合ができます。"
+      enhance_button: AIで補完
+      search_family_merchants: 自分の支払先を検索...
+      search_provider_merchants: 連携サービスの支払先を検索...
+      no_family_merchants_found: 一致する支払先がありません
+      no_provider_merchants_found: 一致する連携サービスの支払先がありません
+      per_page: 件ずつ表示
+      unlinked_title: 最近外した支払先
+      unlinked_info: 最近、入出金から外した支払先です。入出金に設定し直さなければ、30日後にこの一覧から消えます。
+      table:
+        merchant: 支払先
+        actions: 操作
+        source: 取得元
+    family_merchant:
+      edit: 編集
+      delete: 削除
+    merchant:
+      confirm_accept: 支払先を削除
+      confirm_body: この支払先を削除しますか？関連するすべての入出金から外れ、レポートに影響することがあります。
+      confirm_title: 支払先を削除しますか？
+      delete: 支払先を削除
+      edit: 支払先を編集
+    merge:
+      title: 支払先を統合
+      description: 統合先と、統合する支払先を選んでください。統合した支払先の入出金は、すべて統合先に移ります。
+      target_label: 統合先
+      select_target: 統合先を選択...
+      sources_label: 統合する支払先
+      sources_search_placeholder: 支払先を検索...
+      no_merchants_found: 一致する支払先がありません
+      sources_hint: 選択した支払先を統合先にまとめます。自分の支払先は削除され、連携サービスの支払先は入出金から外れます。
+      submit: 選択した支払先を統合
+    new:
+      title: 支払先を追加
+    perform_merge:
+      success:
+        one: "支払先%{count}件を統合しました"
+        other: "支払先%{count}件を統合しました"
+      no_merchants_selected: 統合する支払先が選択されていません
+      target_not_found: 統合先が見つかりません
+      invalid_merchants: 選択した支払先が正しくありません
+    provider_merchant:
+      edit: 編集
+      remove: 外す
+      remove_confirm_title: 支払先を外しますか？
+      remove_confirm_body: "「%{name}」を外しますか？関連するすべての入出金から外れますが、支払先そのものは削除されません。"
+    enhance:
+      success: 支払先の補完を始めました。まもなく情報が補完され、重複が統合されます。
+      already_running: 補完はすでに実行中です。終わるまでお待ちください。
+      enqueue_failed: 補完を始められませんでした。しばらくしてからもう一度お試しください。
+    update:
+      success: 支払先を更新しました
+      converted_success: 自分の支払先に変換して更新しました
+  merchants:
+    show:
+      average_transaction: 平均金額
+      edit: 支払先を編集
+      first_transaction: 最初の入出金
+      last_transaction: 最後の入出金
+      summary: 概要
+      total_spending: 支出合計
+      total_transactions: 入出金の件数

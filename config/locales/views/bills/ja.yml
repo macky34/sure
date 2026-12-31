@@ -1,0 +1,329 @@
+---
+ja:
+  bills:
+    row_overdue: 期限超過
+    row_today: 今日
+    detect:
+      found:
+        one: 請求の候補が1件見つかりました。下で確認してください。
+        other: "請求の候補が%{count}件見つかりました。下で確認してください。"
+      none_found: 新しい定期的な入出金は見つかりませんでした。請求は手入力でも追加できます。
+      already_running: 検出はすでに実行中です。しばらくしてから確認してください。
+    feed:
+      calendar_name: Sureの請求
+    ai_prompts:
+      due_before_paycheck: 次の給料日までに支払うものは？
+      subscriptions_up: 今年値上がりしたサブスクは？
+      monthly_subscriptions: サブスクに毎月いくら払っている？
+      safe_to_spend: この期間に使える金額は？
+    smart_configurations:
+      create:
+        title: "「%{name}」のAIの提案"
+        waiting: この請求の支払い履歴を読み取り、設定を確認しています。
+        worker_unhealthy: AIの処理を実行するワーカーが停止しているか、混み合っている可能性があります。
+        failed: 分析を始められませんでした。この請求の設定は変更されていません。
+      show:
+        stop: 停止
+        trigger: AIで設定
+        title: "「%{name}」のAIの提案"
+        intro: 適用する変更を選んでください。選ばなかった項目は、そのまま残ります。
+        stopped: 停止しました。AIの処理が最後まで続くことがありますが、ここの内容は変わりません。
+        back: 請求に戻る
+        no_changes: この請求の設定は、支払い履歴と一致しています。変更はありません。
+        failed: この請求を分析できませんでした。設定は変更されていません。
+        field_name: 名称
+        field_amount: 金額
+        field_schedule: 支払いの間隔
+        field_category: カテゴリ
+        field_kind: 種類
+        field_autopay: 自動支払い
+        uncategorized: 未分類
+        autopay_off: オフ
+        autopay_on: オン
+        apply: 選択した項目を適用
+    detail:
+      current: 現在
+      next_payment: 次回の支払い
+      around: "%{date}ごろ"
+      overview: 概要
+      rules: この請求の照合方法
+      once_kind_hint: 平均の計算から除くには、入出金を「一時的」にしてください。
+      rule_named: "%{name}"
+      rule_amount_range: "%{min}から%{max}まで"
+      rule_reference: "メモに「%{reference}」を含む支払いは、金額や日付に関係なくこの請求と照合されます"
+      rule_reference_only: "メモに「%{reference}」を含む支払いだけが、金額や日付に関係なくこの請求と照合されます"
+      rule_aliases: "%{names}も照合の対象です"
+      rule_detected: "名称が「%{name}」の入出金と照合します"
+      rule_learned_tolerance: "いつもの金額との差が%{percent}以内なら、この請求と照合します"
+      history_title: 直近12か月
+      history_aria: 直近12か月の支払い
+      key_metrics: 年ごと
+      year: 年
+      spent_per_year: 支出
+      avg_payment: 平均の支払額
+      average: 平均の支払額
+      range: "%{min}から%{max}"
+      annualized: 1年あたり
+      ytd: 今年の支払額
+      last_account: 最後に使った口座
+      upcoming: 今後の予定
+      manual_payment: 手入力の支払い
+      history: 履歴
+      payment_count:
+        one: "支払い1件"
+        other: "支払い%{count}件"
+      notes: メモ
+      trial_chip: "%{date}に試用終了"
+      renews_chip: "%{date}に更新"
+      cancelled_chip: "%{date}に解約"
+      price_changes: 価格の変更
+      price_change_line: "%{from} → %{to}"
+    month_pulse:
+      bill_count:
+        one: 請求1件
+        other: "請求%{count}件"
+      left_to_pay: 残りの支払い
+      pulse_paid: 支払い済み
+      pulse_overdue: 期限超過
+      pulse_next_seven: 7日以内
+      pulse_until: "%{date}まで"
+      pulse_bar_aria: "今月の請求の%{percent}%を支払い済み"
+      next_up: 次の支払い
+      view_calendar: カレンダーを表示
+      date_today: 今日
+      date_tomorrow: 明日
+      unconvertible:
+        one: 為替レートがないため、請求1件を除いています
+        other: "為替レートがないため、請求%{count}件を除いています"
+    summary:
+      remaining: "残り%{amount}"
+      paid_headline: "%{amount}を支払い済み"
+    add_bill: 請求を追加
+    manage: 表示
+    find_payment: 支払いを探す
+    add_payment: 支払いを追加
+    review_match: 照合を確認
+    resolve: 対応する
+    manage_payments: 支払いを管理
+    match:
+      same_merchant: 支払先が同じ
+      name_matches: 名称が一致
+      same_transfer: 同じ口座への振替
+      reference: "支払いのメモに「%{reference}」を含む"
+      exact_amount: 金額が一致
+      amount_off: "差額%{amount}"
+      due_date: 期限日が一致
+      days_before:
+        one: 期限の1日前
+        other: "期限の%{count}日前"
+      days_after:
+        one: 期限の1日後
+        other: "期限の%{count}日後"
+    attention:
+      paused: 一時停止中
+      needs_review: 照合の確認が必要
+      partial: 一部支払い済み
+      amount_changed: 金額の変更あり
+      overdue:
+        one: 1日超過
+        other: "%{count}日超過"
+    paid_label: 支払い済み
+    paid_over_short: 支払い済み（超過）
+    installment_progress: "%{total}回中%{done_plus_one}回目"
+    partial_progress: "%{expected}のうち%{paid}を支払い済み"
+    cancelled_still_scheduled: "%{date}に解約済みとしましたが、予定が残っているため、今後も請求が表示されます。"
+    paid_over: "%{paid}を支払い済み（予定より多い）"
+    remaining_label: 残り
+    debt_payment: 返済
+    paid_from: "%{account}から支払い"
+    amount_range: "%{min}から%{max}の範囲"
+    possible_duplicate: 重複の可能性
+    due_label:
+      overdue:
+        one: "期限は%{date}、1日超過"
+        other: "期限は%{date}、%{count}日超過"
+      today: 今日が期限
+      settled: "期限は%{date}でした"
+      due_since: "期限は%{date}"
+      snoozed: "%{date}まで延期"
+      upcoming:
+        one: "明日が期限（%{date}）"
+        other: "あと%{count}日で期限（%{date}）"
+    views:
+      aria_label: 請求の表示
+      overview: 概要
+      calendar: カレンダー
+      paycheck: 収入の計画
+      all: すべての請求
+    pay_period:
+      paycheck_on: "%{date}の収入"
+      before_next_paycheck: 次の収入まで
+      due_before_date: "%{date}までの支払いは%{amount}"
+    paycheck:
+      unconvertible:
+        one: 為替レートがないため、支払い1件を除いています
+        other: "為替レートがないため、支払い%{count}件を除いています"
+      income_section_title: 収入の予定
+      manage: 管理
+      add_income: 収入を追加
+      income_paused: 一時停止中（計画に含めません）
+      income_detected: 自動検出（収入日には設定されません）
+      income_next_payday: "次回 %{date}"
+      income_source_count:
+        one: "収入源%{count}件"
+        other: "収入源%{count}件"
+      next_on: "次回 %{date}"
+      no_upcoming_income: 今後の収入の予定はありません。
+      empty:
+        title: 収入の予定を登録
+        description: 収入を登録すると、収入日ごとに支払いに必要な金額がわかります。自動検出した入金が、収入日として勝手に設定されることはありません。
+        action: 収入を追加
+      all_clear:
+        title: 支払いの予定はありません
+        description: "今日から%{date}までに期限を迎える請求はありません。"
+      safe_after_bills: 請求の支払い後に使える金額
+      short_after_bills: 請求の支払いに足りない金額
+      period_source: "・%{source}"
+      period_source_multiple: "・収入源%{count}件"
+      before_next_paycheck: "%{date}まで"
+      no_income_arriving: 収入なし
+      income_amount: "収入%{amount}"
+      due_this_period: この期間の支払い
+      reserved_ahead: 今後の支払いの確保分
+      safe_short: 使える金額
+      short_short: 不足
+      reserved_footer:
+        one: 今後の請求1件のために確保
+        other: "今後の請求%{count}件のために確保"
+      bills_this_period:
+        one: この期間の請求・1件
+        other: "この期間の請求・%{count}件"
+      bills_before_payday:
+        one: 次の収入日までの請求・1件
+        other: "次の収入日までの請求・%{count}件"
+      of_total: "／%{amount}"
+      bridge_label: 次の収入まで
+      bridge_amount: "・支払い%{amount}"
+      bridge_split: "%{date}までの支払いです。口座にある%{cash}で足ります。"
+      bridge_left: "請求の支払い後に%{amount}残ります"
+      bridge_show_more:
+        one: ほか1件を表示
+        other: "ほか%{count}件を表示"
+      bridge_allocation_aria: "口座にある%{cash}のうち、次の収入までの支払いは%{due}、残りは%{left}です。"
+      item_overdue: 期限超過
+      shortfall_label: 次の収入日までの不足額
+      shortfall_amount: "・%{amount}"
+      shortfall_split: "%{date}までの支払いは%{obligations}ですが、口座の残高は%{cash}です。"
+      shortfall_largest: "今後の最も大きい支払い:"
+      review_plan: 計画を見直す
+      allocation_aria: "収入%{income}のうち、今回の支払いは%{due}、今後の支払いの確保分は%{reserved}、使える金額は%{safe}です。"
+      allocation_aria_short: "収入%{income}はすべてここの支払いに充てられ、さらに%{short}必要です。"
+    reset_feed_token:
+      done: カレンダーのリンクをリセットしました。以前のリンクを使うカレンダーアプリは更新されなくなります。新しいリンクで登録し直してください。
+      confirm: カレンダーのリンクをリセットしますか？これまでに共有したリンクはすべて使えなくなります。
+    calendar:
+      subscribe_ical: カレンダーに登録（iCal）
+      reset_feed: リンクをリセット
+      previous_month: 前の月
+      next_month: 次の月
+      today: 今日
+      month_totals: "予定%{expected}・支払い済み%{paid}"
+      empty_month: この月に期限を迎える請求はありません。
+    all:
+      search_placeholder: 請求を検索
+      current_bills: 現在の請求
+      dismissed_hidden_description: 対象外にした請求は表示していません。
+      status_filters:
+        overdue: 期限超過
+        due: もうすぐ期限
+        partial: 一部支払い済み
+        paid: 支払い済み
+        paused: 一時停止中
+        ended: 対象外
+      subscription_monthly: 1か月あたり
+      subscription_annual: 1年あたり
+      subscription_active: 利用中
+      subscription_price_changes: 今年の価格の変更
+      subscription_price_change_line: "%{from} → %{to}（%{percent}%）"
+      any_type: すべての種類
+      sort_due: 期限の近い順
+      sort_name: 名前順
+      sort_amount: 金額順
+      no_matches_title: 該当する請求がありません
+      no_matches_description: 絞り込みか検索の条件を減らしてください。
+      col_name: 名称
+      col_amount: 金額
+      col_next: 次の期限
+      col_actions: 操作
+      monthly_equivalent: "%{amount}/月"
+      types:
+        bill: 請求
+        subscription: サブスク
+        installment: 分割払い
+        income: 収入
+        transfer: 振替
+        other: その他
+    show:
+      edit: 請求を編集
+    index:
+      left_to_pay: 残りの支払い
+      paid_so_far: これまでの支払い
+      hero_past_due: "期限超過%{amount}"
+      hero_next_seven: "7日以内の支払い%{amount}"
+      add_bill: 請求を追加
+      add_income: 収入を追加
+      review_with_ai: AIで確認
+      detected_review:
+        one: 入出金から定期的な支払いが1件見つかりました。ここの合計を実際の支払いに合わせるため、内容を確認してください。
+        other: "入出金から定期的な支払いが%{count}件見つかりました。ここの合計を実際の支払いに合わせるため、内容を確認してください。"
+      detected_review_action: 確認する
+      notices_heading: 変更
+      needs_review: 確認が必要
+      notice_trial: "「%{name}」の試用が%{date}に終わります"
+      notice_renewal: "「%{name}」が%{date}に更新されます"
+      notice_price: "「%{name}」の価格が変わりました: %{from} → %{to}（%{percent}）"
+      notices_routine:
+        one: 小さな変更1件
+        other: "小さな変更%{count}件"
+      suggestion_line: "「%{entry}」は「%{bill}」の支払いのようです"
+      suggestion_unknown_entry: 入出金
+      confidence: "一致度%{percent}%"
+      accept: 適用
+      reject: この請求ではない
+      title: 請求
+      summary_label: 今月の支払い
+      summary_count:
+        one: 請求1件
+        other: "請求%{count}件"
+      summary_needs_action:
+        one: 要対応1件
+        other: "要対応%{count}件"
+      all_automatic: すべて自動支払い
+      recurring_label: 定期的な支払い
+      recurring_monthly: "月%{amount}"
+      recurring_annual: "年%{amount}"
+      unconvertible:
+        one: 為替レートがないため、請求1件を除いています
+        other: "為替レートがないため、請求%{count}件を除いています"
+      overdue: 期限超過
+      needs_attention: 要対応
+      attention_overdue_total: "期限超過%{amount}"
+      this_month: 今月
+      later: 来月以降
+      paid_this_month: 今月の支払い済み
+      dormant: 一時停止中
+      kpi_remaining: 今月の残り
+      kpi_paid: 今月の支払い済み
+      kpi_next_seven: 7日以内の支払い
+      kpi_past_due: 期限超過
+      paid_count:
+        one: 支払い済みの請求1件
+        other: "支払い済みの請求%{count}件"
+      needs_action_count:
+        one: 要対応1件
+        other: "要対応%{count}件"
+      empty:
+        title: 請求はまだありません
+        description: 請求は、定期的な支払いのことです。Sureが入出金の履歴から自動で見つけます。請求ごとに支払いリンクを登録すると、ここから直接支払いのページを開けます。
+        action: 定期的な入出金を探す
+        no_history_description: 入出金がまだありません。口座を連携するか履歴を取り込むと、Sureが請求を自動で見つけます。手入力でも追加できます。

@@ -1,0 +1,56 @@
+---
+ja:
+  recurring_occurrences:
+    history_status:
+      paid: 支払い済み
+      skipped: スキップ
+      missed: 未払い
+      scheduled: 予定
+    show:
+      due_on: "期限 %{date}"
+      paid_of: "%{expected}のうち%{paid}を支払い済み"
+      paid_headline: "%{amount}を支払い済み"
+      remaining: "残り%{amount}"
+      settled: 全額支払い済み
+      overpaid: 予定より多い支払い
+      skipped: スキップ
+      missed: 未払いとして記録
+      payments: 支払い
+      manual_payment: 手入力の支払い
+      unlink: 紐づけを解除
+      review_heading: 支払いの確認
+      find_heading: 支払いを探す
+      add_heading: 支払いを追加
+      other_matches: その他の候補
+      no_ranked_candidates: この請求の支払いと思われるものは、まだありません。
+      search_all: すべての入出金を検索
+      search_placeholder: 入出金を検索
+      no_candidates: 近い日付に、紐づけられる入出金がありません。
+      no_search_results: "「%{query}」に一致するものがありません。"
+      link_payment: 支払いを紐づける
+      amount_left: "残り%{amount}"
+      used_up: 使用済み
+      used_up_hint: この入出金の全額が、ほかの請求に使われています。
+      not_this_one: これではない
+      cant_find: 入出金が見つかりませんか？
+      manual_explainer: 一致する入出金がなくても、支払ったことがわかっている場合に記録できます。
+      manual_amount_label: 金額
+      manual_date_label: 日付
+      record_payment: 支払いを記録
+      mark_paid: 支払い済みにする
+      mark_paid_hint: 入出金を記録せずに、残額を支払い済みにします。
+      skip: スキップ
+      snooze_week: 1週間延期
+      reopen: 未払いに戻す
+      view_bill: 請求を表示
+    mark_paid:
+      success: 請求を支払い済みにしました
+    skip:
+      success: 請求をスキップしました
+    reopen:
+      success: 請求を未払いに戻しました
+    snooze:
+      success: "%{date}まで延期しました"
+      invalid_date: 日付を読み取れませんでした
+    override_amount:
+      success: 予定の金額を更新しました

@@ -1,0 +1,9 @@
+---
+ja:
+  activerecord:
+    errors:
+      models:
+        rule_import:
+          unsupported_resource_type: "対応していないリソースの種類です: %{resource_type}"
+          invalid_json: "条件または処理のJSONが正しくありません: %{message}"
+          min_actions: ルールには1つ以上の処理が必要です

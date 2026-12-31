@@ -3,9 +3,9 @@
 <%= render DS::Dialog.new do |dialog| %>
   <%
     title = if @rule.name.present?
-              "Edit #{@rule.resource_type} rule \"#{@rule.name}\""
+              t(".title_with_name", name: @rule.name, default: "Edit #{@rule.resource_type} rule \"%{name}\"")
             else
-              "Edit #{@rule.resource_type} rule"
+              t(".title", default: "Edit #{@rule.resource_type} rule")
             end
   %>
   <% dialog.with_header(title: title) %>

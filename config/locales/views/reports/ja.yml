@@ -1,0 +1,320 @@
+---
+ja:
+  reports:
+    index:
+      title: レポート
+      subtitle: 家計の状況をまとめて確認できます
+      export: CSVを書き出す
+      print_report: レポートを印刷
+      tag_filter:
+        all: すべてのタグ
+        selected:
+          one: "タグ%{count}件"
+          other: "タグ%{count}件"
+        search: タグを検索
+        apply: 適用
+      section_aria: "「%{title}」セクション。EnterキーまたはSpaceキーで選択し、矢印キーで並べ替えます。"
+      sections_aria: レポートのセクション
+      built_at: "%{time}前に更新"
+      updating: バックグラウンドで更新しています
+      refresh: 更新
+      periods:
+        monthly: 月次
+        quarterly: 四半期
+        ytd: 年次
+        last_6_months: 直近6か月
+        last_12_months: 直近12か月
+        all_time: 全期間
+        custom: 期間を指定
+      date_range:
+        from: 開始日
+        to: 終了日
+      showing_period: "%{start}から%{end}までのデータを表示しています"
+      previous_period: 前の期間
+      next_period: 次の期間
+      shortcut_hint: "%{action}（%{key}）"
+      today: 今日
+      period_label:
+        quarterly: "%{year}年 第%{quarter}四半期"
+        ytd: "%{year}年（年初から）"
+        past_year: "%{year}年"
+        last_6_months: "%{start}～%{end}"
+        last_12_months: "%{start}～%{end}"
+        all_time: "%{start}～%{end}"
+      period_picker:
+        quarter: "%{year}年 第%{quarter}四半期"
+        ytd: "%{year}年（年初から）"
+      previous_year: 前の年
+      next_year: 次の年
+      previous_decade: 前の10年
+      next_decade: 次の10年
+    invalid_date_range: 終了日が開始日より前だったため、日付を入れ替えました。
+    summary:
+      total_income: 収入合計
+      total_expenses: 支出合計
+      net_savings: 収支
+      budget_performance: 予算の進み具合
+      vs_previous: 前の期間との比較
+      income_minus_expenses: 収入から支出を引いた額
+      of_budget_used: を使用
+      no_budget_data: この期間の予算データはありません
+    budget_performance:
+      title: 予算の進み具合
+      spent: 支出
+      budgeted: 予算
+      remaining: 残り
+      over_by: 超過額
+      shared: 共有
+      suggested_daily: "残り%{days}日、1日あたりの目安は%{amount}"
+      no_budgets: この月の予算カテゴリは設定されていません
+      status:
+        good: 順調
+        warning: 上限間近
+        over: 予算超過
+    trends:
+      title: 傾向と分析
+      category_trend:
+        title: カテゴリの推移
+        subtitle: 選択したカテゴリの月別または年別の合計です。返金を差し引いています。
+        filtered_by_tags: タグで絞り込み中
+        select: カテゴリを選択
+        selected:
+          one: "カテゴリ%{count}件"
+          other: "カテゴリ%{count}件"
+        search: カテゴリを検索
+        apply: 適用
+        clear: 解除
+        month: 月
+        year: 年
+        granularity_aria: 推移の単位
+        data_table: データの表を表示
+        data_table_caption: 期間ごとの推移
+        data_table_period: 期間
+        no_data: 推移を見るには、より長い期間を選んでください。
+        prompt: カテゴリを選ぶと推移が表示されます。
+      monthly_breakdown: 月別の内訳
+      month: 月
+      income: 収入
+      expenses: 支出
+      net: 収支
+      savings_rate: 貯蓄率
+      current: 今月
+      avg_monthly_income: 月平均の収入
+      avg_monthly_expenses: 月平均の支出
+      avg_monthly_savings: 月平均の貯蓄
+      no_data: 推移のデータがありません
+      spending_patterns: 支出の傾向
+      weekday_spending: 平日の支出
+      weekend_spending: 週末の支出
+      total: 合計
+      avg_per_transaction: 1件あたりの平均
+      transactions: 件数
+      insight_title: 分析
+      insight_higher_weekend: "1件あたりの支出は、週末のほうが平日より%{percent}%多くなっています"
+      insight_higher_weekday: "1件あたりの支出は、平日のほうが週末より%{percent}%多くなっています"
+      insight_similar: 1件あたりの支出は、平日と週末でほぼ同じです
+      no_spending_data: この期間の支出データはありません
+    empty_state:
+      title: データがありません
+      description: 入出金を追加するか口座を連携すると、レポートが表示されます
+      add_transaction: 入出金を追加
+      add_account: 口座を追加
+    biggest_expenses:
+      title: 大きな支出
+      one_time: 一時的
+      limit_aria: 表示する支出の件数
+      table:
+        name: 名称
+        category: カテゴリ
+        amount: 金額
+    transactions_breakdown:
+      title: 入出金の内訳
+      no_transactions: 選択した期間と条件に合う入出金がありません
+      filters:
+        title: 絞り込み
+        category: カテゴリ
+        account: 口座
+        tag: タグ
+        amount_min: 最小金額
+        amount_max: 最大金額
+        date_range: 期間
+        all_categories: すべてのカテゴリ
+        all_accounts: すべての口座
+        all_tags: すべてのタグ
+        apply: 絞り込む
+        clear: 絞り込みを解除
+      sort:
+        label: 並べ替え
+        date_desc: 日付（新しい順）
+        amount_desc: 金額（多い順）
+        amount_asc: 金額（少ない順）
+      export:
+        label: 書き出す
+        csv: CSV
+        excel: Excel
+        pdf: PDF
+        google_sheets: Googleスプレッドシートで開く
+      table:
+        category: カテゴリ
+        amount: 金額
+        type: 種類
+        expense: 支出
+        income: 収入
+        uncategorized: 未分類
+        entries:
+          one: "%{count}件"
+          other: "%{count}件"
+        percentage: 構成比
+      pagination:
+        showing:
+          one: "%{count}件を表示"
+          other: "%{count}件を表示"
+        previous: 前へ
+        next: 次へ
+    net_worth:
+      title: 純資産
+      current_net_worth: 現在の純資産
+      period_change: 期間中の増減
+      assets_vs_liabilities: 資産と負債
+      total_assets: 資産
+      total_liabilities: 負債
+      no_assets: 資産はありません
+      no_liabilities: 負債はありません
+    spending_vs_normal:
+      title: 普段の支出との比較
+      summary_html: "この期間の支出は%{total}です。同じ長さの期間の普段の支出は%{normal}です（%{baseline_start}から%{baseline_end}までをもとに計算）。"
+      summary_so_far_html: "これまでの支出は%{total}です。同じ日数の普段の支出は%{normal}です（%{baseline_start}から%{baseline_end}までをもとに計算）。"
+      no_history_html: "この期間の支出は%{total}です。過去のデータが足りないため、普段の支出はまだ計算できません。"
+      no_history_short: 比較できる過去のデータがまだ足りません。
+      no_spending: この期間の支出はありません。
+      no_changes: どのカテゴリの支出も、普段と同じくらいでした。
+      treemap_title: 支出の内訳
+      changes_title: 変化したカテゴリ
+      direct: "%{category}（サブカテゴリなし）"
+      tooltip:
+        path: "%{parent} › %{category}"
+        total: "%{category}: %{amount}"
+        normal: "普段: %{amount}"
+        more: "普段より%{amount}多い（%{percent}）"
+        less: "普段より%{amount}少ない（%{percent}）"
+        more_no_percent: "普段より%{amount}多い"
+        less_no_percent: "普段より%{amount}少ない"
+        no_normal: 比較できる過去のデータがありません
+        open: 選択すると入出金を表示します
+      legend:
+        less: 50～100%少ない
+        slightly_less: 15～50%少ない
+        normal: 普段と同程度
+        slightly_more: 15～50%多い
+        more: 50～100%多い
+        much_more: 100%以上多い
+    investment_performance:
+      title: 運用成績
+      portfolio_value: 資産の評価額
+      total_return: トータルリターン
+      period_return: 期間の収益
+      contributions: 期間中の入金
+      withdrawals: 期間中の出金
+      top_holdings: 主な保有銘柄
+      holding: 銘柄
+      weight: 割合
+      value: 評価額
+      return: 損益
+      accounts: 投資口座
+      gains_by_tax_treatment: 税務上の扱い別の損益
+      unrealized_gains: 含み損益
+      realized_gains: 実現損益
+      total_gains: 損益合計
+      taxable_realized_note: この利益は課税対象になる可能性があります
+      unconverted_note:
+        one: "%{currency}への為替レートがないため、%{count}件の損益を除いています"
+        other: "%{currency}への為替レートがないため、%{count}件の損益を除いています"
+      no_data: "-"
+      view_details: 詳細を表示
+      holdings_count:
+        one: "%{count}銘柄"
+        other: "%{count}銘柄"
+      sells_count:
+        one: "売却%{count}件"
+        other: "売却%{count}件"
+      holdings: 保有銘柄
+      sell_trades: 売却
+      and_more: "ほか%{count}件"
+    investment_flows:
+      title: 投資の入出金
+      description: 投資口座への入金と、投資口座からの出金を確認できます。
+      contributions: 入金
+      contributions_description: 投資に加えたお金
+      withdrawals: 出金
+      withdrawals_description: 投資から引き出したお金
+      net_flow: 差額
+      net_flow_description: 入金と出金の差
+    google_sheets_instructions:
+      title_no_key: APIキーが必要です
+      need_key: Googleスプレッドシートにデータを取り込むには、APIキーが必要です。
+      step1: 「設定」→「APIキー」を開きます
+      step2: 「read」の権限で新しいAPIキーを作成します
+      step3: APIキーをコピーします
+      step4: "このURLの末尾に追加します: &api_key=YOUR_KEY"
+      example: 例
+      then_use: 完成したURLを、Googleスプレッドシートの=IMPORTDATA()で使います。
+      go_to_api_keys: APIキーを開く
+      close: 閉じる
+    print:
+      document_title: 家計レポート
+      title: 家計レポート
+      generated_on: "作成日: %{date}"
+      summary:
+        title: 概要
+        income: 収入
+        expenses: 支出
+        net_savings: 収支
+        budget: 予算
+        vs_prior: "前の期間比 %{percent}%"
+        of_income: "収入の%{percent}%"
+        used: 使用
+      net_worth:
+        title: 純資産
+        current_balance: 現在の残高
+        this_period: この期間
+        assets: 資産
+        liabilities: 負債
+        no_liabilities: 負債はありません
+      trends:
+        title: 月別の推移
+        month: 月
+        income: 収入
+        expenses: 支出
+        net: 収支
+        savings_rate: 貯蓄率
+        average: 平均
+        current_month_note: "* 今月（途中までのデータ）"
+      investments:
+        title: 投資
+        portfolio_value: 資産の評価額
+        total_return: トータルリターン
+        period_return: 期間の収益
+        contributions: 入金
+        withdrawals: 出金
+        this_period: この期間
+        top_holdings: 主な保有銘柄
+        holding: 銘柄
+        weight: 割合
+        value: 評価額
+        return: 損益
+      spending:
+        title: カテゴリ別の収支
+        income: 収入
+        expenses: 支出
+        category: カテゴリ
+        amount: 金額
+        percent: "%"
+        more_categories: "ほか%{count}カテゴリ"
+      biggest_expenses:
+        title: 大きな支出
+        date: 日付
+        name: 名称
+        category: カテゴリ
+        account: 口座
+        amount: 金額
+        one_time: 一時的

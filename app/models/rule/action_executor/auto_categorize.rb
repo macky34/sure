@@ -1,6 +1,6 @@
 class Rule::ActionExecutor::AutoCategorize < Rule::ActionExecutor
   def label
-    base_label = "Auto-categorize transactions with AI"
+    base_label = translated_label("Auto-categorize transactions with AI")
 
     if rule.family.self_hoster?
       selected_model = Ai.plan(:categorize, family: rule.family)&.model&.name

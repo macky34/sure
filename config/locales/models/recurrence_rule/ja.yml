@@ -1,0 +1,35 @@
+---
+ja:
+  activerecord:
+    attributes:
+      recurrence_rule:
+        frequency: 間隔
+        interval: 繰り返しの間隔
+        day_of_month: 日
+        weekday: 曜日
+        weekday_ordinal: 第何週
+        month_of_year: 月
+      recurring_transaction/recurrence_rules:
+        base: "繰り返しの設定:"
+        frequency: 間隔
+        interval: 繰り返しの間隔
+        day_of_month: 日
+        weekday: 曜日
+        weekday_ordinal: 第何週
+        month_of_year: 月
+    errors:
+      models:
+        recurrence_rule:
+          day_spec_required: 日か曜日のどちらか一方を選んでください
+          attributes:
+            weekday:
+              required_for_weekly: は、毎週の設定では必須です
+            weekday_ordinal:
+              not_allowed_for_weekly: は、毎週の設定では使えません
+              required_with_weekday: は、曜日を設定した場合に必要です
+              not_allowed_without_weekday: は、曜日を設定した場合にのみ使えます
+            day_of_month:
+              not_allowed_for_weekly: は、毎週の設定では使えません
+            month_of_year:
+              required_for_yearly: は、毎年の設定では必須です
+              not_allowed: は、毎年の設定でのみ使えます

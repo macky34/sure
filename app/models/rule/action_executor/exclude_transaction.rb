@@ -1,6 +1,6 @@
 class Rule::ActionExecutor::ExcludeTransaction < Rule::ActionExecutor
   def label
-    "Exclude from budgeting and reports"
+    translated_label("Exclude from budgeting and reports")
   end
 
   def claimed_attributes
