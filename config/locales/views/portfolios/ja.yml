@@ -1,0 +1,327 @@
+---
+ja:
+  portfolios:
+    account_filter:
+      all: すべての口座
+      aria_label: "表示中の口座: %{account}"
+    allocation:
+      asset_classes:
+        alternative_investment: オルタナティブ
+        commodity: コモディティ
+        equity: 株式
+        fixed_income: 債券
+        liquidity: 現金同等物
+        real_estate: 不動産
+    comparison:
+      explainer: 金額の大きい口座と資産全体を比べます。各線は、初めて資産を保有した日を100とし、入金と出金の影響を除いています。口座の規模ではなく、運用成績を示します。
+      explainer_value_return: 金額の大きい口座と資産全体を比べます。各線は、初めて資産を保有した日を100としています。口座の規模ではなく、どれだけ変化したかを示します。一部の口座には入金と出金の記録がないため、その分も線の動きに含まれます。
+      whole_portfolio: 資産全体
+    drivers:
+      columns:
+        amount: 金額
+        component: 内訳
+      composition: 口座の追加と除外
+      external_net: 入金と出金
+      fees: 手数料
+      flows_unknown: 一部の口座には入金と出金の記録がないため、その分は「評価額の修正」に含まれます。
+      fx_effect: 為替の影響
+      income: 配当と利息
+      incomplete_title: 一部の金額が正確でない可能性があります
+      market: 値動き
+      rate_missing: この期間の一部で為替レートが不足しています。その通貨の金額は、除外されているか、換算せずに集計されている可能性があります。
+      revaluations: 評価額の修正
+      unexplained: 原因不明
+      unreconciled_body: 上の内訳の合計が、評価額の変化と一致しません。この差は推定ではなく実際に計算した値で、このページで説明できないデータがあることを示します。
+      unreconciled_title: 数値が一致しません
+      unvalued_journal_days:
+        one: 価格または為替レートがない資産の移動があり、1日分に影響しています。その評価額は値動きとして集計しています。
+        other: "価格または為替レートがない資産の移動があり、%{count}日分に影響しています。その評価額は値動きとして集計しています。"
+      value_close: 期末の評価額
+      value_open: 期首の評価額
+    edit_allocation_targets:
+      band: 許容範囲（ポイント）
+      cancel: キャンセル
+      preset: ひな形から始める
+      preset_placeholder: ひな形を選択
+      presets:
+        balanced: バランス型（株式60%、債券40%）
+        growth: 成長型（株式80%、債券20%）
+      save: 目標を保存
+      subtitle: 資産全体に占める各資産クラスの割合を入力してください。合計は100にする必要があります。保有しない資産クラスは空欄にしてください。
+      title: 目標配分
+      weight: "%{asset_class}（%）"
+    edit_x_ray_settings:
+      cancel: キャンセル
+      goal: 生活防衛資金の目標
+      goal_automatic: 自動で選択
+      invalid: 上限と下限は0から100までの数値で入力し、下限が上限を超えないようにしてください。
+      limits:
+        account_concentration:
+          max_share: 上限（%）
+        asset_class_range:
+          equity_max: 株式の上限（%）
+          equity_min: 株式の下限（%）
+          fixed_income_max: 債券の上限（%）
+          fixed_income_min: 債券の下限（%）
+        currency_concentration:
+          max_other_share: その他の各通貨の上限（%）
+          min_family_share: 主な通貨の下限（%）
+        liquidity:
+          min_share: 下限（%）
+      no_goals: 診断できる積立目標がまだありません。
+      save: 診断項目を保存
+      subtitle: 診断項目を無効にしたり、基準を変更したりできます。基準は資産全体に占める割合です。
+      title: ポートフォリオ診断の項目
+    empty_state:
+      add_account: 投資口座を追加
+      description: 家計とレポートの対象にした証券、年金、暗号資産の口座が、残高とともにここに表示されます。
+      title: 表示できる投資口座がありません
+    holdings:
+      columns:
+        account: 口座
+        accounts: 口座
+        avg_cost: 平均取得単価
+        cost_basis_per_share: 取得単価
+        day_change: 前日比
+        qty: 数量
+        security: 銘柄
+        unrealized: 含み損益
+        value: 評価額
+        weight: 割合
+      day_change_partial: "%{total}件中%{covered}件"
+      label: 保有銘柄
+      missing_cost_basis: 取得費なし
+      missing_cost_basis_hint: 取得費が不明な保有分があります。平均取得単価と損益率は、取得費がわかる保有分だけで計算しています。
+      no_cost_basis: 取得費なし
+      open_position: 開く
+      position_missing_cost_basis_hint: この保有分は取得費が不明なため、平均取得単価がなく、行の損益率にも含まれていません。
+      positions_caption: "%{ticker}の口座別の保有状況"
+      toggle_positions: "%{ticker}の保有状況を表示"
+    income:
+      card_note_html: 概要の「配当・利息」カードには%{amount}と表示されます。カードでは、除外した明細と解約済みの口座を含めず、証券口座に紐づく現金口座を含めて集計します。為替レートの日付が異なることもあります。
+      cash_received: 現金での受け取り
+      chart_label: 配当と利息
+      expected:
+        around: "%{date}ごろ"
+        basis:
+          annual: "年1回の支払い%{payments}件から推定"
+          half_yearly: "半年ごとの支払い%{payments}件から推定"
+          monthly: "毎月の支払い%{payments}件から推定"
+          quarterly: "四半期ごとの支払い%{payments}件から推定"
+        columns:
+          expected: 次回の支払い
+          last_payment: 前回の支払い
+        explainer: 保有銘柄の過去の支払日から推定しています。正式に発表された支払いではなく、金額が異なる可能性があります。
+        inferred: 推定
+        late: "%{date}ごろ（未記録）"
+        title: 支払いの見込み
+      fee_ratio: "平均評価額の%{ratio}"
+      fee_ratio_hint: 期間中の手数料が、期間中の平均評価額に占める割合です。年率換算はしていません。
+      fees: この期間の手数料
+      no_income: この期間に支払われた配当と利息はありません。
+      payers:
+        one: "%{count}銘柄から"
+        other: "%{count}銘柄から"
+      payments:
+        columns:
+          amount: 金額
+          date: 支払日
+        label: "%{security}からの支払い"
+        reinvested: "%{total}のうち%{amount}を再投資しました。"
+        two_years: "記録された金額: 直近12か月は%{current}、その前の12か月は%{previous}。"
+      period_total: この期間の配当と利息
+      rate_missing_body: "%{currency}への為替レートが一部の日で不足しています。その通貨の収入と手数料は下の数値に含まれず、実際より少ない可能性があります。"
+      rate_missing_title: 一部の収入が含まれていない可能性があります
+      reinvested: 再投資
+      reversals: 取り消し
+      securities:
+        cash: 現金
+        columns:
+          income: 収入
+          security: 銘柄
+          yield_on_cost: 取得額利回り
+        label: 銘柄別の収入
+        toggle_payments: "%{security}からの支払いの表示を切り替え"
+        total: 合計
+        unattributed: 銘柄の指定なし
+        unattributed_hint: 銘柄を指定せずに記録された収入です。
+        yield_unavailable: 現在保有している銘柄で、すべての保有分の取得費がわかり、為替レートの不足がなく、直近12か月に口座へ支払われた配当のすべてに銘柄の指定がある場合に表示します。
+      trailing_total: 直近12か月
+    index_chart:
+      explainer: 期間の初日を100とし、入金と出金の影響を除いています。121なら、収益率は21%です。
+      explainer_value_return: 期間の初日を100としています。一部の口座には入金と出金の記録がないため、その影響は除かれず、線の動きに含まれます。121なら、評価額が21%増えたことを示します。
+    kpi_row:
+      as_of: "%{date}時点"
+      day_change: 前日比
+      day_change_partial: "%{total}件中%{covered}件"
+      income: 配当・利息
+      income_hint: 配当と利息
+      net_contributions: 純入金額
+      no_data: データ不足
+      period_return: 期間の収益率
+      unconvertible_accounts:
+        one: 為替レートがない1口座を除く
+        other: "為替レートがない%{count}口座を除く"
+      unpriced_journal_accounts:
+        one: 価格のない出庫がある1口座を除く
+        other: "価格のない出庫がある%{count}口座を除く"
+      unrealized_missing_cost_basis:
+        one: 取得費がない保有分1件を除く
+        other: "取得費がない保有分%{count}件を除く"
+      unrealized_unconvertible:
+        one: 為替レートがない保有分1件を除く
+        other: "為替レートがない保有分%{count}件を除く"
+      unrealized_pnl: 含み損益
+      value: 評価額
+    month_bars:
+      quarter: "%{year}年 第%{quarter}四半期"
+    performance:
+      annualized_hint: 暦日をもとに1年間に換算した値です。1年未満の期間では表示しません。
+      annualized_mwr: 金額加重収益率（年率）
+      annualized_twr: 時間加重収益率（年率）
+      annualized_value_return: 評価額の増減率（年率）
+      incomplete_title: 計算できない数値があります
+      max_drawdown: 最大下落率
+      max_drawdown_hint: 期間中の高値から安値までの、最も大きい下落率です。
+      mwr: 金額加重収益率（期間）
+      mwr_ambiguous_hint: 入金と出金の向きが2回以上変わったため、条件に合う収益率が複数ある可能性があります。これはそのうちの1つです。
+      mwr_hint: 期間全体の金額加重収益率です。資金を投じた時期を反映し、途中で入金した分も期間全体に対する率で表します。このため、証券会社が示す保有期間の収益率とは異なることがあります。
+      rate_missing: この期間の一部で為替レートが不足しています。影響のある数値は、1対1で換算せずに非表示にしています。
+      risk_adjusted_flows_unknown: 入金と出金の記録がない口座があるため表示していません。その口座の収益率には入出金が含まれ、リスクに見合う収益を正しく測れません。
+      risk_free_rate_link: 無リスク金利を設定
+      risk_free_rate_prompt: シャープレシオとソルティノレシオは、リスクを取らずに得られる収益と実際の収益を比べる指標です。表示するには、無リスク金利を設定してください。
+      risk_free_rate_prompt_member: シャープレシオとソルティノレシオは、リスクを取らずに得られる収益と実際の収益を比べる指標です。管理者が無リスク金利を設定すると表示されます。
+      sharpe: シャープレシオ
+      sharpe_hint: 値動きの大きさに対して、無リスク金利をどれだけ上回ったかを示します。保有資産がない日は除きます。保有日数が365日以上なら年率、それ未満なら保有日数分で計算します。
+      sortino: ソルティノレシオ
+      sortino_hint: シャープレシオと似ていますが、無リスク金利を下回る値動きだけをリスクとして測ります。保有資産がない日は除きます。保有日数が365日以上なら年率、それ未満なら保有日数分で計算します。
+      suppressed_days:
+        one: 収益率を計算できなかった1日を、0%として扱いました。
+        other: "収益率を計算できなかった%{count}日を、0%として扱いました。"
+      suppressed_days_ratios: このうち保有資産がなかった日は、シャープレシオとソルティノレシオの計算から除いています。
+      twr: 時間加重収益率
+      twr_hint: 入金と出金の影響を除いた、投資そのものの成績です。日ごとに手数料を差し引いて計算し、入金はその日の始めに行われたものとして扱います。
+      value_return: 評価額の増減率
+      value_return_hint: 手数料を差し引いた評価額の変化です。一部の口座には入金と出金の記録がないため、その分も増減に含まれます。
+      volatility: ボラティリティ
+      volatility_hint: 日ごとの収益率の標準偏差を年率にした値です。取引日ではなく暦日で計算します。
+    realized_gains:
+      excluded:
+        gain_unknown:
+          one: 取得費が不明か、通貨間の為替レートがない売却1件を除いています。
+          other: "取得費が不明か、通貨間の為替レートがない売却%{count}件を除いています。"
+        missing_exchange_rate:
+          one: 取引日の為替レートがない売却1件を除いています。
+          other: "取引日の為替レートがない売却%{count}件を除いています。"
+      excluded_title: 集計に含まれない売却があります
+      gains: 利益
+      losses: 損失
+      no_sales: この期間の売却はありません。
+      summary:
+        one: この期間の売却1件から集計
+        other: "この期間の売却%{count}件から集計"
+    rebalance_plan:
+      actions:
+        buy: 買付
+        deploy: 現金を使う
+        keep: 現金で保有
+        sell: 売却
+      cash: 新たに投資する現金
+      columns:
+        action: 操作
+        amount: 金額
+      copied: コピーしました
+      copy: テキストでコピー
+      explainer: 資産全体を目標配分に近づけるための、資産クラスごとの金額です。分類されていない保有銘柄は対象外で、税金と手数料は考慮していません。
+      no_cash: 投資できる現金がありません。新たに投資する金額を入力すると、配分先を確認できます。
+      on_target: すでに目標配分どおりです。売買の必要はありません。
+      strategies:
+        cash_flow: 買付のみ
+        hybrid: 買付と売却
+      strategy: 目標に近づける方法
+      title: リバランス計画
+      update: 計画を更新
+    sections:
+      accounts: 口座
+      comparison: 口座の比較
+      drivers: 評価額が変化した要因
+      holdings: 保有銘柄
+      income: 配当・利息
+      index_chart: 収益率の推移
+      kpis: 概要
+      performance: 運用成績
+      realized_gains: 実現損益
+      targets: 目標配分
+      value_chart: 評価額の推移
+      x_ray: ポートフォリオ診断
+    show:
+      section_aria: "「%{title}」セクション。EnterキーまたはSpaceキーで選択し、矢印キーで並べ替えます。"
+      sections_aria: 資産運用のセクション
+      subtitle: 投資口座全体の保有銘柄と、各口座の評価額です。
+      title: 資産運用
+    targets:
+      columns:
+        actual: 現在
+        asset_class: 資産クラス
+        gap: 差
+        target: 目標
+      edit: 目標を編集
+      explainer: "目標との差が%{band}ポイント以内なら、許容範囲内です。"
+      missing_rates_body: "%{currencies}から%{currency}への為替レートがありません。一部の保有銘柄が除かれてしまうため、目標との比較を行っていません。"
+      missing_rates_title: 保有銘柄をまだ比較できません
+      nothing_classified: 資産クラスがわかる保有銘柄がまだないため、目標と比較できません。
+      plan: リバランスを計画
+      points: "%{points}ポイント"
+      prompt: 資産クラスごとの配分を決めると、現在の配分が目標からどれだけ離れているかをここで確認できます。
+      set: 目標を設定
+      statuses:
+        in_band: 範囲内
+        overweight: 超過
+        underweight: 不足
+      target: "目標 %{weight}"
+      unclassified_html: "%{figures}は未分類のため、集計していません"
+      whole_portfolio: このセクションは、選択した口座だけでなく資産全体を対象にしています。
+    update_allocation_targets:
+      success: 目標配分を保存しました。
+    update_x_ray_settings:
+      success: 診断項目を保存しました。
+    value_chart:
+      as_of: "%{date}時点"
+      no_data: この期間のグラフを表示するにはデータが足りません。
+    x_ray:
+      all_off: すべての診断項目が無効です。
+      columns:
+        check: 診断項目
+        result: 結果
+      edit: 診断項目を変更
+      explainer: 資産全体の分散状況を簡単に診断します。一般的な基準と比べるもので、投資の助言ではありません。
+      just_over: "%{share}をわずかに上回る割合"
+      just_under: "%{share}をわずかに下回る割合"
+      missing:
+        asset_classes: 資産クラスのない保有銘柄があるため、この割合は正しくない可能性があります。
+        holdings: 投資資産をまだ保有していません。
+        rates: "%{currencies}から%{currency}への為替レートがないため、一部の資産が除かれてしまいます。"
+      rules:
+        account_concentration:
+          measured_html: 最も大きい口座の%{subject}は、投資資産の%{share}を占めています。上限は%{limit}です。
+          name: 最大の口座
+        asset_class_range:
+          measured_html: "%{subject}は投資資産の%{share}を占めています。範囲は%{limit}から%{maximum}です。"
+          name: 資産クラスの構成
+        currency_concentration:
+          measured_html: "主な通貨の%{subject}は、投資資産の%{share}を占めています。下限は%{limit}です。"
+          name: 通貨
+          other_currency_html: "%{subject}は投資資産の%{share}を占めています。外貨1つあたりの上限は%{limit}です。"
+        emergency_fund:
+          fail: "目標「%{goal}」は、目標額に達していません。"
+          name: 生活防衛資金
+          no_data: 生活防衛資金とみなせる目標がありません。「診断項目を変更」で目標を選べます。
+          no_rate: "目標「%{goal}」に為替レートのない通貨が含まれているため、目標額と比較できません。"
+          pass: "目標「%{goal}」は、目標額に達しています。"
+        liquidity:
+          measured_html: 現金は投資資産の%{share}を占めています。下限は%{limit}です。
+          name: 現金
+      verdicts:
+        fail: 要確認
+        no_data: データ不足
+        pass: 問題なし

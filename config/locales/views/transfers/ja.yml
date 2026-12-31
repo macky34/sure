@@ -1,0 +1,58 @@
+---
+ja:
+  transfers:
+    create:
+      success: 振替を作成しました
+      exchange_rate_unavailable: 選択した通貨と日付の為替レートがありません
+      date_invalid: が正しくありません
+      stale_form: このフォームは、別の内容ですでに送信されています。ページを再読み込みして、もう一度お試しください。
+    destroy:
+      success: 振替を解除しました
+    form:
+      amount: 金額
+      bank_charges: 銀行手数料
+      outgoing_fee: 振替元の手数料
+      incoming_fee: 振替先の手数料
+      date: 日付
+      destination_amount: 振替先の金額
+      destination_amount_display: "振替先の金額: %{amount}"
+      exchange_rate_display: "為替レート: %{rate}"
+      expense: 支出
+      from: 振替元
+      income: 収入
+      select_account: 口座を選択
+      source_amount: 振替元の金額
+      submit: 振替を作成
+      to: 振替先
+      transfer: 振替
+    new:
+      title: 振替を追加
+    show:
+      delete: 振替を解除
+      delete_subtitle: 振替としての紐づけを解除します。もとの入出金は削除されません。
+      delete_title: 振替を解除しますか？
+      details: 詳細
+      investment_contribution_subtitle: この振替を、予算とレポートで支出として集計します。証券口座や暗号資産の口座で別の通貨に両替しただけの場合は、オフにしてください。
+      investment_contribution_title: 投資への拠出
+      mark_recurring: 定期的な振替にする
+      mark_recurring_subtitle: この振替を定期的な取引として、今後の予定と定期的な取引のページに表示します。
+      mark_recurring_title: 定期的な振替にする
+      note_label: メモ
+      note_placeholder: この振替のメモを入力
+      overview: 概要
+      settings: 設定
+      from: 振替元
+      to: 振替先
+      date: 日付
+      transfer_amount: 振替金額
+      transaction: 入出金
+      total: 合計
+      bank_charges: 銀行手数料
+      source_fee: 振替元の手数料
+      destination_fee: 振替先の手数料
+      category: カテゴリ
+      uncategorized: 未分類
+    update:
+      busy: この振替は別の場所で更新中のため、保存されませんでした。もう一度お試しください。
+      removed: この振替は置き換えられたか解除されたため、変更は保存されませんでした。
+      success: 振替を更新しました

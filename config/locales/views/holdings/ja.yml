@@ -1,0 +1,117 @@
+---
+ja:
+  holdings:
+    cash:
+      brokerage_cash: 証券口座の現金
+    destroy:
+      success: 保有銘柄を削除しました
+      cannot_delete: この保有銘柄は削除できません
+    update:
+      success: 取得費を保存しました。
+      error: 取得費の値が正しくありません。
+    unlock_cost_basis:
+      success: 取得費の固定を解除しました。次回の同期で更新されることがあります。
+    remap_security:
+      success: 銘柄を更新しました。
+      security_not_found: 選択した銘柄が見つかりませんでした。
+      failed: 銘柄を更新できませんでした。何も変更されていません。もう一度お試しください。
+    reset_security:
+      success: 銘柄を連携サービスの値に戻しました。
+      failed: 銘柄を元に戻せませんでした。何も変更されていません。もう一度お試しください。
+    sync_prices:
+      success: 市場データを同期しました。
+      unavailable: オフラインの銘柄では、市場データを同期できません。
+      provider_error: 最新の価格を取得できませんでした。数分後にもう一度お試しください。
+    errors:
+      security_collision: "変更できません。%{date}に%{ticker}の保有記録がすでにあります。"
+    cost_basis_sources:
+      manual: 手動で設定
+      calculated: 売買から計算
+      provider: 連携サービスから取得
+    cost_basis_cell:
+      unknown: "--"
+      set: 設定
+      set_cost_basis_header: "%{ticker}の取得費を設定"
+      total_cost_basis_label: 取得費の合計
+      per_share_label: 1単位あたり
+      cancel: キャンセル
+      save: 保存
+      overwrite_confirm_title: 取得費を上書きしますか？
+      overwrite_confirm_body: "現在の取得費%{current}を置き換えます。"
+    holding:
+      per_share: 1単位あたり
+      shares: "数量 %{qty}"
+      unknown: "--"
+      no_cost_basis: 取得費なし
+    index:
+      average_cost: 平均取得単価
+      holdings: 保有銘柄
+      name: 名称
+      new_holding: 取引を追加
+      no_holdings: 表示できる保有銘柄がありません。
+      positions:
+        one: "%{count}銘柄"
+        other: "%{count}銘柄"
+      return: トータルリターン
+      weight: 割合
+    lots:
+      title: 買付分ごとの内訳
+      opening: 最初の売買より前から保有
+      unknown: 単価不明
+      per_unit: "1単位あたり%{amount}"
+      total_cost_label: この買付分の支払総額
+      total_cost_hint: この買付分を取得したときの費用の合計です。もとの売買を削除すると、この買付分と設定した費用も削除されます。
+      saved_currency_hint: "この費用は、保存時の口座の通貨である%{currency}で記録されています。別の通貨で入力するには、先に消去してください。"
+      save: 保存
+      unlock: 手動で設定した費用を消去
+      provider_cost_hint: この保有分の費用は連携サービスから取得しているため、買付分ごとの費用は設定できません。
+      provider_cost_clear_hint: 以前に設定した費用は、消去できます。
+    missing_price_tooltip:
+      description: この投資には不足している値があり、評価額や損益を計算できませんでした。
+      missing_data: データ不足
+    show:
+      avg_cost_label: 平均取得単価
+      current_market_price_label: 現在の市場価格
+      delete: 削除
+      delete_subtitle: この保有銘柄と、この口座にある関連する売買をすべて削除します。この操作は取り消せません。
+      delete_title: 保有銘柄を削除
+      edit_security: 銘柄を編集
+      history: 履歴
+      no_trade_history: この保有銘柄の売買履歴はありません。
+      overview: 概要
+      portfolio_weight_label: 資産全体に占める割合
+      settings: 設定
+      security_label: 銘柄
+      originally: "元の銘柄: %{ticker}"
+      search_security: 銘柄を検索
+      search_security_placeholder: ティッカーまたは名称で検索
+      cancel: キャンセル
+      remap_security: 保存
+      provider_disabled_warning: "%{provider}が無効なため、価格の更新を停止しています。下で別の取得元に切り替えるか、設定で有効にしてください。"
+      truncated_history_warning: "価格の履歴は%{date}以降のみ利用できます。選択した取得元には、それより前のデータがありません。取引日より後に上場した場合や、現在のプランで取得できる期間が限られている場合に起こります。"
+      switch_provider_label: 取得元を切り替え
+      switch_provider_description: "%{provider}は無効です。有効な別の取得元で、この銘柄を検索してください。"
+      switch_provider_button: 切り替え
+      no_security_provider: 銘柄データの取得元が設定されていないため、銘柄を検索できません。
+      security_remapped_label: 変更済みの銘柄
+      provider_sent: "連携サービスの値: %{ticker}"
+      reset_to_provider: 連携サービスの値に戻す
+      reset_confirm_title: 銘柄を連携サービスの値に戻しますか？
+      reset_confirm_body: "銘柄を%{current}から%{original}に戻し、関連する売買もすべて移動します。"
+      ticker_label: ティッカー
+      trade_history_entry: "%{security} 数量%{qty}、単価%{price}"
+      total_return_label: トータルリターン
+      unknown: 不明
+      cost_basis_locked_label: 取得費は固定されています
+      cost_basis_locked_description: 手動で設定した取得費は、同期しても変更されません。
+      unlock_cost_basis: 固定を解除
+      unlock_confirm_title: 取得費の固定を解除しますか？
+      unlock_confirm_body: 連携サービスの同期や売買の計算で、取得費が更新されるようになります。この保有銘柄に以前の日付で設定した取得費の固定も解除されます。
+      shares_label: 数量
+      book_value_label: 簿価
+      market_value_label: 時価
+      market_data_label: 市場データ
+      market_data_sync_button: 更新
+      last_price_update: 価格の最終更新
+      syncing: 同期しています...
+      never: 未更新

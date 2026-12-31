@@ -1,0 +1,86 @@
+---
+ja:
+  valuations:
+    names:
+      current_account_value: 現在の口座評価額
+      current_balance: 現在の残高
+      current_loan_balance: 現在のローン残高
+      current_market_value: 現在の時価
+      manual_balance_update: 残高の手動更新
+      manual_principal_update: 元本の手動更新
+      manual_value_update: 評価額の手動更新
+      opening_account_value: 開始時の口座評価額
+      opening_balance: 開始残高
+      original_principal: 当初の元本
+      original_purchase_price: 購入価格
+      synced_balance: 同期した残高
+      synced_principal: 同期した元本
+      synced_value: 同期した評価額
+    confirmation_contents:
+      # 文は「操作 対象 on 日付 to 金額」の順に組み立てられる
+      this_will: "%{action_verb} 口座の評価額（"
+      to_colon: "時点）"
+      total_account_value: 口座の評価額の合計
+      holdings_value: 保有銘柄の評価額
+      brokerage_cash: 証券口座の現金
+      account_balance: 口座の残高
+      credit_card_balance: クレジットカードの残高
+      loan_balance: ローンの残高
+      property_value: 不動産の評価額
+      vehicle_value: 車両の評価額
+      crypto_balance: 暗号資産の残高
+      asset_value: 資産の評価額
+      liability_balance: 負債の残高
+      balance: 残高
+      "on": "（"
+      to: "時点）→"
+      recalculate_notice: "この%{change_or_update}に基づいて、以降の入出金と残高がすべて再計算されます。"
+      change: 変更
+      update: 更新
+      action_set: "設定:"
+      action_update: "更新:"
+    create:
+      account_updated: 口座を更新しました
+    update:
+      account_updated: 口座を更新しました
+      entry_updated: 記録を更新しました
+    errors:
+      amount_required: 金額を入力してください
+    form:
+      amount: 金額
+      submit: 残高の更新を追加
+    header:
+      balance: 残高
+    index:
+      change: 増減
+      date: 日付
+      new_entry: 記録を追加
+      no_valuations: この口座の評価額はまだありません
+      valuations: 評価額
+      value: 評価額
+    new:
+      title: 残高を追加
+      amount: 金額
+      submit: 残高の更新を追加
+    show:
+      amount: 金額
+      amount_label: 指定日の口座評価額
+      date_label: 日付
+      delete: 削除
+      delete_subtitle: この操作は取り消せません
+      delete_title: 記録を削除
+      details: 詳細
+      name_label: 名称
+      name_placeholder: この記録の名称を入力
+      note_label: メモ
+      note_placeholder: この記録の補足を入力
+      overview: 概要
+      settings: 設定
+      opening_balance: 開始残高
+      update_value: 評価額を更新
+    confirm_create:
+      confirm: 確定
+      title: 新しい残高の確認
+    confirm_update:
+      title: 残高を更新
+      update: 更新
