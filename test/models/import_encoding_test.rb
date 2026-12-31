@@ -110,4 +110,40 @@ class ImportEncodingTest < ActiveSupport::TestCase
     assert_equal Encoding::UTF_8, import.raw_file_str.encoding
     assert import.raw_file_str.valid_encoding?
   end
+
+  test "imports a Shift_JIS CSV with a single row" do
+    import = create_japanese_import("日付,内容,金額\n2026/12/01,ATM,-1000\n")
+
+    assert_equal "日付,内容,金額", import.raw_file_str.lines.first.chomp
+    import.generate_rows_from_csv
+    assert_equal [ "ATM" ], import.reload.rows.map(&:name)
+  end
+
+  test "keeps Windows-31J characters that strict Shift_JIS lacks" do
+    import = create_japanese_import("日付,内容,金額\n2026/12/01,㈱サンプル①,-1000\n2026/12/02,ﾌﾘｺﾐ ﾀﾛｳ,5000\n")
+
+    import.generate_rows_from_csv
+    assert_equal [ "㈱サンプル①", "ﾌﾘｺﾐ ﾀﾛｳ" ].sort, import.reload.rows.map(&:name).sort
+  end
+
+  test "does not read short European text as Shift_JIS" do
+    text = "Date,Name,Amount\n2026-12-01,école été,-10\n"
+    import = @family.imports.create!(type: "TransactionImport", account: @account, raw_file_str: text.encode("Windows-1252").b)
+
+    assert_includes import.raw_file_str, "école été"
+  end
+
+  private
+
+    def create_japanese_import(text)
+      @family.imports.create!(
+        type: "TransactionImport",
+        account: @account,
+        raw_file_str: text.encode("Windows-31J").b,
+        date_format: "%Y/%m/%d",
+        date_col_label: "日付",
+        name_col_label: "内容",
+        amount_col_label: "金額"
+      )
+    end
 end
