@@ -1,0 +1,77 @@
+---
+ja:
+  coinstats_items:
+    create:
+      success: CoinStatsとの連携を設定しました。
+      default_name: CoinStats連携
+      errors:
+        validation_failed: "入力内容に誤りがあります: %{message}"
+    update:
+      success: CoinStatsとの連携を更新しました。
+      errors:
+        validation_failed: "入力内容に誤りがあります: %{message}"
+    destroy:
+      success: CoinStatsとの連携の削除を予約しました。
+    link_wallet:
+      success: "暗号資産ウォレットを%{count}件連携しました。"
+      missing_params: "アドレスとブロックチェーンを入力してください。"
+      failed: 暗号資産ウォレットを連携できませんでした。
+      error: "暗号資産ウォレットを連携できませんでした: %{message}"
+    link_exchange:
+      success: "%{name}を連携しました。"
+      missing_params: 取引所と認証情報を入力してください。
+      invalid_exchange: 選んだ取引所は現在対応していません。
+      failed: 取引所を連携できませんでした。
+      error: "取引所を連携できませんでした: %{message}"
+    new:
+      title: CoinStatsで暗号資産を連携
+      blockchain_fetch_error: ブロックチェーンの一覧を取得できませんでした。しばらくしてからもう一度お試しください。
+      link_wallet_title: ウォレットのアドレスを連携
+      link_wallet_description: 自分で管理するウォレットや、ブロックチェーン上の1つのアドレスを、CoinStats経由で記録します。
+      address_label: アドレス
+      address_placeholder: 必須
+      blockchain_label: ブロックチェーン
+      blockchain_placeholder: 必須
+      blockchain_select_blank: ブロックチェーンを選択
+      link_wallet_submit: ウォレットを連携
+      link_exchange_title: 取引所のAPIを連携
+      link_exchange_description: 取引所の読み取り専用APIキーを使うと、Bitvavo、Binanceなどの対応取引所から、残高と取引をCoinStats経由で同期できます。
+      link_exchange_note: 取引所側でAPIキーの有効化やメールでの確認が必要な場合は、先に済ませてから連携してください。
+      exchange_select_blank: 取引所を選択
+      exchange_label: 取引所
+      link_exchange_submit: 取引所を連携
+      not_configured_title: CoinStatsとの連携が設定されていません
+      not_configured_message: ウォレットや取引所を連携するには、先にCoinStatsとの連携を設定してください。
+      not_configured_step1_html: "<strong>設定 → 連携サービス</strong>を開きます"
+      not_configured_step2_html: "<strong>CoinStats</strong>を探します"
+      not_configured_step3_html: "表示される<strong>設定手順</strong>に従って設定を完了します"
+      go_to_settings: 連携サービスの設定を開く
+      setup_instructions: "設定手順:"
+      step1_html: "<a href=\"https://openapi.coinstats.app/\" class=\"link\" target=\"_blank\" rel=\"noopener noreferrer\">CoinStats Public API Dashboard</a>を開き、APIキーを取得します。"
+      step2: 下の欄にAPIキーを入力し、「設定する」を押します。
+      step3_html: "接続できたら、<a href=\"%{accounts_url}\" class=\"link\" data-turbo-frame=\"_top\">口座</a>の画面で暗号資産の口座を設定します。"
+      api_key_label: APIキー
+      api_key_placeholder: 必須
+      api_key_placeholder_update: 更新する場合は新しいAPIキーを入力
+      configure: 設定する
+      update_configuration: 設定し直す
+      default_name: CoinStats連携
+    coinstats_item:
+      deletion_in_progress: 暗号資産ウォレットのデータを削除しています…
+      provider_name: CoinStats
+      syncing: 同期しています…
+      sync_status:
+        no_accounts: 暗号資産ウォレットが見つかりません
+        all_synced:
+          one: "暗号資産ウォレット%{count}件を同期しました"
+          other: "暗号資産ウォレット%{count}件を同期しました"
+        partial_sync: "暗号資産ウォレット%{linked_count}件を同期しました。%{unlinked_count}件は設定が必要です"
+      reconnect: 再接続
+      status: "%{timestamp}前に同期"
+      status_never: 未同期
+      partial_sync_warning: 前回の同期でエラーがあり、一部の残高またはDeFiの内容が更新されていません（同期の概要をご確認ください）
+      status_with_summary: "%{timestamp}前に同期・%{summary}"
+      update_api_key: APIキーを更新
+      delete: 削除
+      no_wallets_title: 連携中のウォレットはありません
+      no_wallets_message: 現在、CoinStatsに連携している暗号資産ウォレットはありません。

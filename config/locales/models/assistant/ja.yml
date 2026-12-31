@@ -1,0 +1,7 @@
+---
+ja:
+  assistant:
+    external:
+      model_catalog:
+        default_agent_label: "既定のエージェント（%{id}）"
+        named_agent_label: "%{name}（%{id}）"

@@ -1,0 +1,173 @@
+---
+ja:
+  retirement_plans:
+    edit:
+      heading: 経済的自立の設定
+    form:
+      safe_withdrawal_rate: 安全な取り崩し率（%）
+      safe_withdrawal_rate_hint: 毎年の生活費として資産から取り崩す割合です。4%が一般的な目安です。
+      expected_annual_return: 期待年間リターン（%）
+      savings_rate: 貯蓄率（%）
+      savings_rate_placeholder: 収入と支出から自動で計算
+      savings_rate_hint: "空欄にすると、直近12か月（完了した月のみ）の月間収入と支出の中央値から、実際の貯蓄率を計算して使います。この率は、記録された年間収入%{income}に対して適用されます。"
+      savings_rate_zero: 記録された支出が収入以上のため、計算上の貯蓄率は0%となり、収入からの積み立ては計画に入りません。積み立てを見込む場合は貯蓄率を入力してください。
+      no_tracked_income: 直近12か月（完了した月のみ）に収入の記録がないため、貯蓄率にかかわらず、収入からの積み立ては計画に入りません。口座に入金された収入が対象です。
+      retirement_date: 退職日
+      retirement_date_hint: 「退職日に退職する」では、その日に積み立てをやめて取り崩しを始めます。「資金が足りる最も早い時期に退職する」では、計算で求めた年の1月1日に退職します。
+      save: 保存
+      planner_heading: 年ごとの計画
+      mode: 計画の立て方
+      modes:
+        traditional: 退職日に退職する
+        fire: 資金が足りる最も早い時期に退職する
+      birth_year: 生まれた年
+      end_age: 何歳まで計画するか
+      inflation_rate: インフレ率（%）
+      returns_hint: 期待リターンは、インフレを差し引く前の年率（複利）です。金額は税引き前です。
+      return_volatility: リターンの変動幅（%）
+      return_volatility_hint: 1年のリターンが期待値から通常どのくらいずれるかを表します。12%はおおむねバランス型の資産構成に相当し、株式だけの場合はもっと大きくなります。
+      funding_accounts: 計画に使う口座
+      funding_accounts_hint: 取り崩しに使う口座を選んでください。何も選ばない場合は、現金、証券、暗号資産のすべての口座を使います。
+      success_target: 目標とする成功確率（%）
+    update:
+      success: 経済的自立の設定を保存しました
+    summary:
+      fi_number: 経済的自立に必要な額
+      fi_number_explainer: "年間生活費%{expenses}、取り崩し率%{rate}で計算"
+      assets: "現金と投資の合計: %{amount}"
+      progress: "%{percent}%達成"
+      independent: "経済的自立を達成・%{percent}%"
+      progress_aria: 経済的自立に必要な額への達成度
+      savings_rate: 貯蓄率
+      of_income: "年間収入%{income}に対して"
+      derived: 収入と支出から計算
+      savings_rate_zero: 記録された支出が収入以上のため、収入からの積み立ては計画に入りません。積み立てを見込む場合は、設定で貯蓄率を入力してください。
+      no_tracked_income: 直近12か月（完了した月のみ）に収入の記録がないため、貯蓄率にかかわらず、収入からの積み立ては計画に入りません。口座に入金された収入が対象です。
+      no_expenses: 支出を記録すると、経済的自立に必要な額が表示されます。直近12か月（完了した月のみ）の月間支出の中央値から計算し、ローンの返済と利息、投資に回したお金は除きます。
+      unconverted:
+        one: 今日の為替レートがない口座%{count}件は含まれていません。
+        other: "今日の為替レートがない口座%{count}件は含まれていません。"
+      edit: 設定
+      planner: 年ごとの計画
+    show:
+      title: 老後資金プラン
+      subtitle: 計画する年齢までの資産の推移を、1年ごとに確認できます。
+      settings: 設定
+      unconverted_streams:
+        one: 今日の為替レートがない支出・収入%{count}件は計画に含まれていません。
+        other: "今日の為替レートがない支出・収入%{count}件は計画に含まれていません。"
+      unconverted_accounts:
+        one: 今日の為替レートがない口座%{count}件は計画に含まれていません。
+        other: "今日の為替レートがない口座%{count}件は計画に含まれていません。"
+      monte_carlo: 成功確率
+      monte_carlo_loading: 計画を%{paths}通りシミュレーションしています。
+      streams: 支出と収入
+      add_stream: 追加
+      streams_explainer: ここに登録した内容をもとに、年ごとの計画を計算します。
+      living_costs_source:
+        line: "「%{name}」の金額を設定するまでは、直近12か月の支出から経済的自立に必要な額を計算します。"
+        no_rate: "「%{name}」の通貨の為替レートがまだないため、直近12か月の支出から経済的自立に必要な額を計算しています。レートを取得できると、この項目の金額を使います。"
+        spending: 経済的自立に必要な額は、直近12か月の支出から計算しています。ここに登録した内容では変わりません。
+      living_costs_year:
+        with_date: "設定後は、保存した退職日の年（%{year}年）がこの項目の期間に含まれる場合に、その金額を使います。"
+        date_passed: "設定後は、%{year}年がこの項目の期間に含まれる場合に、その金額を使います。保存した退職日を過ぎているため、今年を基準にしています。"
+        fire_without_date: "設定後は、%{year}年がこの項目の期間に含まれる場合に、その金額を使います。退職日が保存されていないため、計算で求めた退職年ではなく、今年を基準にしています。"
+        without_date: 設定後は、保存した退職日の年がこの項目の期間に含まれる場合に、その金額を使います。退職日が保存されていないため、支出からの計算を続けます。
+      no_streams: まだ登録がありません。初めて設定を保存したときに、生活費とローンの返済が追加されます。
+      columns:
+        name: 名前
+        kind: 種類
+        years: 期間
+        amount: 金額
+      stream_kinds:
+        expense: 支出
+        income: 収入
+        one_off: 一時的
+      stream_years: "毎年、%{from}〜%{to}"
+      stream_once: "1回のみ、%{year}"
+      now: 現在
+      end_age: 計画の終わり
+      fixed: 金額固定
+      edit: 編集
+      delete: 削除
+      confirm_delete: 「%{name}」を削除しますか？
+    planner:
+      add_spending: 支出を追加
+      settings: 設定
+      needs:
+        birth_year: 設定で生まれた年を入力すると、年ごとの計画が表示されます。
+        retirement_date: 設定で退職日を入力するか、「資金が足りる最も早い時期に退職する」に切り替えてください。
+        retirement_spending: 退職後の支出を追加すると、資金がいつまでもつかが分かります。支出がない場合は、どの年に退職しても資金が足りる計算になります。
+        spending_unconverted: 退職後の支出を換算する為替レートがまだないため、計画を計算できません。
+        years: 現在の設定では計画する期間がありません。生まれた年、計画する年齢、退職日を確認してください。
+      outcome:
+        fire: "期待リターンどおりなら、%{year}年、%{age}歳で退職でき、計画の終わりまで資金がもちます。"
+        fire_unreachable: "期待リターンどおりでも、%{end_age}歳まで資金がもつ退職年はありません。支出のある最後の年に退職しても、%{age}歳で資金が尽きます。"
+        lasts: "期待リターンどおりなら、%{end_age}歳まで資金がもちます。"
+        runs_out: "期待リターンどおりの場合、%{age}歳で資金が尽きます。"
+      assumptions: 期待リターンによる計算で、将来を予測するものではありません。税引き前です。計画に使うすべての口座に同じ年率を適用しています。
+      chart: 各年末の資産額（現在の貨幣価値）
+      table_label: 年ごとの計画
+      columns:
+        year: 年
+        age: 年齢
+        contribution: 積み立て
+        withdrawal: 取り崩し
+        growth: 運用益
+        end_value: 年末の残高
+        end_value_real: 現在の貨幣価値
+      milestones:
+        title: 節目（現在の貨幣価値）
+        names:
+          fi_25: 必要額の25%
+          fi_50: 必要額の50%
+          fi_75: 必要額の75%
+          fi_100: 経済的自立
+          coast: コーストFI
+        reached: 達成済み
+        in_year: "%{year}年、%{age}歳"
+        not_reached: 計画期間内には届きません
+        coast_hint: "コーストFIとは、これ以上積み立てなくても、今ある資産の運用だけで%{date}までに経済的自立の必要額に届く状態です。"
+        fire_before_fi_number: "経済的自立の必要額は、取り崩し率%{rate}に基づく年間支出の%{multiple}倍です。一方、%{year}年の退職は、年金などの収入も含めて%{end_age}歳まで資金がもてばよいため、必要額に届く前になることがあります。"
+    streams:
+      seeded:
+        living_costs: 生活費
+      form:
+        kind: 種類
+        kinds:
+          expense: 支出
+          income: 収入（年金など）
+          one_off: 一時的な金額
+        name: 名前
+        annual_amount: 金額
+        annual_amount_hint: 支出と収入は1年あたりの金額です。一時的な金額は、開始年に1回だけ計上します。
+        start_year: 開始年
+        start_year_placeholder: 現在
+        end_year: 終了年
+        end_year_placeholder: 計画の終わり
+        end_year_hint: 一時的な金額の場合は空欄にしてください。
+        indexed: インフレに合わせて増やす
+        indexed_hint: ローンの返済など、金額が変わらないものはオフにしてください。
+        save: 保存
+      new:
+        heading: 支出・収入を追加
+      edit:
+        heading: 支出・収入を編集
+      create:
+        success: 追加しました
+      update:
+        success: 保存しました
+      destroy:
+        success: 削除しました
+    monte_carlo:
+      unavailable: この計画はシミュレーションできません。生まれた年、計画する年齢、退職日を確認してください。
+      success_rate: 資金がもつ確率
+      success_rate_hint: "%{year}年に退職した場合に、%{paths}通りの相場のシミュレーションのうち、計画の終わりまで資金がもった割合です。"
+      stress: 悪い年が最初に続いた場合
+      stress_hint: 同じリターンのまま、各シミュレーションで最も悪い年を退職直後に並べた結果です。
+      confident_year: "成功確率%{target}で退職できる最も早い年"
+      at_age: "%{age}歳"
+      no_confident_year: "%{end_age}歳までに目標の確率に届く退職年はありません。"
+      heatmap: 期待リターン（行）と貯蓄率（列）ごとの成功確率
+      heatmap_axes: リターン／貯蓄率
+      assumptions: "毎年のリターンは、期待リターンを中心に%{volatility}の変動幅で、年ごとに独立して変動すると仮定しています。税引き前です。"

@@ -1,0 +1,24 @@
+---
+ja:
+  subscriptions:
+    self_hosted_alert: "セルフホスト版では%{product_name}を利用できません。"
+    upgrade:
+      already_contributing: すでにご支援いただいています。ありがとうございます。
+      page_title: "アップグレード"
+      account_settings: "アカウント設定"
+      sign_out: "ログアウト"
+      contribute_and_support_sure: "Sureを支援する"
+      cta: "このソフトウェアの開発を引き続きご支援ください。"
+      header:
+        support: "今すぐ"
+        sure: "Sure"
+        today: "を支援"
+      redirect_to_stripe: "次の画面で、クレジットカードの処理を行うStripeに移動します。"
+      trialing: "あと%{days}日でデータが削除されます"
+      trial_over: "試用期間が終了しました"
+    create:
+      welcome: "Sureへようこそ！"
+      trial_already_used: "すでに試用を開始または終了しています。続けて使うにはアップグレードしてください。"
+    success:
+      welcome_with_contribution: "Sureへようこそ！ご支援ありがとうございます。"
+      contribution_failed: "お支払いの処理中に問題が発生しました。もう一度お試しください。"

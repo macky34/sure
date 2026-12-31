@@ -1,0 +1,46 @@
+---
+ja:
+  settings:
+    background_jobs:
+      show:
+        page_title: "バックグラウンドジョブ"
+        title: "ワーカーの状態"
+        subtitle: "Sidekiqの現在の状態です。ワーカーのプロセス、キューの件数、再試行と停止したジョブを確認できます。"
+        redis_unreachable: "Redisに接続できないため、Sidekiqの状態を取得できません。動作しているか分からないため、操作は無効になっています。"
+        operations_title: "進行中の処理"
+        operations_subtitle: "すべての家族の、まだ終わっていない同期、取り込み、書き出しです。30分以上動きがなく、対応するジョブも見つからない処理は失われたとみなし、そのように記録できます。"
+        empty: "進行中の処理はありません。"
+        missing_value: "-"
+        stats:
+          workers: "ワーカー"
+          busy: "実行中"
+          enqueued: "待機中"
+          retries: "再試行"
+          scheduled: "予約済み"
+          dead: "停止"
+          queue_label: "%{name}: %{size}件・遅延%{latency}秒"
+        table:
+          type: "処理"
+          family: "家族"
+          status: "状態"
+          last_activity: "最後の動き"
+          liveness: "動作状況"
+          action: "操作"
+      operation:
+        ago: "%{time}前"
+        sync_label: "同期・%{type}"
+        running: "実行中"
+        queued: "待機中"
+        recent: "直近に動きあり"
+        unknown: "不明"
+        stuck: "停止（失われた可能性あり）"
+        confirm: "この処理を失われたものとして記録しますか？記録は終了扱いになり、やり直せるようになります。元のデータは変わりません。"
+        missing_value: "-"
+        actions:
+          mark_stale: "期限切れにする"
+          mark_failed: "失敗にする"
+          release_claim: "占有を解除"
+      cancel:
+        cancelled: "%{type}を失われたものとして記録しました。"
+        not_cancellable: "この処理は今は変更できません。ジョブがまだ待機中か実行中の可能性があります。30分間動きがなければ、もう一度お試しください。"
+        cancelled_error: "バックグラウンドジョブが失われたとみなされ、管理者が失敗として記録しました。"

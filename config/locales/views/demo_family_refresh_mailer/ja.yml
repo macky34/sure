@@ -1,0 +1,15 @@
+---
+ja:
+  demo_family_refresh_mailer:
+    completed:
+      subject: デモ用家族の初期化が完了しました
+      activity_heading: 期間中の利用状況
+      sessions_label: 前回のデモ用家族へのログイン数（重複を除く）
+      families_label: 新しく作成された家族アカウント
+      period_heading: 集計期間（UTC）
+      from_label: "開始:"
+      to_label: "終了:"
+      time_format: "%Y年%-m月%-d日 %H:%M:%S UTC"
+      family_heading: 前回のデモ用家族
+      family_not_found: 見つかりません
+      id_label: "ID:"

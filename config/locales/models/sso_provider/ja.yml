@@ -1,0 +1,12 @@
+---
+ja:
+  activerecord:
+    errors:
+      models:
+        sso_provider:
+          attributes:
+            settings:
+              saml_url_required: "には、SAMLの場合、IdPのメタデータURLまたはSSO URLが必要です"
+              saml_cert_required: "には、メタデータURLを使わない場合、IdPの証明書またはフィンガープリントが必要です"
+              metadata_url_invalid: "のIdPメタデータURLが正しくありません"
+              sso_url_invalid: "のIdP SSO URLが正しくありません"

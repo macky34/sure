@@ -1,0 +1,21 @@
+---
+ja:
+  activerecord:
+    errors:
+      models:
+        monarch_import:
+          missing_columns: "%{file}のファイルに列%{columns}がありません。Monarchから書き出したファイルか確認してください。"
+          malformed_csv: "%{file}のファイルをCSVとして読み取れません: %{error}"
+          invalid_number: "%{value}は数値ではありません"
+          invalid_date: "%{value}は2024-01-31の形式の日付ではありません"
+          date_out_of_range: "%{value}は、取り込める日付の範囲（%{from}〜%{to}）の外です"
+          blank_account: "口座名のない行があります。Monarchから書き出したファイルか確認してください。"
+          blank_transaction_id: "Idのない入出金があります。Monarchから書き出した入出金のファイルか確認してください。"
+          opening_balance_changed: "取り込み中に%{account}の開始残高が変わりました。内容を確認して、もう一度取り込んでください。"
+          target_not_supported: "%{accounts}には取り込めなくなりました。取り込み先は、保有銘柄や売買のない手動管理の口座にしてください。別の取り込み先を選んで、もう一度取り込んでください。"
+          no_accounts: "ファイルに口座が含まれていません。Monarchから正しいファイルを書き出したか確認してください。"
+          files:
+            balances: 残高
+            transactions: 入出金
+        import/monarch_account_mapping:
+          target_taken: "%{account}は、すでに別のMonarch口座の取り込み先になっています。%{monarch}には別の口座を選ぶか、新しい口座として取り込んでください。"

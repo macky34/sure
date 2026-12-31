@@ -1,0 +1,8 @@
+---
+ja:
+  admin:
+    invitations:
+      destroy:
+        success: "招待を削除しました。"
+      destroy_all:
+        success: "この家族への招待をすべて削除しました。"
