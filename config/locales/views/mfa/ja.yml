@@ -1,0 +1,53 @@
+---
+ja:
+  mfa:
+    back: 戻る
+    demo_family_restricted: 誰でもデモを使えるように、共有のデモ用家族では二要素認証を設定できません。
+    local_password_required: 二要素認証には、このアプリのパスワードが必要です。パスワードはID管理サービスで管理されています。
+    rate_limited: "二要素認証の設定は一時的に利用できません。%{wait}後にもう一度お試しください。"
+    backup_codes:
+      backup_codes_description: 各コードは1回だけ使えます。安全な場所に保管してください。
+      backup_codes_title: バックアップコード
+      continue: セキュリティ設定へ進む
+      description: 認証アプリを使えなくなったときに必要です。バックアップコードを安全な場所に保管してください
+      page_title: バックアップコード
+      title: バックアップコードを保存
+    create:
+      code_already_used: このコードは使用済みです。認証アプリに表示される次のコードを入力してください。
+      invalid_code: 確認コードが正しくありません。もう一度お試しください。
+      setup_failed: 二要素認証を有効にできませんでした。もう一度お試しください。
+      invalid_password: パスワードが正しくありません。もう一度お試しください。
+    disable:
+      failure: 二要素認証を無効にできませんでした。もう一度お試しください。
+      invalid_password: パスワードが正しくありません。もう一度お試しください。
+      success: 二要素認証を無効にしました
+    new:
+      code_label: 確認コード
+      code_placeholder: 6桁のコードを入力
+      description: 二要素認証を設定して、アカウントの安全性を高めましょう
+      page_title: 二要素認証の設定
+      password_label: パスワードで確認
+      password_placeholder: パスワードを入力
+      scan_description: Google Authenticatorや1Passwordなどの認証アプリで、このQRコードを読み取ってください
+      scan_title: 1. QRコードを読み取る
+      secret_description: QRコードを読み取れない場合は、このキーを認証アプリに手動で入力してください
+      secret_title: 手動入力用のキー
+      title: 二要素認証を設定
+      verify_button: 確認して有効にする
+      verify_description: 認証アプリに表示された6桁のコードを入力してください
+      verify_title: 2. 確認コードを入力する
+    verify:
+      description: 続けるには、認証アプリに表示されたコードを入力してください
+      or: または
+      page_title: 二要素認証の確認
+      title: 二要素認証
+      verify_button: 確認
+      verifying: 確認中...
+      webauthn_button: パスキーまたはセキュリティキーを使う
+      webauthn_unsupported: このブラウザは、パスキーとセキュリティキーに対応していません。
+    verify_code:
+      invalid_code: 認証コードが正しくありません。もう一度お試しください。
+    verify_webauthn:
+      invalid_credential: パスキーまたはセキュリティキーを確認できませんでした。もう一度お試しください。
+    webauthn_options:
+      unavailable: このアカウントで使えるパスキーまたはセキュリティキーはありません。

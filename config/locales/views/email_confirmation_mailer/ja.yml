@@ -1,0 +1,9 @@
+---
+ja:
+  email_confirmation_mailer:
+    confirmation_email:
+      body: メールアドレスの変更を受け付けました。下のボタンを押して、変更を確認してください。
+      cta: メールアドレスの変更を確認
+      expiry_notice: このリンクは%{hours}時間後に期限が切れます。
+      greeting: こんにちは。
+      subject: '%{product_name}：メールアドレスの変更の確認'

@@ -1,0 +1,23 @@
+---
+ja:
+  settings:
+    mcp:
+      show:
+        page_title: MCPサーバー
+        connect_title: AIアシスタントを接続
+        connect_subtitle: このURLをClaude.ai（またはMCP対応のクライアント）に貼り付けると、Sureのアカウントに接続できます。
+        copy_url: コピー
+        copied: コピーしました
+        how_to_connect_title: Claudeの接続方法
+        step_1: "Claude.aiで「Settings」→「Customize」→「Connectors」を開きます。"
+        step_2: 「Add connector」を押し、上のMCPサーバーのURLを貼り付けます。
+        step_3: 「Connect」を押します。Sureの画面に移動するので、ログインしてアクセスを許可します。
+        step_4: 許可すると、Claudeが口座、入出金、残高のデータを読み取れるようになります。
+        connected_title: 接続中のクライアント
+        connected_subtitle: 現在Sureのデータにアクセスできるアプリです。使わなくなったものは取り消してください。
+        unknown_client: 不明なクライアント
+        connected_ago: "%{time}前に接続"
+        revoke: 取り消す
+        revoke_confirm: このクライアントのアクセスを取り消しますか？
+      revoke:
+        revoked: 接続を取り消しました。

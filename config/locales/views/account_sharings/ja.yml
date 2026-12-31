@@ -1,0 +1,29 @@
+---
+ja:
+  account_sharings:
+    show:
+      title: 口座の共有
+      subtitle: この口座を誰が見たり操作したりできるかを設定します
+      member: メンバー
+      permission: 権限
+      shared: 共有
+      no_members: "%{moniker}に、共有できるほかのメンバーがいません"
+      permissions:
+        full_control: すべての操作
+        full_control_description: 入出金の参照、編集、管理ができます
+        read_write: 補足の編集
+        read_write_description: カテゴリ、タグ、メモを付けられます
+        read_only: 参照のみ
+        read_only_description: 口座のデータの参照だけができます
+      save: 共有設定を保存
+      owner_label: "所有者：%{name}"
+      shared_with_count:
+        one: 1人と共有中
+        other: "%{count}人と共有中"
+      include_in_finances: 自分の予算とレポートに含める
+      exclude_from_finances: 自分の予算とレポートから除く
+      finance_toggle_description: この口座を、自分の純資産、予算、レポートの計算に含めます
+    update:
+      success: 共有設定を更新しました
+      not_owner: 共有を管理できるのは、口座の所有者だけです
+      finance_toggle_success: 計算に含めるかどうかの設定を更新しました

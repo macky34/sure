@@ -1,0 +1,5 @@
+---
+ja:
+  invitation_mailer:
+    invite_email:
+      subject: "%{inviter}さんから%{product_name}の世帯に招待されました"

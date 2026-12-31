@@ -1,0 +1,48 @@
+---
+ja:
+  family_exports:
+    access_denied: アクセスできません
+    create:
+      success: エクスポートを始めました。まもなくダウンロードできます。
+    delete_confirmation: このエクスポートを削除しますか？この操作は取り消せません。
+    delete_failed_confirmation: 失敗したこのエクスポートを削除しますか？
+    cancel:
+      cancelled: エクスポートを失敗として扱いました。すぐに新しく作成できます。
+      not_cancellable: 処理がまだ動いている可能性があるため、今は失敗として扱えません。1時間動きがなければ、もう一度お試しください。
+    destroy:
+      success: エクスポートを削除しました
+    export_not_ready: エクスポートはまだダウンロードできません
+    exporting: エクスポート中...
+    new:
+      dialog_title: データをエクスポート
+      dialog_subtitle: 家計のデータをすべてダウンロードします
+      whats_included: "含まれるもの："
+      accounts_and_balances: すべての口座と残高
+      transaction_history: 入出金の履歴
+      investment_trades: 投資の売買
+      categories_tags_rules: カテゴリ、タグ、ルール
+      note_label: 注意
+      note_description: エクスポートにはすべてのデータが含まれますが、CSVインポートで取り込み直せるのは一部だけです。口座、入出金（カテゴリとタグを含む）、売買の取り込みに対応しています。それ以外の口座のデータは取り込めず、記録用になります。
+      cancel: キャンセル
+      export_data: エクスポート
+    index:
+      title: エクスポート
+      new: 新しいエクスポート
+    table:
+      title: エクスポート
+      header:
+        date: 日付
+        filename: ファイル名
+        status: 状態
+        actions: 操作
+      row:
+        status:
+          in_progress: 処理中
+          complete: 完了
+          failed: 失敗
+        actions:
+          delete: 削除
+          download: ダウンロード
+          mark_failed: 失敗として扱う
+          confirm_mark_failed: このエクスポートはしばらく動きがなく、バックグラウンドの処理が中断した可能性があります。失敗として扱いますか？すぐに新しく作成できます。
+      empty: エクスポートはまだありません。

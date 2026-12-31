@@ -1,0 +1,7 @@
+---
+ja:
+  activerecord:
+    errors:
+      models:
+        api_key:
+          cannot_destroy_demo_key: "デモ監視用のAPIキーは削除できません"

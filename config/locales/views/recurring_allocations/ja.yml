@@ -1,0 +1,17 @@
+---
+ja:
+  recurring_allocations:
+    over_allocation: 入出金の金額を超えて割り当てることはできません
+    missing_rate: 為替レートを取得できません。金額を入力してください
+    already_allocated: この入出金は、すでにこの請求に割り当てられています
+    split_counterpart_allocated: この入出金は分割されており、元の入出金か分割した明細の1つが、すでに請求に割り当てられています
+    entry_exhausted: この入出金の全額は、すでにほかの支払いに割り当てられています
+    invalid: 支払いを記録できませんでした
+    create:
+      success: 支払いを割り当てました
+    destroy:
+      success: 支払いの割り当てを解除しました
+    confirm:
+      success: 支払いを請求に割り当てました
+    reject:
+      success: "候補から外しました。この入出金は、この請求の候補に表示されなくなります。"

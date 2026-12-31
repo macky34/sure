@@ -1,0 +1,8 @@
+---
+ja:
+  activerecord:
+    errors:
+      models:
+        category_import:
+          own_parent: "カテゴリ「%{name}」を、自分自身の親にはできません"
+          missing_columns: "必要な列がありません：%{columns}"

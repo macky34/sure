@@ -1,0 +1,29 @@
+---
+ja:
+  users:
+    destroy:
+      success: アカウントを削除しました。
+    update:
+      email_change_failed: メールアドレスを変更できませんでした。
+      email_change_initiated: 新しいメールアドレスに届く確認の案内をご覧ください。
+      success: プロフィールを更新しました。
+    resend_confirmation_email:
+      success: 確認メールを再送します。
+      no_pending_change: 確認待ちのメールアドレスの変更はありません。
+    reset:
+      success: アカウントをリセットしました。データはしばらくしてからバックグラウンドで削除されます。
+      unauthorized: この操作を行う権限がありません
+    reset_with_sample_data:
+      success: アカウントをリセットし、サンプルデータを準備しています。まもなく表示されます。
+    roles:
+      admin: 管理者
+      member: メンバー
+      super_admin: 全体管理者
+    user_menu:
+      aria_label: アカウントメニューを開く
+      version: バージョン
+      settings: 設定
+      changelog: 新機能
+      feedback: フィードバック
+      contact: 問い合わせ
+      log_out: ログアウト

@@ -1,0 +1,24 @@
+---
+ja:
+  settings:
+    payments:
+      show:
+        page_title: 支払い
+        subscription_subtitle: クレジットカードの情報を更新します
+        subscription_title: 寄付の管理
+        currently_on_plan: "現在のプラン："
+        trialing: "現在、%{product_name}の公開デモを利用中です"
+        trial_days_left:
+          one: "データは%{count}日後に削除されます"
+          other: "データは%{count}日後に削除されます"
+        not_contributing_prefix: "現在の状態："
+        not_contributing_emphasis: "寄付なし"
+        contributions_note: "%{product_name}への寄付は、ここに表示されます。"
+        manage: "管理"
+        choose_level: "金額を選ぶ"
+        payment_via_stripe: "Stripeで支払い"
+  views:
+    settings:
+      payments:
+        renewal: "次回の寄付は%{date}です。"
+        cancellation: "寄付は%{date}に終了します。"

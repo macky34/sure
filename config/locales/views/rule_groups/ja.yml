@@ -1,0 +1,23 @@
+---
+ja:
+  rule_groups:
+    new:
+      title: ルールグループを追加
+    edit:
+      title: グループ「%{name}」の名前を変更
+    form:
+      name_label: 名前
+      name_placeholder: 例：食料品
+      hint: グループはルールの一覧を整理するためのものです。ルールは引き続き上から順に実行されます。
+    create:
+      success: グループを作成しました
+    update:
+      success: グループの名前を変更しました
+    destroy:
+      success: グループを削除しました。ルールはグループなしで残ります。
+    activation:
+      activated: 「%{name}」のルールをすべてオンにしました
+      deactivated: 「%{name}」のルールをすべてオフにしました
+      partially_switched:
+        one: 1件のルールを切り替えられませんでした。ルールを開いて理由を確認してください。
+        other: "%{count}件のルールを切り替えられませんでした。ルールを開いて理由を確認してください。"

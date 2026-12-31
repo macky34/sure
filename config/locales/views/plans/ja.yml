@@ -1,0 +1,44 @@
+---
+ja:
+  plans:
+    show:
+      title: 計画
+      subtitle: 何に使い、いくら貯めるか、お金の使い道を決めましょう。
+    budget_card:
+      title: 今月
+      edit_budget: 予算を編集
+      of_total: "/ %{total}"
+      days_left:
+        one: 残り1日
+        other: "残り%{count}日"
+      percent_used: "%{percent}%使用"
+      top_categories: 支出の多いカテゴリ
+      view_budget: 予算の詳細を見る
+      empty_body: 毎月の支出の目安とカテゴリごとの上限を決めると、今月の状況を確認できます。
+      set_up: 今月の予算を設定
+    retirement_card:
+      title: 経済的自立
+      empty_title: いつ仕事を辞められそうですか？
+      empty_body: プランを設定すると、経済的自立に必要な額、現在の進み具合、貯蓄で引退できる見込みの年を確認できます。
+      set_up: プランを設定
+    goals_card:
+      title: 目標
+      currency_warning:
+        one: "1件の目標に、%{currencies}の残高が含まれていません（為替レート未取得）。"
+        other: "%{count}件の目標に、%{currencies}の残高が含まれていません（為替レート未取得）。"
+      new_goal: 目標を追加
+      active_count:
+        one: 進行中1件
+        other: "進行中%{count}件"
+      of_targets: "/ 目標額の合計%{total}"
+      behind_count:
+        one: 遅れ1件
+        other: "遅れ%{count}件"
+      pending_count:
+        one: 確認待ちの入金予定1件
+        other: "確認待ちの入金予定%{count}件"
+      all_on_pace: すべて順調です
+      active_goals: 進行中の目標
+      pending_marker: 確認待ち
+      runway: "%{months}か月分 · 月%{pace}"
+      all_goals: すべての目標

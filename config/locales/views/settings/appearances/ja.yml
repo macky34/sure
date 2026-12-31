@@ -1,0 +1,35 @@
+---
+ja:
+  settings:
+    appearances:
+      show:
+        page_title: 外観
+        theme_title: テーマ
+        theme_subtitle: アプリの配色を選んでください
+        theme_dark: ダーク
+        theme_light: ライト
+        theme_system: システム設定に合わせる
+        modals_title: ダイアログ
+        modals_subtitle: ダイアログの動作を設定します
+        disable_modal_click_outside_title: 外側をクリックしても閉じない
+        disable_modal_click_outside_description: ダイアログの外側をクリックしても閉じないようにします。保存していない変更を誤って失うのを防げます。
+        transactions_title: 入出金
+        transactions_subtitle: 入出金の表示を設定します
+        compact_title: コンパクト表示
+        compact_description: 行の間隔を詰めて、一度に多くの入出金を表示します。入出金の画面と口座の履歴に適用されます。プレビュー機能を有効にする必要があります。
+        group_by_date_title: 日付ごとにまとめる
+        group_by_date_description: コンパクト表示で、入出金を日付ごとの見出しでまとめます。オフにすると、どちらの画面でも区切りのない一覧になります。
+        show_notes_title: メモを表示
+        show_notes_description: "入出金の一覧にもメモを表示します。通常の表示では行を追加し、コンパクト表示では列を追加します。オフにすると、メモは入出金の詳細にだけ表示されます。"
+        per_page_title: 1ページあたりの件数
+        per_page_description: どちらの画面でも、1ページに表示する入出金の既定の件数です。各画面で変更することもできます。
+        dashboard_title: ダッシュボード
+        dashboard_subtitle: ダッシュボードの表示を設定します
+        dashboard_two_column_title: 2列で表示
+        dashboard_two_column_description: 大きい画面で、ウィジェットを2列に並べます。各ウィジェットの見出しから幅と高さを変えられます。オフにすると、1列に並びます。
+        dashboard_account_groups_title: 最初から開いておく項目
+        dashboard_account_groups_description: 選んだ口座の区分は、ダッシュボードと口座のサイドバーで最初から開いた状態になります。あとから手動で閉じることもできます。
+        split_grouped_title: 分割した入出金をまとめる
+        split_grouped_description: 一覧で、分割した明細を元の入出金の下にまとめて表示します。オフにすると、明細を1行ずつ表示します。
+        auto_generate_transaction_names_title: 入出金の名前を自動で付ける
+        auto_generate_transaction_names_description: 手動で入力した入出金の名前が空欄の場合に、選んだカテゴリと支払先から名前を付けます（例：「娯楽 - Netflix」）。どちらも選んでいない場合は、名前の入力が必要です。家族全体に適用され、新しい入出金にだけ反映されます。

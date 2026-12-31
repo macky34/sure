@@ -1,0 +1,46 @@
+---
+ja:
+  settings:
+    ai_prompts:
+      prompt_field:
+        provider_openai: OpenAI
+        reset: 既定に戻す
+        reset_confirm_title: 既定のプロンプトに戻しますか？
+        reset_confirm_body: 変更したプロンプトを破棄し、内蔵の既定の指示に戻します。
+        status_custom: 独自のプロンプトを使用中
+        status_default: 内蔵の既定を使用中
+        format_risk: '%{provider}のプロンプトから、{"%{key}": ...}の例がなくなっています。リクエストではこの形式を毎回指定しているため、通常は読み取れますが、別の出力形式を求めるプロンプトにすると動かなくなります。'
+      show:
+        page_title: AIプロンプト
+        disable_ai: AIアシスタントを無効にする
+        save: プロンプトを保存
+        save_confirm:
+          title: "独自のAIプロンプトを保存しますか？"
+          body: "独自のプロンプトは、家族全体で、内蔵の指示と安全上の制限（金融上の助言の制限など）を置き換えます。"
+          dont_show_again: "今後この警告を表示しない"
+          cancel: "キャンセル"
+          confirm: "保存する"
+        main_system_prompt:
+          title: 基本のシステムプロンプト
+          subtitle: すべてのチャットでAIアシスタントの動作を決める、基本の指示です
+          label: チャットのシステムプロンプト
+        transaction_categorizer:
+          title: 入出金のカテゴリ分け
+          subtitle: 設定したカテゴリに沿って、AIが入出金を自動で分類します
+          label: カテゴリ分けのプロンプト
+        merchant_detector:
+          title: 支払先の検出
+          subtitle: AIが入出金の支払先を特定し、情報を補います
+          label: 支払先の検出のプロンプト
+        dropped:
+          title: 使われなくなったプロンプトがあります
+          body: カテゴリ分けと支払先の検出のプロンプトは、提供元に関係なく、それぞれ1つにまとまりました。異なるプロンプトが2つあったため、このサーバーで使う提供元の方を残しました。もう一方は、このページを保存するまで下に表示されます。
+          categorize_transactions: もう一方のカテゴリ分けのプロンプト
+          detect_merchants: もう一方の支払先の検出のプロンプト
+        insight_dig_in:
+          title: インサイトの詳しい調査
+          subtitle: AIでインサイトを詳しく調べるときの、最初のメッセージです
+          label: 調査のメッセージ
+      update:
+        success: AIプロンプトを更新しました
+        multiple_errors: "長すぎるプロンプトが複数あります（上限は%{count}文字です）"

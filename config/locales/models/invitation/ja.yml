@@ -1,0 +1,9 @@
+---
+ja:
+  activerecord:
+    errors:
+      models:
+        invitation:
+          attributes:
+            email:
+              own_email: "に自分のメールアドレスは指定できません"

@@ -1,0 +1,149 @@
+---
+ja:
+  insights:
+    notification:
+      title: 新しいインサイトがあります
+      body: Sureを開いて最新のインサイトを確認してください。
+    index:
+      title: インサイト
+      subtitle: お金の動きで気づいたことを、毎晩更新してお知らせします。
+      refresh: 新しいインサイトを確認
+      empty:
+        title: インサイトはまだありません
+        description: 口座の動きが十分にたまると、ここに表示されます。毎晩自動で更新されます。
+    refresh:
+      queued: 新しいインサイトを作成しています。1分ほどしてからもう一度確認してください。
+      checking: 確認中…
+    card:
+      acknowledged: "インサイトを非表示にしました"
+      acknowledge: 確認しました
+      acknowledge_title: 数字が変わるまで非表示にする
+      new: 新着
+      dig_in: AIで詳しく調べる
+    dig_in:
+      prompt: |-
+        このインサイトを詳しく調べるのを手伝ってください。
+
+        インサイト：%{title}
+        Sureが見つけた内容：%{body}
+        期間：%{period}
+        数値：
+        %{facts}
+
+        背景には何がありますか？また、何かした方がよいことはありますか？
+    feed:
+      view_all: すべてのインサイトを見る
+      header: 最新
+      header_new: 新着
+      acknowledge_aria: "確認しました：%{title}"
+    types:
+      spending_anomaly: 支出
+      cash_flow_warning: 資金繰り
+      net_worth_milestone: 純資産
+      subscription_audit: サブスクリプション
+      savings_rate_change: 貯蓄率
+      idle_cash: 動きのない現金
+      budget_at_risk: 予算
+      budget_on_track: 予算
+      maintained_goal_depleted: 準備資金
+      bill_not_covered: 請求
+      loan_payment_change: ローンの返済
+      bank_fees: 手数料
+      fixed_commitments_ratio: 固定費
+    meta:
+      next_n_days:
+        one: 今後1日
+        other: 今後%{count}日
+      last_n_days:
+        one: 過去1日
+        other: 過去%{count}日
+      date_range: "%{from}〜%{to}"
+    figures:
+      vs_previous_three_months: その前の3か月との比較
+      today: 今日
+      on_pace: 今のペース
+      of_budget: 予算比
+      need_attention: 要確認
+      of_income: 収入比
+      days_overdue:
+        one: "%{count}日超過"
+        other: "%{count}日超過"
+      idle_days:
+        one: "%{count}日間動きなし"
+        other: "%{count}日間動きなし"
+      short_on: "%{date}に不足"
+      fee_charges:
+        one: "%{count}件"
+        other: "%{count}件"
+    actions:
+      spending_anomaly: "%{category}の入出金を見る"
+      cash_flow_warning: 定期的な入出金を確認
+      net_worth_milestone: 純資産のレポートを見る
+      subscription_audit: 定期的な入出金を確認
+      savings_rate_change: 対象の月の入出金を見る
+      idle_cash: 口座を開く
+      budget: 予算を見る
+      maintained_goal_depleted: 準備資金を見る
+      bill_not_covered: 口座を開く
+      loan_payment_change: ローンを見る
+      bank_fees: 手数料を見る
+      fixed_commitments_ratio: 定期的な入出金を確認
+    titles:
+      spending_anomaly:
+        above: "%{category}の支出が増えています"
+        below: "%{category}の支出が減っています"
+      cash_flow_warning:
+        low: 現金の残高が少なくなる可能性があります
+        negative: 現金の残高がマイナスになる可能性があります
+      net_worth_milestone: "純資産の節目：%{milestone}"
+      maintained_goal_depleted: "%{goal}が目標残高を下回りました"
+      subscription_audit: "%{name}はまだ利用中ですか？"
+      savings_rate_change:
+        up: 直近3か月の貯蓄率が上がりました
+        down: 直近3か月の貯蓄率が下がりました
+      idle_cash: "%{account}に動きのない現金があります"
+      budget_at_risk:
+        one: 確認が必要な予算のカテゴリが1件あります
+        other: "確認が必要な予算のカテゴリが%{count}件あります"
+      budget_on_track: 予算は順調です
+      bill_not_covered: "%{account}の残高では%{name}を支払えない可能性があります"
+      loan_payment_change:
+        up: "%{account}の返済額が増えます"
+        down: "%{account}の返済額が減ります"
+      bank_fees: "%{account}の手数料"
+      fixed_commitments_ratio:
+        up: 収入に占める固定費の割合が増えています
+        over_half: 固定費が収入の半分以上になりました
+    templates:
+      spending_anomaly:
+        above: "このペースだと、今月の%{category}の支出は%{projected_spend}になる見込みです。最近の月平均%{baseline_spend}より約%{deviation_pct}%多くなります。"
+        below: "このペースだと、今月の%{category}の支出は%{projected_spend}になる見込みです。最近の月平均%{baseline_spend}より約%{deviation_pct}%少なくなります。"
+      cash_flow_warning:
+        low: "今後の定期的な入出金とふだんの支出から計算すると、現金の残高は%{projected_low_date}ごろに%{projected_low}まで減る可能性があります。"
+        negative: "今後の定期的な入出金とふだんの支出から計算すると、現金の残高は%{projected_low_date}ごろに%{projected_low}になる可能性があります。"
+      net_worth_milestone: "純資産が%{milestone}を超え、現在は%{net_worth}です。"
+      maintained_goal_depleted: "%{goal}の残高は%{saved}で、保っておく目標残高の%{target}に%{missing}足りません。"
+      subscription_audit: "%{name}（%{amount}）は、%{expected_on}に予定されていた支払いがまだ見つかりません。解約したか、支払日が変わった可能性があります。"
+      savings_rate_change:
+        up: "%{from_month}から%{to_month}までの貯蓄率は、ふだんの月収に対して%{current_rate}%でした。その前の3か月の%{previous_rate}%から%{change_pp}ポイント上がりました。"
+        down: "%{from_month}から%{to_month}までの貯蓄率は、ふだんの月収に対して%{current_rate}%でした。その前の3か月の%{previous_rate}%から%{change_pp}ポイント下がりました。"
+        down_negative: "%{from_month}から%{to_month}までは、支出が収入を上回りました。貯蓄率は、その前の3か月の%{previous_rate}%から%{current_rate}%に下がりました。"
+      idle_cash: "%{account}には%{balance}があり、過去%{idle_days}日間動きがありません。"
+      budget_at_risk:
+        over: "今月は%{categories}が予算を超えました。予算全体では、これまでに%{budget_spent_pct}%を使っています。"
+        near: "今月は%{categories}が上限に近づいています。予算全体では、これまでに%{budget_spent_pct}%を使っています。"
+      budget_on_track: "予算%{budgeted}のうち%{spent}（%{budget_spent_pct}%）を使い、すべて上限内に収まっています。"
+      bill_not_covered: "%{name}の%{amount}は、%{due_on}に%{account}から支払う予定です。それまでにこの口座で予定されている請求と収入を含めると、約%{shortfall}足りなくなります。"
+      loan_payment_change:
+        up: "返済予定と記録済みの金利によると、%{account}の返済額は%{effective_on}に%{previous_payment}から%{new_payment}へ、%{change_pct}%増えます。"
+        down: "返済予定と記録済みの金利によると、%{account}の返済額は%{effective_on}に%{previous_payment}から%{new_payment}へ、%{change_pct}%減ります。"
+      bank_fees:
+        recurring: "%{account}では、過去%{days}日間に%{amount}の手数料がかかりました。"
+        new: "%{account}では、過去%{days}日間に%{amount}の手数料がかかりました。その前の%{days}日間はかかっていませんでした。"
+      fixed_commitments_ratio: "固定費は月%{commitments}で、ふだんの月収%{income}の%{current_ratio}%を占めています。6か月前は%{previous_ratio}%でした。%{explanation}"
+    fixed_commitments_ratio:
+      contributors: "主な変化：%{list}。"
+      contributor:
+        new: "%{name}（新規、月%{amount}）"
+        raised: "%{name}（月%{amount}増）"
+      income_fell: "ふだんの月収が%{previous_income}から%{current_income}に減りました。"

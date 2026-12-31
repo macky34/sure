@@ -1,0 +1,4 @@
+---
+ja:
+  passkey_sessions:
+    invalid_credential: このパスキーではログインできませんでした。もう一度お試しいただくか、パスワードを使ってください。

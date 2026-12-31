@@ -1,0 +1,5 @@
+---
+ja:
+  pdf_import_mailer:
+    next_steps:
+      subject: "PDFの分析が完了しました - %{product_name}"

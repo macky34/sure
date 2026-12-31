@@ -1,0 +1,44 @@
+---
+ja:
+  settings:
+    llm_usages:
+      show:
+        page_title: "LLMの使用量と費用"
+        subtitle: "AIの使用量と費用の目安を確認できます"
+        start_date: "開始日"
+        end_date: "終了日"
+        filter: "絞り込む"
+        total_calls: "呼び出し回数"
+        requests_in_calls:
+          one: "リクエスト%{count}件（再試行を含む）"
+          other: "リクエスト%{count}件（再試行を含む）"
+        total_tokens: "合計トークン数"
+        prompt: "入力"
+        completion: "出力"
+        total_cost: "合計費用"
+        avg_cost_per_call: "1回あたりの平均費用"
+        based_on_calls: "費用が分かる%{with_cost}回（全%{total}回）から計算"
+        cost_by_operation: "処理ごとの費用"
+        cost_by_model: "モデルごとの費用"
+        recent_usage: "最近の使用"
+        recent_usage_scope: "各呼び出しには、選んだ期間の外も含めたすべてのリクエストを表示します。上の合計は期間内のリクエストだけを数えるため、一致しない場合があります。"
+        col_date: "日付"
+        col_operation: "処理"
+        col_model: "モデル"
+        col_tokens: "トークン"
+        col_cost: "費用"
+        failed: "失敗"
+        cancelled: "キャンセル"
+        no_usage_data: "選んだ期間の使用データはありません"
+        cost_estimates_title: "費用の目安について"
+        cost_estimates_description: "費用は、%{date}に確認した提供元の公開料金から計算した目安で、実際の費用とは異なる場合があります。料金は100万トークンあたりで、モデルによって異なります。独自のモデルやセルフホストのモデルは「N/A」と表示され、合計に含まれません。"
+      requests:
+        summary:
+          one: "リクエスト%{count}件"
+          other: "リクエスト%{count}件"
+        request: "リクエスト%{number}"
+        tokens: "%{prompt}/%{completion}トークン"
+        status:
+          succeeded: "成功"
+          failed: "失敗"
+          cancelled: "キャンセル"

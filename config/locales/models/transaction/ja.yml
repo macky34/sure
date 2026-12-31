@@ -1,0 +1,12 @@
+---
+ja:
+  activerecord:
+    errors:
+      models:
+        transaction:
+          attributes:
+            attachments:
+              too_many: "は、1件の入出金につき%{max}ファイルまでです"
+              empty_file: "の%{index}番目のファイルが空です"
+              too_large: "の%{index}番目のファイルが大きすぎます（上限%{max_mb}MB）"
+              invalid_format: "の%{index}番目のファイル形式には対応していません（%{file_format}）"

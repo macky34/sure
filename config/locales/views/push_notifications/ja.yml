@@ -1,0 +1,7 @@
+---
+ja:
+  push_notifications:
+    budget_description: 予算のカテゴリが上限に近づいたときにも通知します。予算を超えたときの通知は常に送られます。既定ではオフです。
+    budget_title: 予算の警告
+    description: 通知を有効にしたすべての端末（ブラウザとiOS）に適用されます。
+    title: プッシュ通知

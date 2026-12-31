@@ -1,0 +1,6 @@
+---
+ja:
+  syncs:
+    cancel:
+      cancelled: 同期をキャンセルしました。同期済みのデータは残り、待機中の処理は止めました。
+      not_cancellable: この同期はすでに終了しています。

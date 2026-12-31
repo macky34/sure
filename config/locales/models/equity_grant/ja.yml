@@ -1,0 +1,13 @@
+---
+ja:
+  activerecord:
+    errors:
+      models:
+        equity_grant:
+          attributes:
+            account:
+              not_an_investment: には投資口座を選んでください
+        equity_vest:
+          attributes:
+            units_withheld:
+              exceeds_units: は、権利が確定する数量以下にしてください

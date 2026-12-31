@@ -1,0 +1,21 @@
+---
+ja:
+  pending_duplicate_merges:
+    create:
+      no_posted_selected: 統合する確定済みの入出金を選んでください
+      invalid_transaction: 選んだ入出金は統合できません
+      merge_success: 未確定の入出金を確定済みの入出金に統合しました
+      merge_failed: 入出金を統合できませんでした
+    set_transaction:
+      pending_only: この機能は未確定の入出金でだけ使えます
+    new:
+      title: 確定済みの入出金と統合
+      warning_title: 重複の手動統合
+      warning_description: 未確定の入出金を、対応する確定済みの入出金に手動で統合します。未確定の方は削除され、確定済みの方だけが残ります。
+      pending_transaction: 未確定の入出金
+      select_posted: 統合先の確定済みの入出金を選択
+      showing_range: "%{start}〜%{end}件目を表示"
+      previous: "← 前の10件"
+      next: "次の10件 →"
+      no_candidates: この口座に確定済みの入出金が見つかりません。
+      submit_button: 入出金を統合

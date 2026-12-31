@@ -1,0 +1,372 @@
+---
+ja:
+  settings:
+    hostings:
+      invite_code_settings:
+        description: "この%{product}に新しい人が登録する方法を設定します。"
+        email_confirmation_description: 有効にすると、メールアドレスを変更するときに確認が必要になります。
+        email_confirmation_title: メールアドレスの確認を必須にする
+        default_family_title: 新しいユーザーの既定の家族
+        default_family_description: "招待を受けていない新しいユーザーを、この家族・グループに追加します。"
+        default_family_none: なし（新しい家族を作成）
+        generate_tokens: 新しいコードを発行
+        generated_tokens: 発行済みのコード
+        title: 新規登録
+        states:
+          open: 誰でも登録可
+          closed: 受付停止
+          invite_only: 招待制
+      demo_refresh_settings:
+        description: "選んだデモ用の家族だけを自動で初期化します。その家族のデータとログイン情報はすべて削除されますが、ほかの家族には影響しません。メモリ2GiB以上のワーカーが動いている必要があります。先にデモ生成機能で使い捨ての家族を作成してから、ここで選んでください。実際に使っている家族は選ばないでください。"
+        none: デモ用の家族が選ばれていません
+        family_label: 使い捨てのデモ用家族
+        save_family: デモ用家族を保存
+        enabled_label: デモ用家族を毎日初期化する
+      show:
+        demo_refresh: デモデータの初期化
+        general: 全般設定
+        ai_assistant: AIアシスタント
+        financial_data_providers: 金融データの取得元
+        property_valuation_providers: 不動産評価の取得元
+        sync_settings: 同期の設定
+        invites: 招待コード
+        title: セルフホスト
+        danger_zone: 危険な操作
+        instance_settings_restricted: 取得元の認証情報、共有のAI接続、同期の設定は、このサーバーのすべての家族に適用されるため、変更できるのは全体管理者だけです。どのアシスタントを使うかは、家族ごとに設定できます。ユーザーを全体管理者にするには、サーバーにアクセスできる人の操作が必要です。コマンドは、Docker版セルフホストガイドのアップグレードの注意事項に記載されています。
+        clear_cache: データのキャッシュを消去
+        clear_cache_warning: "キャッシュを消去すると、家族の口座残高と保有銘柄を計算し直し、それに使う為替レートと証券価格を読み込み直します。削除されるのは自分の家族の残高と保有銘柄だけです。為替レートと証券価格はこのサーバーのほかの家族と共有しているため、ほかの家族の分も更新されます。口座、入出金、カテゴリなど、ユーザーのデータは削除されません。"
+        clear_cache_warning_without_provider: "キャッシュを消去すると、家族の口座残高と保有銘柄を計算し直します。為替レートと証券価格の取得元が設定されていないため、保存済みのレートと価格はそのまま残ります。口座、入出金、カテゴリなど、ユーザーのデータは削除されません。"
+        confirm_clear_cache:
+          title: データのキャッシュを消去しますか？
+          body: "キャッシュを消去しますか？家族の口座残高と保有銘柄を計算し直し、それに使う為替レートと証券価格を読み込み直します。削除されるのは自分の家族の残高と保有銘柄だけです。為替レートと証券価格はこのサーバーのほかの家族と共有しているため、ほかの家族の分も更新されます。この操作は取り消せません。"
+          body_without_provider: "キャッシュを消去しますか？家族の口座残高と保有銘柄を計算し直します。為替レートと証券価格の取得元が設定されていないため、保存済みのレートと価格はそのまま残ります。この操作は取り消せません。"
+        reset_market_data: すべての家族の市場データをリセット
+        reset_market_data_warning: 取得元から再取得できる為替レートと証券価格を削除して取り込み直し、その後すべての口座を同期します。取り込みが終わるまで、外貨の合計が換算されずに表示される場合があります。
+        confirm_reset_market_data:
+          title: すべての家族の市場データをリセットしますか？
+          body: このサーバーのすべての家族について、取得元から再取得できる為替レートと証券価格を削除して取り込み直します。取り込みが終わるまで、外貨の金額が換算されずに表示される場合があります。この操作は取り消せません。
+      provider_selection:
+        exchange_rate_title: 為替レートの取得元
+        exchange_rate_description: 為替レートの取得元を1つ選んでください。
+        exchange_rate_provider_label: 為替レートの取得元
+        securities_title: 証券価格の取得元
+        securities_description: 株式、ETF、投資信託の価格の取得元を1つ以上有効にしてください。検索時は、有効にしたすべての取得元から結果を集めて表示します。
+        env_configured_message: 環境変数で設定されているため、ここでは選べません。ここで選べるようにするには、その環境変数を設定から削除してください。
+        twelve_data_hint: APIキーが必要、1日800クレジットまで
+        yahoo_finance_hint: 無料、APIキー不要
+        requires_api_key: APIキーが必要
+        requires_api_key_eodhd: APIキーが必要、1日20回まで
+        requires_api_key_alpha_vantage: APIキーが必要、1日25回まで
+        mfapi_hint: 無料、APIキー不要（インドの投資信託のみ）
+        binance_public_hint: 無料、APIキー不要（BTC、ETHなどの暗号資産のみ）
+        moex_public_hint: 無料、APIキー不要（ロシアの株式・ファンド・債券（MOEX）とルーブルの為替）
+        tinkoff_invest_hint: 読み取り専用トークンが必要（ロシアの株式・ファンド・債券の価格とロゴ）
+        requires_api_key_mansa: APIキーが必要、無料枠は1日100回まで（NGX、JSE、NSE、GSE、BRVMなどアフリカの取引所）
+        providers:
+          twelve_data: Twelve Data
+          yahoo_finance: Yahoo Finance
+          tiingo: Tiingo
+          eodhd: EODHD
+          alpha_vantage: Alpha Vantage
+          mfapi: MFAPI.in
+          binance_public: Binance
+          moex_public: MOEX
+          tinkoff_invest: T-Invest (T-Bank)
+          frankfurter: Frankfurter
+          mansa: Mansa
+      assistant_settings:
+        title: AIアシスタント
+        description: チャットのアシスタントがどのように回答するかを選びます。「内蔵」は、設定したLLMの提供元を直接使います。「外部」は、MCP経由でSureの機能を呼び出せる外部のAIエージェントに任せます。「アプリ内では使わない」は、アプリ内のチャットをなくし、自分のエージェントからMCPで接続できる状態を残します。
+        type_label: アシスタントの種類
+        type_builtin: 内蔵（LLMを直接利用）
+        type_external: 外部（リモートのエージェント）
+        type_mcp_only: アプリ内では使わない（MCPで自分のエージェントを接続）
+        mcp_only_help: 家族全員のアプリ内アシスタントがオフになります。請求のAI機能と、インサイトの「AIで詳しく調べる」も使えなくなります。MCPとバックグラウンドのカテゴリ分けは引き続き使えます。外部のエージェントは「設定」→「MCP」で接続してください。
+        external_status: 外部アシスタントのエンドポイント
+        external_configured: 設定済み
+        external_not_configured: 未設定です。下にURLとトークンを入力するか、環境変数EXTERNAL_ASSISTANT_URLとEXTERNAL_ASSISTANT_TOKENを設定してください。
+        env_notice: "アシスタントの種類は、環境変数ASSISTANT_TYPEで「%{type}」に固定されています。"
+        env_configured_external: 環境変数で設定されています。
+        url_label: エンドポイントのURL
+        url_placeholder: "https://your-agent-host/v1/chat"
+        url_help: エージェントのAPIエンドポイントの完全なURLです。エージェントの提供元から取得してください。
+        token_label: APIトークン
+        token_placeholder: エージェントの提供元から取得したトークンを入力
+        token_help: 外部エージェントから取得した認証トークンです。リクエストごとにBearerトークンとして送信します。
+        agent_id_label: エージェント（必須）
+        agent_id_placeholder: "main（既定）"
+        agent_id_help: この一覧は、エンドポイントの/v1/modelsの応答から取得しています。選んだエージェントに処理を振り分けます。使用するモデルは外部サービスが管理します。
+        agent_discovery_configure_first: 利用できるエージェントを読み込むには、有効なURLとAPIトークンを保存してください。
+        external_agent_required: 保存する前に、外部エージェントを選んでください。
+        external_agent_invalid: 設定したエンドポイントが返したエージェントから選んでください。
+        external_agent_reselect: エンドポイントが変わり、以前選んだエージェントは使えなくなりました。新しいエンドポイントから選び直してください。
+        agent_discovery_error: "エージェントを読み込めませんでした：%{error}"
+        external_info:
+          title: 外部AIの設定
+          items:
+            - OpenAI互換エンドポイントの完全なURL（末尾が/v1/chat/completions）を入力してください。
+            - URLとトークンを保存すると、利用できるエージェントを/v1/modelsから取得します。
+            - 各エージェントが使うモデルは外部サービスが決めます。Sureはエージェントを選ぶだけです。
+            - 認証、エンドポイント、エージェントのエラーは外部サービスから返されます。失敗した場合は、外部サービスのログを確認してください。
+        disconnect_title: 外部接続
+        disconnect_description: 外部アシスタントとの接続を削除し、内蔵アシスタントに戻します。
+        disconnect_button: 接続を解除
+        confirm_disconnect:
+          title: 外部アシスタントとの接続を解除しますか？
+          body: 保存したURL、トークン、エージェントIDを削除し、内蔵アシスタントに切り替えます。認証情報を入力し直せば、あとで再接続できます。
+      ai_local_chat_first_settings:
+        title: 1世帯でローカルモデルを使う
+        description: 1つの世帯が、自分の機器とワーカー1つでローカルモデルを動かす場合の設定です。カテゴリ分けや支払先の検出より先に、アップロードしたPDFの読み取りと書類の索引付けを行います。また、チャットなど待っている処理を優先して割り込ませます。チャットに入力している間は、その作業を1分間止めます。多くの家族やユーザーでAIを共有する場合は、バックグラウンドの処理が進むようにオフにしてください。
+        env_configured_message: 環境変数AI_LOCAL_CHAT_FIRSTで設定されています。
+      brand_fetch_settings:
+        description: Brandfetchから取得したクライアントIDを入力してください
+        env_configured_message: BrandfetchのクライアントIDは、環境変数BRAND_FETCH_CLIENT_IDで設定されています。
+        show_details: "（詳細を表示）"
+        setup_step_1_html: '<a href="https://brandfetch.com/developers" target="_blank" rel="noopener noreferrer" class="underline">brandfetch.com</a>で、無料のBrandfetch Developerアカウントを作成します。'
+        setup_step_2_html: '<a href="https://developers.brandfetch.com/dashboard/logo-api" target="_blank" rel="noopener noreferrer" class="underline">Logo API</a>のページを開きます。'
+        setup_step_3: '「Your Client ID」の下の目のアイコンを押してクライアントIDを表示し、下に貼り付けます。'
+        label: クライアントID
+        placeholder: クライアントIDを入力
+        title: Brandfetchの設定
+        high_res_label: 高解像度のロゴを使う
+        high_res_description: 有効にすると、ロゴを40x40ではなく120x120で取得します。高解像度の画面で、よりきれいに表示されます。
+      web_push_settings:
+        title: ブラウザ通知
+        description: ブラウザのプッシュ通知には、VAPIDの鍵ペアと連絡先URIが必要です。ここで鍵ペアを生成するか、自分の鍵を貼り付けてください。環境変数が設定されている場合は、そちらが優先されます。
+        env_configured_message: ブラウザ通知は、環境変数WEB_PUSH_VAPID_PUBLIC_KEY、WEB_PUSH_VAPID_PRIVATE_KEY、WEB_PUSH_VAPID_SUBJECTで設定されています。
+        generate_label: 鍵ペアを生成
+        generate_description: このサーバーで新しい鍵ペアを作成します。連絡先URIがすでにある場合はそのまま残します。ない場合はこのサーバーのURLを設定し、このページを暗号化されていないHTTPで開いている場合は、自分のメールアドレスを設定します。コマンドの操作は不要です。
+        generate_button: 鍵ペアを生成
+        regenerate_button: 鍵ペアを再生成
+        replace_button: 鍵ペアを置き換える
+        rotation_warning: 再生成すると、現在の鍵ペアが置き換わります。以前の鍵で通知を有効にした端末には、基本設定で「この端末で有効にする」をもう一度押すまで通知が届きません。
+        confirm_regenerate:
+          title: 鍵ペアを置き換えますか？
+          body: 現在の鍵で通知を有効にした端末には、それぞれで通知を有効にし直すまで通知が届きません。
+        public_key_label: 公開鍵
+        public_key_placeholder: URLセーフなBase64の公開鍵
+        private_key_label: 秘密鍵
+        private_key_placeholder: URLセーフなBase64の秘密鍵
+        save_keys: ブラウザ通知の設定を保存
+        subject_label: 連絡先URI
+        subject_placeholder: mailto:you@example.com または https://sure.example.com
+      llm_provider_selector:
+        title: AIの提供元
+        description: AIチャット、支払先の検出、PDFの処理に使うLLMを選びます。入出金のカテゴリ分けは、下で別に設定します。
+        env_configured_message: 環境変数LLM_PROVIDERで設定されています。
+        provider_label: 使用するLLMの提供元
+        provider_openai: OpenAI
+        provider_anthropic: Anthropic（Claude）
+        provider_help: 提供元の変更は、次のチャットから反映されます。使用する提供元の認証情報を下で設定してください。
+        not_configured_hint: "使用するには、下で%{provider}のAPIキーを追加してください。"
+        data_retention_heading: データの扱い
+        data_retention: APIに送った内容は、既定ではモデルの学習に使われません。提供元のAPIでは、安全対策のためにデータが約30日間保存されます。独自のエンドポイントやセルフホストの場合は、その運用方針に従います。
+        max_items_per_call_label: 1回あたりの最大件数（任意）
+        max_items_per_call_help: "カテゴリの自動分類と支払先の検出で、一度に処理する件数の上限です。既定値は25です。OpenAI互換の提供元では、コンテキストウィンドウに収まるように自動で分割します。"
+      anthropic_settings:
+        title: Anthropic（Claude）
+        description: AnthropicのAPIキーを入力してください。必要に応じて、ベースURLにAWS BedrockまたはGCP Vertexを指定できます。
+        env_configured_message: 環境変数で設定されています。
+        access_token_label: APIキー
+        access_token_placeholder: AnthropicのAPIキーを入力
+        base_url_label: ベースURL（任意）
+        base_url_placeholder: "https://api.anthropic.com（既定）"
+        model_label: 既定のモデル（任意）
+        model_placeholder: "claude-sonnet-4-6（既定）"
+        model_help: チャットとPDFの処理に使います。カテゴリ分けや支払先の検出などの一括処理では、費用を抑えるため既定でHaikuを使います。
+      categorization_provider_selector:
+        title: 入出金のカテゴリ分け
+        preview_pill: プレビュー
+        description: このサーバーのすべての家族について、入出金のカテゴリ分けに使う提供元を選びます。チャットとPDFの処理に使う上のAIの提供元とは別の設定です。
+        env_notice: "環境変数で%{type}に設定されています。"
+        provider_label: カテゴリ分けの提供元
+        provider_llm: AIの提供元（OpenAIまたはAnthropic）
+        provider_jev: Jev（TypeSafe）
+        provider_help: AIの提供元は、入出金をまとめて読み取り、カテゴリ名を返します。Jevはカテゴリの一覧から選び、入出金ごとに補正済みの信頼度を返します。
+        jev_configured: JevのAPIキーは設定済みです。
+        jev_not_configured: Jevが選ばれていますが、APIキーが設定されていません。下で追加するまで、AIの提供元でカテゴリ分けを続けます。
+        data_retention_heading: 外部に送るデータ
+        data_retention_direct: カテゴリ分けのため、入出金の内容、金額、カテゴリ名をTypeSafeに送信します。実際のデータで有効にする前に、TypeSafeのデータ保存方針を確認してください。
+        data_retention_proxied: "入出金の内容、金額、カテゴリ名を%{host}に送信します。そこからほかへ転送されるかどうかは、運営者によって異なります。実際のデータで有効にする前に、運営者のデータ保存方針を確認してください。"
+        confidence_threshold_label: 信頼度の下限（0〜1）
+        confidence_threshold_help: 信頼度がこの値より低い場合は、カテゴリを設定せず未分類のままにするため、次回の処理でもう一度試せます。結果が破棄されることはありません。0にすると、すべての回答を反映します。
+        confidence_threshold_env_notice: 環境変数CATEGORIZATION_CONFIDENCE_THRESHOLDで固定されています。
+        shadow_rate_label: 比較用に実行する割合（0〜1）
+        shadow_rate_help: 選んでいない方の提供元も同時に実行し、カテゴリは変えずに、結果が異なった入出金を記録します。対象になったカテゴリ分けでは、APIの費用が2倍になります。0にするとオフになります。
+        shadow_rate_env_notice: 環境変数CATEGORIZATION_SHADOW_RATEで固定されています。
+        unsupported_env_endpoint: このJevのエンドポイントには対応していないため、無視されます（末尾が/v1/systemoneまたは/alpha/decisionsである必要があります）。修正するまで、AIの提供元でカテゴリ分けを続けます。
+      categorization_shadow_results:
+        shadow_results_heading: 提供元の比較
+        shadow_results_empty: 比較の記録はまだありません。「比較用に実行する割合」を0より大きくしてカテゴリ分けを実行すると、記録が始まります。
+        shadow_results_summary: "対象の入出金%{count}件のうち、%{agreement}%%が一致しました。"
+        shadow_disagreements_heading: 最近の不一致
+        shadow_disagreement_row: "%{applied_provider}は%{applied_category}、%{shadow_provider}は%{shadow_category}を選びました。"
+        shadow_disagreement_confidence: "（信頼度%{confidence}）"
+        shadow_no_disagreements: 対象の入出金すべてで、2つの提供元の結果が一致しました。
+        shadow_no_category: カテゴリなし
+      jev_settings:
+        env_configured_message: 環境変数で設定されています。
+        api_key_label: APIキー
+        api_key_placeholder: TypeSafeのAPIキーを入力
+        endpoint_label: エンドポイント（任意）
+        endpoint_placeholder: "https://api.typesafe.ai/v1/systemone（既定）"
+        model_label: モデル（任意）
+        model_placeholder: "jev-latest（既定）"
+        model_help: 既定ではTypeSafeに直接接続します。URLの末尾が/v1/systemoneのセルフホストサーバーも使えます。OpenRouter経由で使う場合は、https://openrouter.ai/api/alpha/decisionsに、OpenRouterのキーとモデル名~typesafe/jev-latestを指定してください。
+      openai_settings:
+        description: アクセストークンを入力してください。必要に応じて、OpenAI互換の提供元も設定できます
+        env_configured_message: 環境変数で設定されています。
+        access_token_label: アクセストークン
+        access_token_placeholder: アクセストークンを入力
+        uri_base_label: APIのベースURL（任意）
+        uri_base_placeholder: "https://api.openai.com/v1（既定）"
+        uri_base_local_help: "自分の機器で動かすモデルを使う場合は、OpenAI互換のエンドポイントを入力してください。例えばOllamaなら、http://localhost:11434/v1、SureとOllamaをDocker Composeのサービスとして動かしている場合はhttp://ollama:11434/v1です。"
+        model_label: モデル（任意）
+        model_placeholder: "gpt-4.1（既定）"
+        model_function_calling_help: "AIアシスタントは関数呼び出しでデータを読み取るため、提供元の資料でツール・関数呼び出しへの対応が確認できるモデルを選んでください。対応していないモデルでは、原因の分かりにくいエラーでチャットが失敗します。"
+        model_function_calling_link: 設定したモデルを確認
+        model_required_help: "APIのベースURLを設定する場合は必須です。サーバーで使うモデル名（Ollamaならllama3.1など）を入力してください。"
+        json_mode_label: JSONモード
+        json_mode_auto: 自動（推奨）
+        json_mode_strict: 厳密（思考型のモデル向け）
+        json_mode_none: なし（標準的なモデル向け）
+        json_mode_json_object: JSONオブジェクト
+        json_mode_help: "「厳密」は思考型のモデル（qwen-thinking、deepseek-reasoner）、「なし」は標準的なモデル（llama、mistral、gpt-oss）に向いています。"
+        budget_heading: トークンの上限
+        budget_description: OpenAI互換の呼び出し（チャット、カテゴリの自動分類、支払先の検出、PDFの処理）に適用します。既定値は、コンテキストの小さいローカルモデルに合わせて控えめにしています。コンテキストウィンドウの大きいクラウドのモデルでは、値を上げてください。
+        context_window_label: コンテキストウィンドウ（任意）
+        context_window_help: "モデルが受け付けるトークンの合計です。既定値は2048です。クラウドのOpenAIや、コンテキストの大きいローカルモデルでは、8192以上に上げてください。"
+        max_response_tokens_label: 応答の最大トークン数（任意）
+        max_response_tokens_help: "モデルの応答用に確保するトークン数です。既定値は512です。値を下げると、より長い履歴を送れます。"
+        timeout_heading: タイムアウト
+        timeout_description: OpenAI互換のモデルの応答を、Sureがどれだけ待つかを設定します。処理の遅い機器でローカルモデルを動かす場合は、値を上げてください。
+        openai_request_timeout_label: リクエストのタイムアウト（秒、任意）
+        openai_request_timeout_help: "既定値は60です。カテゴリの自動分類、支払先の検出、チャット、PDFの処理、ベクトルストアの呼び出しなど、OpenAI互換のHTTPリクエストごとに適用します。環境変数OPENAI_REQUEST_TIMEOUTが優先されます。"
+        ai_response_timeout_label: 応答のタイムアウト（秒、任意）
+        ai_response_timeout_help: "既定値は90です。チャットの1回のやり取り全体にだけ適用します。（1 + ASSISTANT_MAX_TOOL_CALL_ITERATIONS）× リクエストのタイムアウトに、ツールの実行時間を足した値にしてください。応答が始まった時点から数えます。環境変数AI_RESPONSE_TIMEOUTが優先されます。"
+        ai_health_probe_timeout_label: 動作確認のタイムアウト（秒、任意）
+        ai_health_probe_timeout_help: "既定値は5です。「設定」→「システムの状態」で行うAIの動作確認にだけ適用し、実際のAIの呼び出しには影響しません。クラウドのモデルでPDFの確認がタイムアウトする場合は、値を上げてください。環境変数AI_HEALTH_PROBE_TIMEOUTが優先されます。"
+        title: OpenAI
+      yahoo_finance_settings:
+        title: Yahoo Finance
+        description: Yahoo Financeでは、APIキーなしで株価、為替レート、金融データを無料で取得できます。
+        status_healthy: AAPLの公開チャートを取得できました。認証が必要な株価は、別に確認してください。
+        status_rate_limited: Yahoo Financeへのアクセスが一時的に制限されています。
+        rate_limited_title: Yahoo Financeの利用制限に達しました。
+        rate_limited_message: 操作は必要ありません。Sureは30分間、追加の動作確認を控えます。価格と為替レートの取得は、これとは別に続きます。
+        status_unavailable: AAPLの公開チャートを取得できませんでした。
+        unavailable_title: ほかのリクエストは成功する場合があります。
+        unavailable_message: 影響のある株価や為替レートを個別に確認してください。
+        status_unknown: Yahoo Financeの状態を確認しています。
+      tiingo_settings:
+        title: Tiingo
+        description: Tiingoから取得したAPIトークンを入力してください。無料枠では、1時間に50銘柄まで、30年以上の過去データを取得できます。
+        env_configured_message: 環境変数TIINGO_API_KEYで設定されています。
+        label: APIトークン
+        placeholder: TiingoのAPIトークンを入力
+        show_details: "（詳細を表示）"
+        step_1_html: '<a href="https://www.tiingo.com" target="_blank" rel="noopener noreferrer" class="underline">tiingo.com</a>で無料のアカウントを作成します。'
+        step_2_html: '<a href="https://www.tiingo.com/account/api/token" target="_blank" rel="noopener noreferrer" class="underline">API Token</a>のページを開きます。'
+        step_3: APIトークンをコピーして、下に貼り付けます。
+      eodhd_settings:
+        title: EODHD
+        description: EODHDから取得したAPIトークンを入力してください。LSE、XETRAなど、海外の取引所にあるEUのETFに対応しています。
+        env_configured_message: 環境変数EODHD_API_KEYで設定されています。
+        label: APIトークン
+        placeholder: EODHDのAPIトークンを入力
+        show_details: "（詳細を表示）"
+        step_1_html: '<a href="https://eodhd.com/register" target="_blank" rel="noopener noreferrer" class="underline">eodhd.com</a>で無料のアカウントを作成します。'
+        step_2_html: '<a href="https://eodhd.com/cp/dashboard" target="_blank" rel="noopener noreferrer" class="underline">Dashboard</a>を開いて、APIトークンを確認します。'
+        step_3: APIトークンをコピーして、下に貼り付けます。
+        rate_limit_warning: "EODHDの無料枠は、1日20回のAPI呼び出しと1年分の過去データまでです。有料プランの場合だけ、EODHD_MAX_REQUESTS_PER_DAYにプランの1日の上限を設定してください。過去データの制限も解除されます。"
+      alpha_vantage_settings:
+        title: Alpha Vantage
+        description: Alpha Vantageから取得したAPIキーを入力してください。ロンドン証券取引所、XETRAなどにあるEUのETFに対応しています。
+        env_configured_message: 環境変数ALPHA_VANTAGE_API_KEYで設定されています。
+        label: APIキー
+        placeholder: Alpha VantageのAPIキーを入力
+        show_details: "（詳細を表示）"
+        step_1_html: '<a href="https://www.alphavantage.co/support/#api-key" target="_blank" rel="noopener noreferrer" class="underline">alphavantage.co</a>で無料のAPIキーを取得します。'
+        step_2: APIキーをコピーして、下に貼り付けます。
+        rate_limit_warning: "Alpha Vantageの無料枠は、1日25回のAPI呼び出しまでです。ほかの取得元にないEUのETFを補う使い方に向いています。"
+        no_health_check_note: "利用制限が厳しいため、この取得元では接続の動作確認ができません。"
+      twelve_data_settings:
+        api_calls_used: "今日のAPI呼び出し：%{used} / %{limit}回（%{percentage}）"
+        description: Twelve Dataから取得したAPIキーを入力してください
+        env_configured_message: 環境変数TWELVE_DATA_API_KEYで設定されています。
+        label: APIキー
+        placeholder: APIキーを入力
+        show_details: "（詳細を表示）"
+        step_1_html: '<a href="https://twelvedata.com/register" target="_blank" rel="noopener noreferrer" class="underline">twelvedata.com</a>で、無料のTwelve Data Developerアカウントを作成します。'
+        step_2_html: '<a href="https://twelvedata.com/account/api-keys" target="_blank" rel="noopener noreferrer" class="underline">API Keys</a>のページを開きます。'
+        step_3: 「Secret Key」を表示して、下に貼り付けます。
+        plan: "%{plan}プラン"
+        plan_upgrade_warning_title: 有料プランが必要な銘柄があります
+        plan_upgrade_warning_description: 現在のTwelve Dataのプランでは、次の保有銘柄の価格を取得できません。
+        requires_plan: "%{plan}プランが必要"
+        view_pricing: Twelve Dataの料金を見る
+        title: Twelve Data
+      update:
+        invalid_demo_family: 設定済みのデモ用メールアドレスを持つ家族を選んでください。
+        select_demo_family: 先に、使い捨てのデモ用家族を選んでください。
+        failure: 設定値が正しくありません
+        success: 設定を更新しました
+        invalid_onboarding_state: 新規登録の設定が正しくありません
+        invalid_sync_time: 同期時刻の形式が正しくありません。HH:MM形式（例：02:30）で入力してください。
+        invalid_plaid_refresh_mode: Plaidの入出金の更新方法が正しくありません。
+        invalid_llm_budget: "%{field}には%{minimum}以上の整数を入力してください。"
+        invalid_page_cache_days: "ページのキャッシュを保存する日数には、%{minimum}〜%{maximum}の整数を入力してください。"
+        invalid_page_cache_max_mb: "キャッシュの最大サイズには、%{minimum}〜%{maximum}の整数（MB）を入力してください。"
+        invalid_page_cache_cooldown_minutes: "再作成の間隔（分）には、%{minimum}〜%{maximum}の整数を入力してください。"
+        invalid_anthropic_base_url: AnthropicのベースURLには、http(s)のURLを入力してください。
+        anthropic_model_required_for_base_url: 独自のベースURLを設定する場合は、Anthropicのモデルも指定してください。
+        invalid_jev_endpoint: Jevのエンドポイントには、httpまたはhttpsのURLを入力してください。httpは、自分のネットワーク内のサーバーにだけ使ってください。
+        unsupported_jev_endpoint: Jevのエンドポイントには、末尾が/v1/systemone（TypeSafeまたは同じ方式のサーバー）か/alpha/decisions（OpenRouter経由のJev）のhttp(s)のURLを入力してください。
+        invalid_categorization_rate: "%{field}には0〜1の数値を入力してください。"
+        web_push_key_mismatch: ブラウザ通知の公開鍵と秘密鍵が対になっていません。同じ鍵ペアの両方の鍵を貼り付けてください。
+        web_push_private_key_invalid: ブラウザ通知の秘密鍵が正しくありません。VAPIDの鍵ペアの、URLセーフなBase64の秘密鍵を貼り付けてください。
+        web_push_subject_invalid: "ブラウザ通知の連絡先URIには、mailto:で始まるメールアドレスかhttps://のURLを入力してください。"
+        scheduler_sync_failed: 設定は保存しましたが、同期の予定を更新できませんでした。もう一度お試しいただくか、サーバーのログを確認してください。
+      generate_web_push_keys:
+        success: ブラウザ通知の鍵を生成しました。通知をオンにするには、基本設定を開き、必要に応じてプレビュー機能を有効にしてから、「この端末で有効にする」を選んでください。
+        env_configured: ブラウザ通知の鍵は環境変数で設定されています。ここで生成するには、環境変数を削除してください。
+      disconnect_external_assistant:
+        external_assistant_disconnected: 外部アシスタントとの接続を解除しました
+      clear_cache:
+        cache_cleared: データのキャッシュを消去しました。完了まで少し時間がかかる場合があります。
+      reset_market_data:
+        market_data_reset: 市場データのリセットを受け付けました。レートと価格を取り込み直したあと、すべての口座を同期します。
+        market_data_reset_already_queued: 市場データのリセットは、すでに受付済みか実行中です。
+        market_data_reset_failed: 市場データのリセットを受け付けられませんでした。何も削除されていません。もう一度お試しください。
+      not_authorized: この操作を行う権限がありません
+      ensure_admin:
+        not_authorized: この操作を行う権限がありません
+      ensure_super_admin_for_onboarding:
+        not_authorized: この操作を行う権限がありません
+      sync_auto_sync_scheduler!:
+        scheduler_sync_failed: 設定は保存しましたが、同期の予定を更新できませんでした。もう一度お試しいただくか、サーバーのログを確認してください。
+      sync_settings:
+        auto_sync_label: 自動同期を有効にする
+        auto_sync_description: 有効にすると、毎日指定した時刻にすべての口座を同期します。
+        auto_sync_time_label: 同期時刻（HH:MM）
+        auto_sync_time_description: 自動同期を行う時刻を指定してください。
+        market_data_sync_label: 市場データの毎日の取り込みを有効にする
+        market_data_sync_description: 有効にすると、平日の指定した時刻に証券価格を1日1回取り込みます。
+        market_data_sync_time_label: 市場データの取り込み時刻（HH:MM）
+        market_data_sync_time_description: 証券価格を取り込む時刻を指定してください。主に使う取引所の終了直後などが目安です。
+        page_cache_days_label: ページのキャッシュを保存する日数
+        page_cache_days_description: "レポートは同期のたびに事前に作成し、誰も開かない場合はこの日数だけ保存します。既定値は%{default_days}です。環境変数PAGE_CACHE_DAYSが優先されます。"
+        page_cache_cooldown_minutes_label: キャッシュを再作成する最短の間隔（分）
+        page_cache_cooldown_minutes_description: "元のデータが変わると、以前のページを表示したまま、バックグラウンドで新しいページを作成します。作成は最短でこの間隔ごとに1回です。ページの更新ボタンを押すと、すぐに作り直します。0にすると、変更のたびに作り直します。既定値は%{default_minutes}です。環境変数PAGE_CACHE_COOLDOWN_MINUTESが優先されます。"
+        page_cache_max_mb_label: キャッシュの最大サイズ（MB）
+        page_cache_max_mb_description: "ページのキャッシュ全体で使える容量です。新しいページで上限を超える場合は、最後に開いた時期が古いものから削除します。1ページだけで上限を超える場合は、表示しますが保存しません。現在%{limit}中%{used}を使用しています。既定値は%{default_mb}です。環境変数PAGE_CACHE_MAX_MBが優先されます。"
+        include_pending_label: 未確定の入出金を含める
+        include_pending_description: 有効にすると、未確定の入出金も取り込み、確定したときに自動で照合します。銀行から届く未確定のデータが不正確な場合は、無効にしてください。
+        env_configured_message: 環境変数（SIMPLEFIN_INCLUDE_PENDINGまたはPLAID_INCLUDE_PENDING）が設定されているため、変更できません。ここで設定するには、環境変数を削除してください。
+        plaid_transactions_refresh_mode_label: Plaidの入出金の随時更新
+        plaid_transactions_refresh_mode_description: "リクエストごとに課金されるPlaidの/transactions/refreshを、Sureがいつ呼び出すかを設定します。通常の/transactions/syncは、呼び出しごとの費用なしで常に実行します。"
+        plaid_transactions_refresh_modes:
+          never: 使わない
+          manual: 手動での同期のみ
+          all: 手動と自動の同期
+        plaid_refresh_mode_env_configured_message: 環境変数PLAID_TRANSACTIONS_REFRESH_MODEが設定されているため、変更できません。ここで設定するには、環境変数を削除してください。

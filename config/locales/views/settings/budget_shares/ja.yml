@@ -1,0 +1,6 @@
+---
+ja:
+  settings:
+    budget_shares:
+      update:
+        success: 予算の共有設定を更新しました
