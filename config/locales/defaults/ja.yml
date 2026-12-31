@@ -42,6 +42,8 @@ ja:
       default: "%Y/%m/%d"
       long: "%Y年%m月%d日(%a)"
       short: "%m/%d"
+      month_year: "%Y年%-m月"
+      short_month_year: "%Y年%-m月"
       short_with_year: "%Y年%m月%d日"
     month_names:
     -

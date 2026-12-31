@@ -1,0 +1,9 @@
+---
+ja:
+  tag:
+    dropdowns:
+      show:
+        empty: タグがまだありません
+        manage: タグを管理
+        no_tags: タグが見つかりません
+        search_placeholder: 検索

@@ -1,0 +1,51 @@
+---
+ja:
+  splits:
+    new:
+      title: 入出金を分割
+      description: この入出金を、カテゴリや金額の異なる複数の明細に分けます。
+      submit: 分割する
+      cancel: キャンセル
+      add_row: 明細を追加
+      remove_row: 削除
+      remaining: 残り
+      amounts_must_match: 分割した金額の合計を、元の金額と同じにしてください。
+      name_label: 名前
+      name_placeholder: 明細の名前
+      amount_label: 金額
+      category_label: カテゴリ
+      uncategorized: "（未分類）"
+      merchant_label: 支払先
+      no_merchant: "（元の入出金の支払先）"
+      tags_label: タグ
+      original_name: "名前："
+      original_date: "日付："
+      original_amount: "金額"
+      split_number: "明細 %{number}"
+    create:
+      success: 入出金を分割しました
+      not_splittable: この入出金は分割できません。
+    destroy:
+      success: 分割を解除しました
+    show:
+      title: 分割した明細
+      description: この入出金は、次の明細に分割されています。
+      button_title: 入出金を分割
+      button_description: この入出金を、カテゴリや金額の異なる複数の明細に分けます。
+      button: 分割
+      unsplit_title: 分割を解除
+      unsplit_button: 解除
+      unsplit_confirm: 分割した明細をすべて削除し、元の入出金に戻します。
+    edit:
+      title: 分割を編集
+      description: この入出金の分割した明細を変更します。
+      submit: 分割を更新
+      not_split: この入出金は分割されていません。
+      part_transferred: 分割した明細の一部が振替として紐づいています。分割を編集または解除する前に、その振替を解除してください。
+    update:
+      success: 分割を更新しました
+    child:
+      title: 分割の一部
+      description: この明細は、分割した入出金の一部です。
+      edit_split: 分割を編集
+      unsplit: 分割を解除

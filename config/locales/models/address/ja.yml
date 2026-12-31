@@ -1,0 +1,11 @@
+---
+ja:
+  address:
+    attributes:
+      country: 国
+      line1: 番地
+      line2: 建物名・部屋番号
+      locality: 市区町村
+      postal_code: 郵便番号
+      region: 都道府県
+    format: "%{country} %{postal_code} %{region}%{locality}%{line1} %{line2}"

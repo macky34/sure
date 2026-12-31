@@ -1,0 +1,118 @@
+---
+ja:
+  account_statements:
+    account_tab:
+      coverage_title: 明細のそろい具合
+      coverage_description: アップロードした明細と残高の照合で確認できた、過去の月です。
+      coverage_range: "%{start}〜%{end}"
+      empty: この口座に紐づいた明細はまだありません。
+      open_inbox: 受信箱
+      statements_title: 明細
+      year_label: 対象年
+    balance:
+      unknown: 不明
+    coverage:
+      status:
+        ambiguous: 判定できません
+        covered: あり
+        duplicate: 重複
+        mismatched: 不一致
+        missing: なし
+        not_expected: 対象外
+    create:
+      duplicates:
+        one: 重複する明細を1件スキップしました。
+        other: "重複する明細を%{count}件スキップしました。"
+      invalid_file_type: 上限サイズ以内のPDF、CSV、XLSXの明細をアップロードしてください。
+      no_files: 明細ファイルを1つ以上選んでください。
+      success:
+        one: 明細を1件アップロードしました。
+        other: "明細を%{count}件アップロードしました。"
+    destroy:
+      failure: 明細を削除できませんでした。
+      success: 明細を削除しました。
+    form:
+      account_upload: 明細をアップロード
+      files_hint: PDF、CSV、XLSXに対応しています。1ファイル%{max_size}MBまでです。
+      files_label: 明細ファイル
+      inbox_upload: アップロード
+      period_hint: "PDFに期間が書かれている場合はそこから、書かれていない場合はファイル名の日付（例：2026-04）から、Sureが期間を読み取ります。明細の画面で設定することもできます。"
+    index:
+      account_label: 口座
+      confidence: "一致度%{confidence}"
+      empty_linked: 紐づいた明細はまだありません。
+      empty_unmatched: 明細の受信箱は空です。
+      leave_unmatched: 紐づけない
+      linked_title: 紐づいた明細
+      no_suggestion: 候補なし
+      storage_used: 使用容量
+      title: 明細の保管庫
+      unmatched_title: 未整理の受信箱
+      upload_description: 明細を受信箱にアップロードするか、口座を選んですぐに紐づけてください。
+      upload_title: 明細をアップロード
+    link:
+      no_account: この明細を紐づける口座を選んでください。
+      success: 明細を%{account}に紐づけました。
+    period:
+      unknown: 期間不明
+    reconciliation:
+      checks:
+        closing_balance: 期末残高
+        opening_balance: 期首残高
+        period_movement: 期間中の増減
+        unknown_check: 不明な確認項目
+      matched: 一致
+      mismatched: 不一致
+      unavailable: 未確認
+    reject:
+      success: 明細の候補を却下しました。
+    show:
+      account_label: 口座
+      account_last4_hint: 口座番号の下4桁
+      account_name_hint: 口座名の手がかり
+      closing_balance: 期末残高
+      currency: 通貨
+      delete: 削除
+      difference: 差額
+      download: ダウンロード
+      institution_name_hint: 金融機関の手がかり
+      ledger_amount: Sureの記録
+      linked_to: "%{account}に紐づいています。"
+      linking_title: 口座との紐づけ
+      link_suggestion: 候補に紐づける
+      metadata_title: 明細の情報
+      no_suggestion: 口座の候補はまだありません。
+      opening_balance: 期首残高
+      period_end_on: 期間の終了日
+      period_start_on: 期間の開始日
+      reconciliation_title: 残高の照合
+      reconciliation_unavailable: 明細の期間と、期首残高または期末残高を追加してください。Sureに、その日付の残高履歴があることも確認してください。
+      reject: 却下
+      save: 明細を保存
+      statement_amount: 明細
+      suggested_account: 候補の口座は%{account}です（信頼度%{confidence}）。
+      title: 明細
+      unlink: 紐づけを解除
+      unmatched_account: 未整理の受信箱
+      unknown_value: 不明
+    status:
+      linked: 紐づけ済み
+      rejected: 却下済み
+      unmatched: 未整理
+    table:
+      account: 口座
+      actions: 操作
+      download: ダウンロード
+      edit: 編集
+      file: ファイル
+      link_suggestion: 候補に紐づける
+      period: 期間
+      reconciliation: 残高の照合
+      reject: 候補を却下
+      suggestion: 候補
+      unlink: 紐づけを解除
+      view: 表示
+    unlink:
+      success: 明細を未整理の受信箱に戻しました。
+    update:
+      success: 明細を更新しました。

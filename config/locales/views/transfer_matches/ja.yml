@@ -1,0 +1,24 @@
+---
+ja:
+  transfer_matches:
+    create:
+      success: 振替を作成しました
+    new:
+      header:
+        title: 振替または支払いを紐づける
+        subtitle: 別の口座の対応する入出金を紐づけます。ない場合は新しく作成します。
+      from_account: 出金元の口座
+      from_account_named: "出金元の口座：%{name}"
+      to_account: 入金先の口座
+      to_account_named: "入金先の口座：%{name}"
+      outflow_transaction: 出金
+      inflow_transaction: 入金
+      create_transfer_match: 振替として紐づける
+    matching_fields:
+      select_method: 入出金を紐づける方法を選んでください。
+      match_existing_recommended: 既存の入出金と紐づける（推奨）
+      create_new_transaction: 新しい入出金を作成する
+      matching_method: 紐づけの方法
+      matching_transaction: 対応する入出金
+      target_account: 相手の口座
+      no_matching_transactions: ほかの口座に、紐づけられる入出金が見つかりませんでした。口座を選ぶと、新しい入金を作成します。

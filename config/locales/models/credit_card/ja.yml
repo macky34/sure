@@ -1,0 +1,13 @@
+---
+ja:
+  activerecord:
+    errors:
+      models:
+        credit_card:
+          attributes:
+            after_intro_apr:
+              required_with_expiry: は、優遇金利の終了日がある場合に必要です
+            apr:
+              required_with_intro: は、優遇金利がある場合に必要です
+            intro_apr_expires_on:
+              required_with_rate: は、優遇期間終了後の金利がある場合に必要です

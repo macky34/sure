@@ -1,0 +1,35 @@
+---
+ja:
+  auto_matches:
+    title: 振替の自動検出
+    settings:
+      enable_label: 自動検出を有効にする
+      enable_description: 同期のたびに、口座間の振替と思われる入出金を検出して候補を表示します。下で確認するまで反映されません。
+      admin_only: この設定を変更できるのは管理者だけです。
+    update_settings:
+      settings_updated: 自動検出の設定を更新しました
+    bulk_update:
+      invalid_selection: 確認または却下する候補を1件以上選んでください
+      bulk_confirmed:
+        one: 振替を1件確認しました
+        other: 振替を%{count}件確認しました
+      bulk_rejected:
+        one: 候補を1件却下しました
+        other: 候補を%{count}件却下しました
+    empty:
+      title: 確認待ちの候補はありません
+      description: 同期で自分の口座間の振替と思われる入出金が見つかると、ここに表示されます。
+    table:
+      from: 出金元
+      to: 入金先
+      date: 日付
+      days_apart:
+        one: 1日差
+        other: "%{count}日差"
+      actions: 操作
+      separator: "·"
+    bulk_actions:
+      selected_label: 件を選択中
+      confirm_selected: 選択した候補を確認
+      reject_selected: 選択した候補を却下
+      select_all: すべて選択

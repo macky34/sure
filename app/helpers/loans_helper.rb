@@ -33,6 +33,11 @@ module LoansHelper
     options << [ loan.rate_type.titleize, loan.rate_type ]
   end
 
+  # The form's own label for the loan's rate type, or nil when it has none.
+  def loan_rate_type_label(loan)
+    loan_rate_type_options(loan).find { |_, value| value == loan.rate_type }&.first if loan.rate_type.present?
+  end
+
   # Built from the model constant rather than listed here, so a convention the
   # engine gains cannot be offered without a label. `raise: true` is what makes
   # that true: `config.i18n.raise_on_missing_translations` is not enabled in

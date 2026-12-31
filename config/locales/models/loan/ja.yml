@@ -1,0 +1,9 @@
+---
+ja:
+  activerecord:
+    errors:
+      models:
+        loan:
+          invalid_rate_change: 金利の変更には、適用開始日と金利の両方を入力してください。
+          invalid_rate_schedule_snapshot: 金利の変更を保存済みの予定と比べられませんでした。ローンを読み込み直してから、もう一度変更してください。
+          rate_change_before_origination: 金利の変更日は、借入日以降にしてください。
