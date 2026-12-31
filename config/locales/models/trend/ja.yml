@@ -1,0 +1,13 @@
+---
+ja:
+  activemodel:
+    errors:
+      models:
+        trend:
+          attributes:
+            current:
+              must_be_of_the_same_type_as_previous: は前回の値と同じ種類にしてください
+              must_be_of_type_money_numeric_or_nil: は金額、数値、または空にしてください
+            previous:
+              must_be_of_the_same_type_as_current: は現在の値と同じ種類にしてください
+              must_be_of_type_money_numeric_or_nil: は金額、数値、または空にしてください

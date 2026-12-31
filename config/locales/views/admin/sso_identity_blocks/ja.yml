@@ -1,0 +1,6 @@
+---
+ja:
+  admin:
+    sso_identity_blocks:
+      destroy:
+        success: "このSSO IDで、もう一度ログインやアカウントの作成ができるようになりました。"

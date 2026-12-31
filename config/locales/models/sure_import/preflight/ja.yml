@@ -1,0 +1,9 @@
+---
+ja:
+  sure_import:
+    preflight:
+      missing_reference: "%{line}行目の%{type}が参照している%{field} %{value}が見つかりません。"
+      skipped_missing_reference: "%{line}行目の%{type}が参照している%{field} %{value}が見つかりません。この行は取り込まれません。"
+      skipped_missing_merchant_reference: "%{line}行目の%{type}が参照している支払先（%{value}）が、このファイルに含まれていません。連携サービスの支払先が書き出しに追加される前のファイルで起こることがあります。支払先なしで取り込みます。"
+      skipped_unnamed_recurring: "%{line}行目の%{type}には名前がなく、参照している支払先（%{value}）もこのファイルに含まれていません。この行は取り込まれません。"
+      provider_merchant_diff: "%{line}行目の支払先（ProviderMerchant）%{name}はすでにあり、%{fields}が異なります。既存の支払先を残します。"

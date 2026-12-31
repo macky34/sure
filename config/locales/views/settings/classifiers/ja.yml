@@ -1,0 +1,158 @@
+---
+ja:
+  settings:
+    classifiers:
+      account:
+        account_field: 口座を1つの手がかりとして含める
+        account_field_hint: "入出金がどの口座のものかを判断材料にします。口座だけで決まることはなく、既知の単語または支払先が必要です。"
+      amount:
+        amount_by_direction: 入金か出金かを含める
+        amount_by_direction_hint: カテゴリごとにお金の向きを学習し、同じ店での購入と返金を区別します。
+        amount_field: 金額を含める
+        amount_field_hint: 同じ通貨での各カテゴリの普段の金額と、対数で比べます。
+      category_training:
+        apply: 適用
+        categories: カテゴリ
+        categories_all: すべてのカテゴリ
+        categories_hint: チェックを外したカテゴリとそのサブカテゴリは学習に使わず、ベイズ分類器が選ぶこともありません。
+        categories_some: "%{total}件中%{count}件のカテゴリ"
+        exclude_transfers: 振替を除く
+        exclude_transfers_hint: 自分の口座間の振替と支払いです。
+        search_categories: カテゴリを検索
+        skip_self_labels: ベイズ分類器自身の推測は、確認されるかこの日数が過ぎるまで学習しない
+        skip_self_labels_hint: 自分で変更またはロックしたものを確認済みとみなします。誤った推測を学習して強めてしまうのを防ぎ、この日数だけ変更されなかったものは正しいとみなします。
+      add_rule:
+        success: ルール「%{name}」を一番上に追加しました。
+      classifier:
+        apply: 適用
+        lock_results: 分類器が設定したカテゴリをロックする
+        lock_results_hint: ルールの「適用」を押さない限り、ルールがベイズ分類器の結果を変更しなくなります。AIは、ロックの有無にかかわらずベイズ分類器の結果を変更しません。
+        rule: 分類器でカテゴリを付ける
+        rule_hint: カテゴリ分類器のルールです。ルール画面のオン・オフと連動します。同期のたびに、カテゴリのない入出金をルールの順番に従って分類し、確信が持てないものは自動分類のルールに任せます。
+        threshold: しきい値
+        threshold_hint: ベイズ分類器がカテゴリを付ける最低スコア（0.05〜0.99）です。低くすると多く分類しますが、間違いも増えます。
+        min_category_examples: カテゴリごとの最少件数
+        min_category_examples_hint: この件数以上の入出金があるカテゴリだけを選びます（1〜100）。件数がごく少ないカテゴリがあると、見慣れない入出金に高いスコアが付いてしまうことがあります。
+      clear_locks:
+        success: ベイズ分類器のロックを解除しています。少し時間がかかる場合があります。
+      evaluation:
+        apply_best: この設定を適用
+        best: 見つかった最良の設定
+        best_changes: "見つかった最良の設定（現在の設定との違い）:"
+        best_no_changes: 現在の設定より良い結果はありませんでした。
+        buttons_hint: "「現在の設定をテスト」は、今の設定を採点します。「最良の設定を探す」は、表示している月より前の%{tuning}か月で設定を探すため、見つかった設定は探索に使っていない月で採点されます。評価にはROC-AUC（しきい値によらず、各カテゴリの入出金をほかより上位に並べられるか）を使い、全体で改善し、かつ%{tuning}か月のうち1か月を除くすべての月で改善した変更だけを採用します。最初に入力（支払先、金額、口座のすべての組み合わせ、次に支払先と口座を分けた採点、次に支払先の名前とメモの単語）を選び、続いてほかの設定を1つずつ、最後に採点方法を試します。「初期設定に戻す」を押すと、選んだカテゴリはそのままで、ほかを初期設定に切り替えてテストします。"
+        categories_heading: カテゴリ分類器
+        change: "%{setting}: %{value}"
+        confusion: "%{actual} → %{predicted}"
+        confusions: "多い間違い: %{column}（しきい値%{threshold}）"
+        current: 現在の設定
+        defaults: 初期設定
+        description: 直近%{months}か月の入出金を新しい入出金とみなして採点します。各月はそれより前の履歴だけで学習し、自分で付けたカテゴリと比べます。テストで入出金のカテゴリが変わることはなく、分類器の設定も、適用するか初期設定に戻すまで変わりません。
+        find_best: 最良の設定を探す
+        matcher_confusions: "支払先の多い間違い: %{column}（類似度%{similarity}）"
+        matcher_description: "同じ%{months}か月で、支払先の補完機能がどのくらい正しく補完できるかを調べます。支払先のある入出金%{count}件について、支払先を隠し、その月より前の履歴と照合して、実際の支払先と一致すれば正解です。除外の基準と支払先の件数のすべての組み合わせを採点し、間違いの重みを考えて最も良かったものを「見つかった最良の設定」とします。「適用」ではこの設定を使います。テストで支払先が補完されることはありません。"
+        merchants_heading: 支払先の補完
+        no_confusions: このしきい値での間違いはありません。
+        no_matcher_confusions: この類似度での支払先の間違いはありません。
+        no_uncategorized: このしきい値では、カテゴリの付かないものはありません。
+        no_unfilled: この類似度では、支払先が空のまま残るものはありません。
+        none: まだテストしていません。
+        "off": "オフ"
+        "on": "オン"
+        ran_at: "%{time}前に、入出金%{count}件（%{months}）で採点しました。"
+        reset: 初期設定に戻す
+        reset_confirm: 分類器のすべての設定を初期設定に戻して、テストしますか？
+        right_wrong: 各欄は「正解／間違い」の件数です。
+        run: 現在の設定をテスト
+        running: テストしています。終わるとこの欄が更新されます。
+        short_history: カテゴリ分類器を調整するための履歴がまだ足りません。カテゴリの付いた入出金が約%{months}か月分必要なため、今は「適用」を押しても分類器の設定は変わりません。
+        similarity: 類似度
+        stale: このテストの後に設定が変更されています。
+        threshold: しきい値
+        trying: "%{changes}を試しています…"
+        uncategorized: "カテゴリが付かなかった主なもの: %{column}（しきい値%{threshold}）"
+        unfilled: "補完されなかった主なもの: %{column}（類似度%{similarity}）"
+        weight: 間違い1件の重み
+        weight_hint: "「適用」で設定する値（太字の欄）の選び方です。正解の数から、間違い1件につきこの数を引いた値が最大になるものを選びます。カテゴリでは見つかった最良の設定のしきい値、支払先の補完では除外の基準、類似度、支払先の件数が決まります。"
+        weight_option:
+          one: 正解%{count}件分
+          other: "正解%{count}件分"
+      matcher:
+        lock_similar_merchants: 補完した支払先をロックする
+        lock_similar_merchants_hint: ルールの「適用」を押さない限り、ルール、AI、同期が支払先を変更しなくなります。補完機能が付けたロックは、確認済みとは数えません（「支払先の補完の調整」を参照）。
+        rule: よく似た入出金から支払先を補完する
+        rule_hint: "支払先を補完するルールです。ルール画面のオン・オフと連動します。支払先のない入出金に、「NETFLIX.COM 8812」と「Netflix com」のようによく似た入出金がすべて同じ支払先を持つ場合、その支払先を設定します。ルールの順番に従い、振替は対象外です。"
+        similar_threshold: 類似度
+        similar_threshold_hint: 数字と参照コードを除いた説明文の、最低限の類似度（0.5〜0.99）です。低くすると多く補完しますが、間違いも増えます。自動調整の「適用」でも設定されます。
+      matcher_tuning:
+        similar_common_share: 除外の基準
+        similar_common_share_hint: コピー元の入出金のうち、この割合（0.01〜1）を超え、かつ50件以上に含まれる単語や3文字の並びは、「カード」や「支払い」のようにありふれていて区別に使えないため無視します。高くすると、より多くの単語を使います。自動調整の「適用」でも設定されます。
+        similar_min_neighbours: 支払先が一致する件数
+        similar_min_neighbours_hint: よく似た入出金のうち、同じ支払先が何件必要かを設定します。別の支払先が1件でもあれば補完しません。1にすると1件の入出金からコピーするため、間違いもそのままコピーされます。
+        similar_min_neighbours_option:
+          one: 支払先%{count}件
+          other: "支払先%{count}件"
+        similar_skip_self: 補完機能自身が設定した支払先は、確認されるかこの日数が過ぎるまでコピー元にしない
+        similar_skip_self_hint: 自分で変更またはロックしたものを確認済みとみなします。誤ったコピーが広がるのを防ぎ、この日数だけ変更されなかったものは正しいとみなします。
+      merchant:
+        merchant_field: 支払先が設定されている場合、1つの手がかりとして含める
+        merchant_field_hint: 支払先そのもので数えるため、名前を変えても履歴は引き継がれます。
+        merchant_name_words: 支払先の名前を単語として含める
+        merchant_name_words_hint: 元の分類器と同じく、説明文のように読み取るため、似た名前どうしで判断材料を共有します。下の手がかりと内容が一部重なります。
+      run:
+        success: カテゴリのない入出金をベイズ分類器で分類しています。少し時間がかかる場合があります。
+      scoring:
+        complement: 補集合ナイーブベイズを使う
+        complement_hint: ほかのカテゴリにどれだけ当てはまらないかで採点するため、カテゴリごとの件数に大きな差があっても安定します。オフにすると、元の多項ナイーブベイズを使います。
+        prior: 各カテゴリの使用頻度を含める
+        prior_hint: よく使うカテゴリを選びやすくします。オフにすると、元の分類器と同じく、すべてのカテゴリを同じ条件で扱います。
+        separate_fields: 支払先と口座を単語とは別に採点する
+        separate_fields_hint: それぞれを別の分布で扱い、長い説明文に影響が埋もれないようにします。支払先または口座を含める設定が必要です。金額は常に別に採点します。
+        smoothing: 平滑化
+        smoothing_hint: 初めて見る単語だけでカテゴリが除外されないよう、すべての件数に足す値（0.001〜10）です。元の分類器は1です。低くすると、過去の実績をより重視します。
+      show:
+        add_rule_body: ルール「%{name}」がないため、オンにできません。ルールの一番上に追加しますか？
+        add_rule_cancel: "いいえ"
+        add_rule_confirm: ルールを追加
+        add_rule_title: ルール「%{name}」を追加しますか？
+        account: 口座の調整
+        amount: 金額の調整
+        auto_tune: 自動調整
+        category_training: カテゴリ分類器の調整
+        clear_locks: ベイズ分類器のロックを解除
+        clear_locks_confirm_body: ベイズ分類器がロックしたカテゴリと、補完機能がロックした支払先のうち、設定時から変わっていないもののロックを解除し、ルールとAIが変更できるようにします。カテゴリと支払先はそのまま残ります。
+        clear_locks_confirm_button: ロックを解除
+        clear_locks_confirm_title: ベイズ分類器のロックを解除しますか？
+        description: ベイズ方式のカテゴリ分類器は、カテゴリの付いた入出金から学習し、AIサービスより先に新しい入出金を分類します。設定の変更は次回の分類から反映され、分類済みの入出金のカテゴリは変わりません。
+        matcher: 支払先の補完
+        matcher_description: よく似た入出金をもとに、空の支払先を補完します。同期のたびに実行されるルールと、「実行」を押したときに動き、保存されている支払先を変更します。
+        matcher_tuning: 支払先の補完の調整
+        merchant: 支払先の調整
+        run: 実行
+        scoring: 採点方法
+        title: 分類器
+        training: 学習
+        words: 入出金の調整
+      training:
+        max_training_transactions: 学習に使う入出金の件数
+        max_training_transactions_hint: "新しい順に何件使うか（100〜20,000）を設定します。分類器はカテゴリの付いた入出金から学習し、支払先の補完は支払先のある入出金をコピー元にします。"
+      words:
+        bigrams: 連続する2語を含める
+        bigrams_hint: "「card payment」のように、隣り合う単語を組み合わせても数えます。"
+        binary: 繰り返しの単語を除く
+        binary_hint: 1件の入出金につき、同じ単語は1回だけ数えます。
+        drop_codes: 参照コードを除く
+        drop_codes_hint: 2k4l19のように、文字と2桁以上の数字が混ざった単語です。
+        drop_numbers: 数字を除く
+        drop_numbers_hint: 説明文に含まれる店舗番号、日付、金額です。
+        include_notes: メモを含める
+        include_notes_hint: 名前に加えて、メモも読み取ります。
+        keep_single_chars: 1文字の単語を含める
+        keep_single_chars_hint: "mcdonald'sの「s」のように、分割後に残る1文字の英字や数字です。"
+        spread_filter: どのカテゴリでも同じように使われる単語を除く
+        spread_filter_hint: カテゴリの判断に役立たない単語です。数値は、あるカテゴリでの使用が均等な割合をどれだけ上回れば残すかを表します。
+        word_split: 単語とみなす文字
+        word_split_ascii: a〜z と 0〜9
+        word_split_hint: "それ以外の文字で単語を区切ります。「a〜z と 0〜9」では日本語の文字は使われないため、日本語の明細では「すべての言語の文字と数字」を選んでください。「途中の記号」も含めると、mcdonald's、s/o、m&sのように1つの記号でつながった文字も1語になります（*netflixのような先頭や末尾の記号は除きます）。"
+        word_split_symbols: 文字、数字、途中の記号
+        word_split_unicode: すべての言語の文字と数字

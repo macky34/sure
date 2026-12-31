@@ -447,6 +447,12 @@ export default class extends Controller {
   }
 
   _drawXAxisLabels() {
+    // d3.timeFormat prints English month names in every language.
+    const tickDate = new Intl.DateTimeFormat(
+      document.documentElement.lang || undefined,
+      { year: "numeric", month: "short", day: "numeric" },
+    );
+
     // Add ticks
     this._d3Group
       .append("g")
@@ -456,7 +462,7 @@ export default class extends Controller {
           .axisBottom(this._d3XScale)
           .tickValues(this._d3XScale.domain())
           .tickSize(0)
-          .tickFormat(d3.timeFormat("%b %d, %Y")),
+          .tickFormat((date) => tickDate.format(date)),
       )
       .select(".domain")
       .remove();

@@ -1,0 +1,25 @@
+---
+ja:
+  impersonation_sessions:
+    approve:
+      success: リクエストを承認しました
+    complete:
+      success: 代理操作を終了しました
+    create:
+      success: ユーザーにリクエストを送りました。承認を待っています。
+    join:
+      success: 代理操作を始めました
+    leave:
+      success: 代理操作から抜けました
+    reject:
+      success: リクエストを拒否しました
+    super_admin_bar:
+      super_admin: 全体管理者
+      jobs: ジョブ
+      impersonating: 代理操作中
+      leave: 抜ける
+      terminate: 終了
+      join_a_session: 代理操作に参加
+      join: 参加
+      uuid_placeholder: UUID
+      request_impersonation: 代理操作をリクエスト

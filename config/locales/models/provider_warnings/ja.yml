@@ -1,0 +1,28 @@
+---
+ja:
+  provider_warnings:
+    limited_investment_data: "この連携サービスから取得できる投資データは限られています。取引の種類（購入、売却、配当）を取得できないため、予算の正確さに影響することがあります。投資の入出金を除外または分類するルールの作成をご検討ください。"
+    enable_banking_history_truncated:
+      one: "Enable Banking: 口座%{count}件の入出金の履歴をすべて取得できなかったため、古い入出金が抜けている可能性があります"
+      other: "Enable Banking: 口座%{count}件の入出金の履歴をすべて取得できなかったため、古い入出金が抜けている可能性があります"
+    truelayer_accounts_failed:
+      one: "TrueLayer: 口座%{count}件を更新できませんでした"
+      other: "TrueLayer: 口座%{count}件を更新できませんでした"
+    truelayer_transactions_failed:
+      one: "TrueLayer: 口座%{count}件の入出金を取得できませんでした"
+      other: "TrueLayer: 口座%{count}件の入出金を取得できませんでした"
+    truelayer_balances_failed:
+      one: "TrueLayer: 口座%{count}件の残高を取得できませんでした"
+      other: "TrueLayer: 口座%{count}件の残高を取得できませんでした"
+    truelayer_processing_failed:
+      one: "TrueLayer: 口座%{count}件を処理できませんでした"
+      other: "TrueLayer: 口座%{count}件を処理できませんでした"
+    truelayer_entries_failed:
+      one: "TrueLayer: 入出金%{count}件を取り込めませんでした"
+      other: "TrueLayer: 入出金%{count}件を取り込めませんでした"
+    truelayer_scheduling_failed:
+      one: "TrueLayer: 口座%{count}件の残高の更新を予約できませんでした"
+      other: "TrueLayer: 口座%{count}件の残高の更新を予約できませんでした"
+    coinstats_wallet_refresh_failed: "CoinStatsからウォレットの残高を更新できませんでした。既存の残高を残しています。"
+    coinstats_defi_refresh_failed_all: "DeFiの内容をすべて更新できませんでした。一部が古い可能性があります。"
+    coinstats_defi_refresh_failed: "%{wallet}のDeFiの内容をすべて更新できませんでした。一部が古い可能性があります。"

@@ -1,0 +1,43 @@
+---
+ja:
+  oidc_accounts:
+    link:
+      no_pending_oidc: 処理中のOIDC認証が見つかりません
+      title_link: OIDCアカウントを連携
+      title_create: アカウントを作成
+      verify_heading: 本人確認
+      verify_description_html: "%{provider}のアカウント%{email_suffix}を連携するため、パスワードを入力して本人確認をしてください。"
+      email_suffix_html: "（<strong>%{email}</strong>）"
+      email_label: メールアドレス
+      email_placeholder: メールアドレスを入力
+      password_label: パスワード
+      password_placeholder: パスワードを入力
+      verify_hint: 外部アカウントを自分だけが連携できるようにするための確認です。
+      submit_link: アカウントを連携
+      create_heading: 新しいアカウントを作成
+      create_description_html: "メールアドレス <strong>%{email}</strong> のアカウントが見つかりません。下のボタンを押すと、%{provider}のIDで新しいアカウントを作成します。"
+      info_email: "メールアドレス:"
+      info_name: "名前:"
+      submit_create: アカウントを作成
+      submit_accept_invitation: 招待を承諾
+      account_creation_disabled: シングルサインオンでの新しいアカウントの作成は無効になっています。管理者にアカウントの作成を依頼してください。
+      cancel: キャンセル
+    create_link:
+      no_pending_oidc: 処理中のOIDC認証が見つかりません
+    new_user:
+      no_pending_oidc: 処理中のOIDC認証が見つかりません
+      title: アカウント情報の確認
+      heading: アカウントを作成
+      description: 内容を確認して、%{provider}のIDでのアカウント作成を完了してください。
+      email_label: メールアドレス（SSOプロバイダーから取得）
+      first_name_label: 名
+      first_name_placeholder: 名を入力
+      last_name_label: 姓
+      last_name_placeholder: 姓を入力
+      submit: アカウントを作成
+      cancel: キャンセル
+    create_user:
+      no_pending_oidc: 処理中のOIDC認証が見つかりません
+      account_creation_disabled: SSOでのアカウント作成は無効になっています。管理者にお問い合わせください。
+      account_created: "ようこそ！アカウントを作成しました。"
+      duplicate_account: 同じ情報のアカウントまたはログインIDがすでにあります

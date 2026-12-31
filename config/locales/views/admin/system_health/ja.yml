@@ -1,0 +1,440 @@
+---
+ja:
+  admin:
+    system_health:
+      hosted_usage:
+        loading: "利用状況を読み込んでいます…"
+        title: "ホスティングの利用状況"
+        snapshot: "%{time}時点のデータベースの内容（読み取り専用）"
+        summary:
+          trial_households_count: "試用中の世帯（直近30日）"
+          trial_members_count: "現在試用中のメンバー"
+          trials_expiring_soon_count: "7日以内に試用が終わる世帯"
+          cleanup_eligible_count: "整理の対象になる世帯"
+          active_supporter_households_count: "有効な支援者の世帯（このデータベースの記録）"
+          supporter_subscription_count: "Stripeに紐づく契約の記録"
+        summary_help: "試用の合計は、直近30日に記録された契約が対象です。試用の終了間近、整理の対象、支援者の合計は、表の件数制限とは関係なく、現在該当するすべての記録を数えています。"
+        limitations_title: "この数字から分かること"
+        limitations: "現在のデータベースには、試用、支払い、ログインの完全な履歴は残っていません。契約の作成日は取り込みによる場合があります。メンバーのアカウント数は、実際の人数とは限りません。この画面で世帯や契約のデータが変わることはありません。共有デモを初期化すると古い世帯とログイン情報が消えるため、訪問者の履歴は復元できません。"
+        trials:
+          title: "最近の試用世帯"
+          description: "%{date}以降に記録され、試用終了日が残っている契約です。有料に切り替わったものも含みます。最大%{limit}世帯を表示します。"
+          sessions_help: "ログイン数は、有効なユーザーの残っているログイン記録の数です。現在の利用者数や訪問数ではありません。ログアウトすると記録は消えます。最新の作成日時は、最後に利用した日時ではありません。"
+          empty: "この期間に記録された試用世帯はありません"
+        cleanup:
+          title: "整理の対象"
+          description: "既存の整理条件に当てはまる世帯です。停止中または試用中の契約が終了して14日を超えた世帯か、契約がなく作成から45日＋14日を超えた世帯が対象です。最大%{limit}世帯を表示します。"
+          eligibility_help: "最近ログインしていても対象になります。対象であっても、削除されるとは限りません。90日は保管データの保存期間で、試用の整理の基準ではありません。"
+          disabled: "試用の定期的な整理は、マネージドモード以外では無効です。ここには条件に当てはまる世帯だけを表示しています。"
+          empty: "整理の条件に当てはまる世帯はありません"
+          reasons:
+            expired_trial_grace_elapsed: "試用が終了し、14日の猶予期間も過ぎています"
+            no_subscription_grace_elapsed: "契約がなく、45日＋14日が過ぎています"
+        supporters:
+          title: "支援者の状態（このデータベースの記録）"
+          description: "Stripe形式の顧客IDと契約IDを持つ、現在の契約の記録です。デモ用の契約は除いています。状態は、入金や初回の支払日を保証するものではありません。Stripeへの問い合わせは行いません。"
+          empty: "Stripeに紐づく契約の記録はありません"
+        columns:
+          household: "世帯ID"
+          recorded_at: "契約の記録日"
+          trial_ends_at: "試用終了日"
+          status: "現在の状態"
+          members: "メンバー数"
+          retained_sessions: "残っているログイン記録"
+          recent_sessions: "直近30日に作成されたログイン記録"
+          latest_session: "最新のログイン記録"
+          cleanup_eligible: "整理の対象"
+          cleanup_reason: "理由"
+          subscription_rows: "契約の記録数"
+        statuses:
+          unknown: "不明"
+          incomplete: "未完了"
+          incomplete_expired: "未完了のまま期限切れ"
+          trialing: "試用中"
+          active: "有効"
+          past_due: "支払い遅延"
+          canceled: "解約済み"
+          unpaid: "未払い"
+          paused: "停止中"
+          no_subscription: "契約なし"
+        not_recorded: "記録なし"
+        eligible: "対象"
+        not_eligible: "対象外"
+        synthetic_demo: "デモ用"
+      push_notifications:
+        send_test: "テスト通知を送信"
+        queueing: "送信を準備しています…"
+        title: "プッシュ通知"
+        requested_at: "最後のテスト: %{time}"
+        result_help: "APNsが受け付けても、端末に届いたとは限りません。画面を更新するとワーカーの結果が表示されます。結果は24時間保存されます。"
+        results_label: "テスト結果"
+        device: "端末%{number}"
+        pending: "処理待ち"
+        refresh: "結果を更新"
+        columns:
+          device: "端末"
+          environment: "APNsの環境"
+          status: "結果"
+          checked_at: "最終更新"
+        environments:
+          sandbox: "サンドボックス"
+          production: "本番"
+        messages:
+          enqueue_failed: "テストを登録できませんでした。Sidekiqを確認してから、下の結果を更新してください。"
+          ready: "自分のアカウントに登録された、通知が有効なiOS端末にテスト通知を送ります。"
+          queued: "テスト通知を登録しました。下の結果を更新して状態を確認してください。"
+          hosted_only: "プッシュ通知はホスティング版でのみ利用できます。"
+          ineligible: "テスト通知を送れるのは、有効な全体管理者だけです。"
+          no_devices: "テストを送るには、このアカウントのSureのiOSアプリでプッシュ通知を有効にしてください。"
+          disabled: "プッシュ通知は運営者によって無効になっています。"
+          not_configured: "APNsの認証情報が設定されていません。"
+          cooldown: "次のテストを送るまで30秒お待ちください。"
+          storage_unavailable: "テストの記録を保存できませんでした。共有キャッシュの設定を確認してください。"
+        statuses:
+          queued: "待機中"
+          accepted: "APNsが受け付けました"
+          skipped: "対象外になったため送信しませんでした"
+          rejected: "APNsに拒否されました。プッシュ通知のデバッグログを確認してください"
+          unregistered: "端末の登録が無効になっています"
+          retrying: "一時的なエラーのため再試行しています"
+          failed: "失敗しました。プッシュ通知のデバッグログを確認してください"
+          enqueue_failed: "登録できませんでした。Sidekiqを確認してください"
+          expired: "結果が出ないまま期限が切れました"
+      push_notification:
+        title: "Sureのテスト通知"
+        body: "Sureアカウントのプッシュ通知のテストです。"
+      run_ai_checks:
+        queued: "AIの確認を登録しました。ワーカーが実行し、終わると下に結果が表示されます。通常は1分以内に終わります。"
+      optional_services:
+        title: 任意のサービス
+        description: "運用者が必要に応じて使う外部サービスです。未設定でも問題ありません。ここでは設定の有無だけを確認し、接続テスト、テスト送信、利用状況の収集への同意の変更は行いません。各サービスを開くと設定方法が表示されます。"
+        missing_settings: "不足している設定: %{settings}"
+        statuses:
+          configured: 設定済み
+          not_configured: 未設定
+          incomplete: 設定が不足
+          disabled: このプロセスでは無効
+          not_checked: 未確認
+        notes:
+          environment_disabled: "読み込まれた連携は、このRails環境では無効です。"
+          explicitly_disabled: "SKYLIGHT_ENABLEDによって計測が無効になっています。"
+          self_hosted_checkout_disabled: "セルフホスト版では、契約の購入画面と請求の管理画面は無効です。StripeのWebhookは設定できます。購入用の価格IDはここでは不要です。"
+          browser_analytics_disabled: "この環境では、ブラウザでの利用状況の収集は無効です。別に設定されたサーバー側の収集は無効になりません。"
+          shared_feedback_configured: "セルフホスト版のフィードバックには、専用のプロジェクトが組み込まれており、設定によって有効になっています。運用者のPOSTHOG_KEYは不要です。ブラウザでの拒否設定やSDKの動作は確認していません。"
+          shared_feedback_disabled: "セルフホスト版のフィードバック用プロジェクトは、フィードバックまたは環境の設定によって無効になっています。運用者自身の利用状況の収集は無効になりません。"
+          production_only: "現在の設定では、この連携は本番環境でのみ使われます。"
+        services:
+          langfuse:
+            title: Langfuse
+            description: "AIの処理の記録と評価の報告に使う、任意のサービスです。この確認では、記録や評価のリクエストは送信しません。"
+            guidance: "LANGFUSE_PUBLIC_KEYとLANGFUSE_SECRET_KEYを両方設定してください。LANGFUSE_HOSTは任意です。変更後は関係するサービスを再起動してください。"
+          sentry:
+            title: Sentry
+            description: "エラーと性能の報告に使う、任意のサービスです。現在の設定では、本番環境でのみ報告します。"
+            guidance: "SENTRY_DSNを設定し、関係するサービスを再起動してください。読み込まれたSDKの設定だけを確認し、エラーの記録やイベントの送信は行いません。"
+          skylight:
+            title: Skylight
+            description: "アプリの性能計測に使う、任意のサービスです。設定があっても、エージェントが動作または報告しているとは限りません。"
+            guidance: "SKYLIGHT_AUTHENTICATIONを設定し、使用するRails環境でSkylightが読み込まれるようにしてください。SKYLIGHT_ENABLED=falseで計測を無効にできますが、この設定だけではgemは読み込まれません。変更後は再起動してください。"
+          stripe:
+            title: Stripe
+            description: "契約の請求と支払いのWebhookに使う、任意のサービスです。この確認では、Stripeへの接続、認証情報の検証、支払いのリクエストは行いません。"
+            guidance: "STRIPE_SECRET_KEYとSTRIPE_WEBHOOK_SECRETを両方設定してください。マネージド版の購入画面には、STRIPE_MONTHLY_PRICE_IDとSTRIPE_ANNUAL_PRICE_IDも必要です。"
+          posthog:
+            title: PostHog
+            description: "運用者自身が使う、任意の利用状況の収集サービスです。起動時に読み込まれた設定を使います。設定済みでも、ユーザーが収集に同意したとは限りません。"
+            guidance: "POSTHOG_KEYと空でないPOSTHOG_HOSTを設定してください。ホストを設定しない場合は既定値を使います。ブラウザでの収集には、本番環境、または開発環境でのPOSTHOG_DEVELOPMENT_ENABLEDが必要です。POSTHOG_FEEDBACK_ENABLEDはセルフホスト版のフィードバックを制御するもので、運用者の収集には影響しません。"
+          logtail:
+            title: Logtail
+            description: "本番環境のログを転送する、任意のサービスです。未設定の場合、ログは標準出力に出力されます。"
+            guidance: "LOGTAIL_API_KEYとLOGTAIL_INGESTING_HOSTを両方設定し、関係するサービスを再起動してください。この確認では、テスト用のログは出力しません。"
+      configuration:
+        description: "このWebプロセスから見える設定です。メールの送信、外部サービスへの接続、ファイルのアップロードやダウンロードは行いません。「設定済み」は設定があることを示し、メールの配信、サービスへの接続、保存先へのアクセスを確認したという意味ではありません。"
+        statuses:
+          configured: 設定済み
+          not_configured: 未設定
+          incomplete: 設定が不足
+          disabled: 無効
+          not_checked: 未確認
+        settings_needed: 確認が必要な設定
+        unknown_provider: 認識できない取得元が選ばれています
+        provider_statuses:
+          configured: 設定済み
+          not_configured: APIキーがありません
+          invalid: 選択が正しくありません
+        configure_providers: セルフホストの設定を開く
+        storage_backend: "選択中の保存先: %{backend}"
+        storage_backends:
+          local: ローカルディスク
+          test: テスト用ディスク
+          amazon: Amazon S3
+          cloudflare: Cloudflare R2
+          generic_s3: S3互換ストレージ
+          google: Google Cloud Storage
+          other: 独自または認識できない保存先
+        checks:
+          smtp:
+            title: メール（SMTP）
+            statuses:
+              configured: "SMTPの設定があります。"
+              not_configured: "SMTPが設定されていません。パスワードの再設定、招待などのメールをSMTPで送信できません。"
+              incomplete: "メールの設定が一部不足しています。メールの送信や、メール内のリンクが正しく動かない可能性があります。"
+              disabled: "現在の設定では、メールの送信が無効になっています。"
+              not_checked: "このプロセスは、開発用のプレビューなどSMTP以外の方法を使っています。SMTPでの配信は確認していません。"
+            guidance: "SMTPは管理画面から設定できません。Webとワーカーの両方のサービスにメール用の環境変数を設定し、両方を再起動してください。認証の不要な中継サーバーを使う場合は、SMTP_USERNAMEとSMTP_PASSWORDを両方省略できます。"
+            issues:
+              address: SMTP_ADDRESS
+              port: SMTP_PORT（1〜65535の数値）
+              sender: EMAIL_SENDER（既定の sender@sure.local から変更してください）
+              app_domain: APP_DOMAIN（メール内のリンクに使用）
+              authentication: SMTP_USERNAMEとSMTP_PASSWORD（両方設定するか、両方省略してください）
+          securities:
+            title: 株価などの市場価格
+            statuses:
+              configured: "有効な価格の取得元は、すべて設定されています。"
+              not_configured: "有効な価格の取得元にAPIキーがありません。銘柄の自動検索と価格の取得を利用できません。"
+              incomplete: "有効な価格の取得元のうち、設定が不足しているか、選択が正しくないものがあります。その取得元を使う銘柄の価格が更新されない可能性があります。"
+              disabled: "有効な価格の取得元がありません。銘柄の自動検索と価格の取得を利用できません。"
+            guidance: "セルフホストの設定で取得元を選び、必要なAPIキーを入力するか、環境変数で設定してください。環境変数の設定が優先されます。公開されている取得元にはAPIキーは不要です。"
+          exchange_rates:
+            title: 為替レート
+            statuses:
+              configured: "選択中の為替レートの取得元は設定されています。"
+              not_configured: "利用できる為替レートの取得元が設定されていません。保存済みのレートがない場合、通貨の自動換算を利用できないことがあります。"
+            guidance: "セルフホストの設定で為替レートの取得元を選び、必要な場合はAPIキーを入力するか、環境変数で設定してください。EXCHANGE_RATE_PROVIDERと各取得元のAPIキーの環境変数が優先されます。"
+            issues:
+              invalid_provider: "選択中の為替レートの取得元を認識できません。対応している取得元を選ぶまで、レートを自動で取得できません。"
+          storage:
+            title: ファイルの保存先
+            statuses:
+              configured: "保存先の設定があります。ローカルディスクにはクラウドの認証情報は不要です。"
+              not_configured: "選択中の保存先の設定が見つかりません。ファイルをアップロードできない可能性があります。"
+              incomplete: "保存先の必須の設定が不足しています。ファイルのアップロードや取得ができない可能性があります。"
+              not_checked: "この保存先は、外部の認証情報または独自の設定を使っています。ここにある設定だけでは、アクセスできるか判断できません。"
+            guidance: "ACTIVE_STORAGE_SERVICEと、選択中の保存先の設定を確認してください。ローカルディスクの場合は、Webとワーカーの両方から使える永続ストレージが必要です。保存先を変えても既存のファイルは移動しないため、別に移行を計画してください。"
+            issues:
+              root: ローカルの保存先フォルダー
+              bucket: バケット
+              region: リージョン
+              credentials: アクセスキーとシークレットキー（両方設定するか、外部の認証情報を使用してください）
+              endpoint: エンドポイント（R2の場合はCLOUDFLARE_ACCOUNT_IDも必要）
+      show:
+        title: システムの状態
+        tabs:
+          hosted_usage: "利用状況"
+          background_jobs: "ジョブ"
+          ai: "AI"
+          configuration: "設定"
+        alert:
+          title: バックグラウンドジョブが動いていません
+        status_section_title: Sidekiqの状態
+        status_section_description: 同期、残高、純資産の計算を行うバックグラウンドワーカーの現在の状態です。
+        counters_section_title: ジョブの件数
+        counters_section_description: すべてのキューを合計したSidekiqの件数です。
+        queues_section_title: キュー
+        queues_section_description: キューごとの件数と、最も古いジョブの待ち時間です。遅延は、最も古いジョブが待っている秒数です。
+        labels:
+          status: 状態
+          processes: ワーカーのプロセス数
+          last_heartbeat: 最後の応答
+          max_queue_latency: 最も古いジョブの待ち時間
+          enqueued: 待機中
+          retries: 再試行
+          failed: 失敗
+          processed_total: 処理済みの合計
+          undelivered_ai_runs: 再送待ちのAI処理
+          queue: キュー
+          size: 件数
+          latency: 遅延
+        values:
+          healthy: 正常
+          unhealthy: 異常あり
+          time_ago: "%{time_ago}前"
+          never: なし
+          seconds: "%{seconds}秒"
+          no_queues: "登録されているキューがありません。ワーカーが動いていない可能性があります。"
+        ai:
+          run_checks: もう一度確認する
+          last_checked_in_worker: "ワーカーによる最後の確認: %{time_ago}前"
+          run_checks_help: "各サービスが動いているか確認します。通常のAIの処理と同じように、ワーカーが実行します。"
+          loading_results: "最新の確認結果を読み込んでいます…"
+          checked_ago: "%{time_ago}前に確認"
+          worker_unhealthy_warning: "バックグラウンドワーカーが停止しているか混み合っているため、AIの確認を実行できない可能性があります。Sidekiqのワーカーが動いているか確認してください。"
+          alerts:
+            custom_openai:
+              title: このエンドポイントでは、ホスティング型ベクトルストアを利用できませんでした
+              message: 設定されたエンドポイントは、/v1/vector_stores の動作確認に応答しませんでした。ローカルやOpenAI互換のエンドポイントの多くは、このAPIに対応していません。チャットとPDFの処理は使える場合があります。ローカル環境では通常、pgvectorと別の埋め込みエンドポイントを使います。エラーは「設定 → デバッグ」とRails.loggerに記録しました。
+            function_calling_unsupported:
+              title: このモデルは関数呼び出しに対応していません
+              message: 通常のチャットには応答しましたが、toolsパラメーターを付けた同じリクエストは拒否されました。AIアシスタントは関数呼び出しで口座、入出金、保有銘柄を読み取るため、対応しているモデルに変えるまでチャットは失敗します。原因の分かりにくい404エラーになることもあります。関数呼び出しへの対応が公式に説明されているモデルを選んでください。エラーは「設定 → デバッグ」とRails.loggerに記録しました。
+            function_calling_not_used:
+              title: モデルが、指定した関数を呼び出さずに回答しました
+              message: toolsパラメーターは受け付けましたが、モデルは確認用の関数を呼び出さず、文章で回答しました。AIアシスタントは関数を呼び出せないと家計のデータを読み取れないため、空の回答や事実と異なる数字を返すことがあります。関数呼び出しへの対応が公式に説明されているモデルをおすすめします。
+            llm_probe_failed:
+              title: LLMの動作確認に失敗しました
+              message: 設定されたエンドポイントとモデルの両方を確認できませんでした。エラーは「設定 → デバッグ」とRails.loggerに記録しました。
+            llm_model_not_available:
+              title: 設定されたAIモデルを利用できません
+              message: エンドポイントは応答しましたが、設定されたモデルが一覧にないか、利用できませんでした。選択中のサービスで利用できるモデルを選び、もう一度確認してください。OpenAI互換の変換を通してGeminiを使う場合は、gemini-3.8-flashなど、現在対応しているモデルを使ってください。
+            pdf_text_extraction_failed:
+              title: テスト用PDFの文字の読み取りに失敗しました
+              message: PDFに埋め込まれた文字をサーバー内で取り出し、設定されたモデルに送る処理を完了できませんでした。お客様のデータは送信していません。エラーは「設定 → デバッグ」とRails.loggerに記録しました。
+            pdf_vision_processing_failed:
+              title: テスト用PDFの画像での読み取りに失敗しました
+              message: 設定されたモデルで、PDFを画像または文書のまま読み取る処理を完了できませんでした。お客様のデータは送信していません。エラーは「設定 → デバッグ」とRails.loggerに記録しました。
+            vector_probe_failed:
+              title: 文書検索の動作確認に失敗しました
+              message: 選択中のベクトルストアと、必要な埋め込みサービスのすべてを確認できませんでした。エラーは「設定 → デバッグ」とRails.loggerに記録しました。
+            pgvector_extension_not_enabled:
+              title: PostgreSQLのvector拡張が有効になっていません
+              message: pgvectorが選ばれていますが、このデータベースではvector拡張が有効になっていません。pgvectorを含むPostgreSQLのイメージを使い、データベースの所有者またはスーパーユーザーで拡張を有効にしてから、VECTOR_STORE_PROVIDER=pgvector を設定してマイグレーションをもう一度実行してください。
+            pgvector_table_not_found:
+              title: vector_store_chunksテーブルがありません
+              message: pgvector拡張は有効ですが、文書の断片を保存するテーブルが見つかりません。マイグレーションの状態を確認し、VECTOR_STORE_PROVIDER=pgvector を設定してベクトルストアのマイグレーションをもう一度実行すると、vector_store_chunksが作成されます。
+            pgvector_probe_failed:
+              title: pgvectorの保存先の確認に失敗しました
+              message: pgvectorのテーブルを読み取れませんでした。PostgreSQLの権限、vector拡張、vector_store_chunksのマイグレーションを確認してください。エラーは「設定 → デバッグ」とRails.loggerに記録しました。
+            embedding_dimensions_mismatch:
+              title: 埋め込みの次元数が一致しません
+              message: 埋め込みのエンドポイントが返したベクトルの長さが、EMBEDDING_DIMENSIONSと一致しません。EMBEDDING_MODELとEMBEDDING_DIMENSIONSをモデルの公式の次元数に合わせ、Sureを再起動して環境変数を反映してください。既存のデータの次元数が異なる場合は、pgvectorの列またはテーブルを変更するか作り直し、文書の埋め込みをやり直してください。
+            embedding_probe_timeout:
+              title: 埋め込みの動作確認が時間切れになりました
+              message: 埋め込みのエンドポイントが、AI_HEALTH_PROBE_TIMEOUTの時間内に応答しませんでした。サービスの応答が遅い場合はこの値を長くし、Sureを再起動してすべてのプロセスに反映してください。通常のAIチャットも時間切れになる場合は、別にOPENAI_REQUEST_TIMEOUTを長くしてください。
+            embedding_probe_failed:
+              title: 埋め込みの動作確認に失敗しました
+              message: 設定されたエンドポイントとモデルで、短いテスト用の埋め込みを作成できませんでした。EMBEDDING_URI_BASE、EMBEDDING_MODEL、EMBEDDING_ACCESS_TOKENと、埋め込みサービスのログを確認してください。エラーは「設定 → デバッグ」とRails.loggerに記録しました。
+            qdrant:
+              title: Qdrantにはまだ対応していません
+              message: Qdrantの接続部分は仮の状態で、文書のアップロードと検索は失敗します。文書検索にはOpenAIまたはpgvectorを選んでください。
+            missing_vector_store:
+              title: ベクトルストアが設定されていません
+              message: ベクトルストアと必要な設定を行うまで、アップロードした文書の登録と検索はできません。
+            unavailable_vector_store:
+              title: 選択中のベクトルストアを利用できません
+              message: 下の必要な条件を確認してください。pgvectorの場合は、データベースにvector拡張または既存のvector_store_chunksテーブルが必要です。
+          llm:
+            title: LLMとPDFの処理
+            description: 設定されたモデルを確認し、アシスタントと同じ方法で簡単な関数を1回呼び出したあと、お客様のデータを含まない1ページのテスト用PDFで、文字の読み取りと画像での読み取りを別々に確認します。認証情報の値は表示しません。
+          vector_store:
+            title: ベクトルストアと文書検索
+            description: ホスティング型ベクトルストアのAPIに問い合わせるか、pgvectorのテーブルを確認し、短い埋め込みを1つ作成します。作成した埋め込みは保存しません。
+          labels:
+            selected_provider: 選択中のサービス
+            effective_provider: 実際に使うサービス
+            model: モデル
+            endpoint: エンドポイント
+            function_calling: 関数呼び出し（tools）
+            pdf_text_extraction: PDFの文字の読み取り
+            pdf_vision_processing: PDFの画像での読み取り
+            llm_request_timeout: LLMの応答待ち時間の上限
+            probe_request_timeout: 動作確認の待ち時間の上限
+            probe_cache_ttl: 結果の保存期間
+            openai_credentials: OpenAIの認証情報
+            openai_compatible_credentials: OpenAI互換APIの認証情報
+            anthropic_credentials: Anthropicの認証情報
+            adapter: 接続方式
+            adapter_available: 接続方式の利用可否
+            pgvector_extension: PostgreSQLのvector拡張
+            pgvector_table: 文書の断片のテーブル
+            embedding_model: 埋め込みモデル
+            embedding_endpoint: 埋め込みのエンドポイント
+            embedding_dimensions: 埋め込みの次元数
+            function_calling_failure_reason: 関数呼び出しに失敗した理由
+            pdf_text_extraction_failure_reason: 文字の読み取りに失敗した理由
+            pdf_vision_processing_failure_reason: 画像での読み取りに失敗した理由
+            storage_probe: pgvectorの保存先の確認
+            embedding_probe: 埋め込みのエンドポイントの確認
+            failure_reason: 失敗した理由
+          providers:
+            openai: OpenAI
+            openai_compatible: OpenAI互換
+            anthropic: Anthropic
+            ollama: Ollama
+            openrouter: OpenRouter
+            together: Together
+            kilo: Kilo
+            cloudflare: Cloudflare
+            custom_openai_compatible: 独自のエンドポイント
+          adapters:
+            openai: OpenAIのホスティング型ベクトルストア
+            pgvector: pgvector
+            qdrant: Qdrant
+          values:
+            configured: 設定済み
+            not_configured: 未設定
+            fallback: "（代替）"
+            not_set: 未設定
+            "yes": "はい"
+            "no": "いいえ"
+            enabled: 有効
+            available_not_enabled: 利用できますが、有効になっていません
+            not_available: 利用できません
+            available: 利用できます
+            not_found: 見つかりません
+          function_calling_statuses:
+            supported: 関数の呼び出しに成功しました
+            unsupported: 使用中のサービスまたはモデルが対応していません
+            not_used: 受け付けましたが、モデルは関数を呼び出しませんでした
+            failing: 動作確認に失敗しました
+            not_checked: 未確認
+            unavailable: LLMのサービスを設定するまで利用できません
+          pdf_statuses:
+            supported: テスト用PDFの確認に成功しました
+            failing: テスト用PDFの確認に失敗しました
+            unsupported: 無効になっているか、使用中のサービスまたはモデルが対応していません
+            not_checked: 未確認
+            unavailable: LLMのサービスを設定するまで利用できません
+          probe_statuses:
+            passing: 動作確認に成功しました
+            failing: 動作確認に失敗しました
+            not_checked: 未確認
+            not_configured: 未設定
+          vector_statuses:
+            passing: 動作確認に成功しました
+            failing: 動作確認に失敗しました
+            not_checked: 未確認
+            not_configured: 未設定
+            scaffolded: 未対応（仮の状態）
+            missing: 未設定
+          failure_codes:
+            model_not_available: 設定されたモデルが、サービスの一覧にありませんでした
+            no_tool_call: モデルが確認用の関数を呼び出さずに回答しました
+            tools_refused: toolsなしのリクエストには応答しましたが、toolsを付けると拒否されました
+            images_refused: このモデルは画像を受け付けません。文字が埋め込まれたPDFは取り込めます。
+            invalid_response: サービスから想定外の応答がありました
+            dimensions_mismatch: 埋め込みベクトルの次元数が、設定と一致しません
+            extension_not_enabled: PostgreSQLのvector拡張が有効になっていません
+            table_not_found: vector_store_chunksテーブルが見つかりません
+            missing_binary: このコンテナではpdftoppm（poppler-utils）を利用できません
+            render_failed: このコンテナのpdftoppm（poppler-utils）で、テストページを画像にできませんでした。ワーカーのメモリの上限とログを確認してください。
+            timeout: 待ち時間の上限までに、サービスが応答しませんでした
+            no_credit: キーの残高がないため、サービスがリクエストを拒否しました
+            unauthorized: サービスがAPIキーを拒否しました
+            unreachable: サービスに接続できませんでした
+            request_failed: サービスへのリクエストが失敗しました
+            unsupported_provider: このサービスは、この確認に対応していません
+          worker:
+            ran_by_title: 確認を実行したワーカー
+            ran_by_description: 上の確認はSidekiqのワーカーが実行します。アシスタントの回答、PDFの処理、埋め込み、カテゴリの自動分類、支払先の検出も、同じワーカーで動きます。確認のたびに、どのプロセスが実行したかと、このWebプロセスと同じ設定だったかを記録します。
+            run_coverage_notice: 1回の確認で調べるのは、処理を受け取った1つのワーカーだけです。ワーカーが複数ある場合、成功してもすべてが正常とは限りません。もう一度確認すると、別のワーカーを調べられることがあります。
+            empty:
+              title: まだワーカーの確認結果がありません
+              run_description: 「もう一度確認する」を押すと、確認を登録します。ワーカーが実行すると、ここに結果が表示されます。
+            labels:
+              process: ワーカーのプロセス
+              checked_at: 確認日時
+              configuration: 設定
+            configuration_statuses:
+              match: Webと同じ
+              mismatch: Webと異なる
+            statuses:
+              passing: 正常
+              failing: 失敗
+              stale: 結果が古い
+            settings_origin:
+              title: 再起動が必要な設定
+              database_backed: "「設定 → セルフホスト」で変更したサービス、モデル、APIキーは、データベースに保存されます。保存時に共有キャッシュが更新され、Webとワーカーの両方が次のリクエストやジョブから新しい値を使うため、再起動は不要です。"
+              env_backed: "埋め込みの設定と、環境変数だけで設定した値は、各コンテナの起動時に決まります。変更するには、Webとワーカーの両方のサービスを再起動するか作り直してください。片方だけを再起動した場合（一部だけの更新や、Podを再起動しないSecretの更新など）は反映されません。"
+          local_setup:
+            title: ローカル環境のおすすめの構成
+            description: LLMにはローカルのOpenAI互換エンドポイント、文書のベクトルの保存にはpgvector、埋め込みにはOpenAI互換の埋め込みエンドポイントを使います。PostgreSQLのイメージにはvector拡張が必要で、埋め込みの次元数は選んだモデルに合わせてください。
