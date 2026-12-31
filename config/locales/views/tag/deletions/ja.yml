@@ -1,0 +1,14 @@
+---
+ja:
+  tag:
+    deletions:
+      create:
+        deleted: タグを削除しました
+      new:
+        delete_and_leave_uncategorized: 「%{tag_name}」を削除
+        delete_and_recategorize: 「%{tag_name}」を削除して別のタグを付ける
+        delete_and_reassign: 削除して付け替える
+        delete_tag: タグを削除しますか？
+        explanation: "入出金などから「%{tag_name}」が外れます。タグなしにする代わりに、下で別のタグを選ぶこともできます。"
+        replacement_tag_prompt: タグを選択
+        tag: タグ

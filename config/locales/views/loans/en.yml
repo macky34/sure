@@ -156,6 +156,12 @@ en:
         total_cost_with_insurance: Total Cost incl. Insurance
         total_insurance: Insurance
         term: Term
+        term_months:
+          one: 1 month
+          other: "%{count} months"
+        term_years:
+          one: 1 year
+          other: "%{count} years"
         type: Type
         unknown: Unknown
         edit_loan_details: "Edit loan details"

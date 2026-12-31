@@ -1,0 +1,18 @@
+---
+ja:
+  category:
+    dropdowns:
+      row:
+        delete: カテゴリを削除
+        edit: カテゴリを編集
+      show:
+        assign_error: カテゴリは作成しましたが、設定できませんでした。もう一度「作成」を選んでください。
+        back: 戻る
+        choose_parent: '「%{name}」を作成する親カテゴリ：'
+        clear: カテゴリを外す
+        create: 「%{name}」を作成
+        create_as_subcategory: サブカテゴリとして追加…
+        create_error: カテゴリを作成できませんでした。もう一度お試しください。
+        no_categories: カテゴリが見つかりません
+        recent: 最近使ったもの
+        search_placeholder: 検索

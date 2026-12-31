@@ -396,6 +396,6 @@
   <% end %>
 
   <footer class="tufte-footer">
-    <%= product_name %> · <%= @start_date.strftime("%B %Y") %> – <%= @end_date.strftime("%B %Y") %>
+    <%= product_name %> · <%= l(@start_date, format: :month_year) %> – <%= l(@end_date, format: :month_year) %>
   </footer>
 </div>

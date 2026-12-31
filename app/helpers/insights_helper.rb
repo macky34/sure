@@ -250,7 +250,7 @@ module InsightsHelper
     end
 
     def insight_month_name(date)
-      I18n.l(date, format: date.year == Date.current.year ? "%B" : "%B %Y")
+      I18n.l(date, format: date.year == Date.current.year ? "%B" : :month_year)
     end
 
     def rolling_period_insight?(insight)

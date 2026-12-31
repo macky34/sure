@@ -1,0 +1,44 @@
+---
+ja:
+  activerecord:
+    attributes:
+      goal:
+        name: 名前
+        target_amount: 目標額
+        currency: 通貨
+        target_date: 期限
+        expected_annual_return: 想定する年間利回り
+        color: 色
+        notes: メモ
+        state: 状態
+        linked_accounts: 積立に使う口座
+    errors:
+      models:
+        goal:
+          attributes:
+            base:
+              missing_exchange_rate: この目標に使う口座のうち、為替レートをまだ取得できていないものがあるため、完了にできません。
+              at_least_one_linked_account_required: 積立に使う口座を1つ以上選んでください。
+              whole_account_conflict_on_restore: "この目標を元に戻せません。「%{account_name}」の残高はすべて「%{goal_name}」に割り当てられています。先に、どちらかの目標に金額を入力してください。"
+            target_mode:
+              months_requires_maintained: 支出の月数で指定できるのは、維持する準備資金だけです。
+            target_months:
+              blank: 何か月分の支出を準備するかを入力してください。
+              only_with_months_mode: 支出の月数は、目標残高を月数で指定する場合にだけ使えます。
+            linked_accounts:
+              must_be_fundable: 選べるのは、預金、投資、暗号資産の口座だけです。
+              must_belong_to_family: 目標と同じ家族の口座を選んでください。
+            kind:
+              locked_while_released: 準備資金に変えるには、先に目標を再開してください。
+              locked_once_consumed: この目標には使った額が記録されているため、準備資金に変えられません。
+            progress_basis:
+              locked_once_completed: 進捗の計算方法を変えるには、先に目標を再開するか元に戻してください。
+            expected_annual_return:
+              greater_than_or_equal_to: は-50%以上にしてください
+              less_than_or_equal_to: は50%以下にしてください
+              growth_in_balance_trend: "はここでは設定できません。残高の更新から計算する口座には、すでに値上がり分が含まれています。空欄にしてください。"
+              horizon_too_long: を想定できるのは100年先までです。期限を早めるか、空欄にしてください。
+            target_amount:
+              below_consumed: すでに使用済みとして記録した額より少ない目標額は設定できません。
+            currency:
+              locked_after_linked: 口座を割り当てたあとは、通貨を変更できません。

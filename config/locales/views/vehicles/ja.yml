@@ -1,0 +1,39 @@
+---
+ja:
+  vehicles:
+    edit:
+      edit: "%{account}を編集"
+    form:
+      make: メーカー
+      make_placeholder: トヨタ
+      mileage: 走行距離
+      mileage_placeholder: '15000'
+      mileage_unit: 単位
+      model: 車種
+      model_placeholder: カムリ
+      purchase_date: 購入日
+      purchase_price: 購入価格
+      year: 年式
+      year_placeholder: '2023'
+      mileage_unit_kilometers: キロメートル
+      mileage_unit_miles: マイル
+    new:
+      title: 車両の情報を入力
+    overview:
+      current_price: 現在の価格
+      make_model: メーカーと車種
+      mileage: 走行距離
+      purchase_price: 購入価格
+      trend: 推移
+      unknown: 不明
+      year: 年式
+    tabs:
+      overview:
+        current_price: 現在の価格
+        make_model: メーカーと車種
+        mileage: 走行距離
+        purchase_price: 購入価格
+        trend: 推移
+        unknown: 不明
+        year: 年式
+        edit_account_details: "口座の情報を編集"

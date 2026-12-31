@@ -1,0 +1,116 @@
+---
+ja:
+  credit_cards:
+    due:
+      in_days:
+        zero: 今日が支払期限です
+        one: 明日が支払期限です
+        other: 支払期限まで%{count}日
+      overdue:
+        one: 昨日が支払期限でした
+        other: "支払期限を%{count}日過ぎています"
+    edit:
+      edit: "%{account}を編集"
+    form:
+      after_intro_apr: 優遇期間終了後の金利
+      after_intro_apr_placeholder: '24.9'
+      annual_fee: 年会費
+      annual_fee_placeholder: '99'
+      apr: 実質年率
+      apr_placeholder: '15.99'
+      available_credit: 利用可能額
+      available_credit_placeholder: '10000'
+      credit_limit: 利用限度額
+      credit_limit_placeholder: '10000'
+      day_count_convention: 利息の計算基準
+      day_count_convention_actual_360: 実日数/360
+      day_count_convention_actual_365: 実日数/365
+      day_count_convention_hint: カード会社が実質年率から日ごとの金利を計算する方法です。
+      due_day: 支払日
+      due_days_after_close: 締め日から支払期限までの日数
+      due_days_after_close_hint: 締め日の一定日数後が支払期限になるカードで使います。設定すると、支払日の代わりに使われます。明細をアップロードすると、毎月の実際の締め日が反映されます。
+      expiration_date: 有効期限
+      intro_apr: 優遇金利
+      intro_apr_description: 優遇金利がある場合は、上の実質年率に優遇金利を入力し、終了日と終了後の金利を入力してください。終了日までは優遇金利で、終了日からは終了後の金利で利息を計算します。終了日を消すと、終了後の金利が実質年率になります。
+      intro_apr_expires_on: 優遇金利の終了日
+      minimum_payment: 最低支払額
+      minimum_payment_placeholder: '100'
+      minimum_payment_floor: 最低支払額の下限
+      minimum_payment_floor_placeholder: '20'
+      minimum_payment_percent: 最低支払額の割合（%）
+      minimum_payment_percent_placeholder: '2'
+      minimum_payment_rule_description: 最低支払額が請求額の一定割合で決まるカードでは、その割合と下限額を入力してください。各回の請求残高から最低支払額を計算し（補助単位未満は切り捨て）、上の固定の最低支払額の代わりに使います。下限額は、割合とあわせて入力した場合にだけ使われます。Plaidで連携したカードでは、銀行から届く最低支払額が優先されます。限度額の超過分や、以前の請求の未払い分は含みません。
+      statement_close_day: 締め日
+      statement_cycle_description: 毎月の締め日と支払日です。設定すると、概要タブに前回の請求額と、次回の請求に向けて増えている額が表示されます。連携したカードでは自動で入力され、手動で設定した値はそのまま残ります。
+      sophtron_balance_sign_auto: 自動
+      sophtron_balance_sign_credit: 払い過ぎ（銀行から戻る額）
+      sophtron_balance_sign_debt: 負債（銀行に支払う額）
+      sophtron_balance_sign_description: Sophtronから届く残高の符号があいまいな場合にだけ、手動で指定してください。自動では、これまでどおりクレジットカードの残高と入出金の符号を反転します。手動で指定すると、次回の同期でこのカードの入出金の符号も修正されます。
+      sophtron_balance_sign_label: Sophtronの残高の意味
+      simplefin_balance_sign_auto: 自動
+      simplefin_balance_sign_credit: 払い過ぎ（銀行から戻る額）
+      simplefin_balance_sign_debt: 負債（銀行に支払う額）
+      simplefin_balance_sign_description: SimpleFINから届く残高の符号があいまいな場合にだけ、手動で指定してください。自動では、これまでどおり入出金の履歴と取得した残高を使って判断します。
+      simplefin_balance_sign_label: SimpleFINの残高の意味
+      treat_balance_as_available_credit_description: 銀行から届くこのカードの残高が、支払う額ではなく残りの利用可能額の場合に有効にしてください。負債は、銀行から届く利用限度額から計算します。限度額が届かない場合は、「利用可能額」の欄の値を使います。
+      treat_balance_as_available_credit_label: 残高を利用可能額として扱う
+      treat_balance_as_available_credit_limit_note: 銀行から限度額が届かない場合は、カードの利用限度額の総額を「利用可能額」に入力してください。この値から負債を計算します。「利用限度額」は負債の計算には使わず、限度額に対する利用率の表示にだけ使います。
+      treat_balance_as_available_credit_lunchflow_limit_note: カードの利用限度額の総額を「利用可能額」に入力してください。この値から負債を計算します。「利用限度額」は負債の計算には使わず、限度額に対する利用率の表示にだけ使います。
+    tabs:
+      overview:
+        above_minimum: 今回の請求額は%{balance}で、最低支払額の%{minimum}を上回っています。最低支払額だけを支払うと、残りにこの実質年率で利息がかかります。
+        unpaid_after_due_date: "今回の請求のうち%{remaining}が未払いのため、この実質年率で利息がかかっています。"
+        earlier_unpaid_after_due_date: "支払期限が%{date}だった以前の請求のうち%{remaining}が未払いのため、この実質年率で利息がかかっています。"
+        unpaid_after_payment: "今回の請求のうち%{remaining}が未払いです。支払期限までに全額を支払わないと、この実質年率で利息がかかります。"
+        annual_percentage_rate: 実質年率
+        apr: 実質年率
+        balance_carried_label: 繰越残高
+        balance_updates: 残高の更新
+        bank_minimum_label: 銀行が示す最低支払額
+        charges: 利用額
+        estimated_interest_label: 利息の見込み
+        interest_awaiting_sync: "残高が更新されるまで、利息は計算できません。"
+        interest_if_not_paid_by: "%{date}までに全額を支払わない場合は%{amount}"
+        interest_not_paid_by: "%{date}までに全額が支払われなかったため%{amount}"
+        interest_if_not_paid: "請求額を全額支払わない場合は%{amount}"
+        grace_line: "%{date}までに%{amount}を支払うと、その後の利用分に利息はかかりません"
+        intro_apr_until:
+          one: "%{date}まで（1日）、その後は%{rate}"
+          other: "%{date}まで（%{count}日）、その後は%{rate}"
+        minimum_label: 最低支払額
+        interest_residual: "%{amount}（全額を支払わなかった以前の請求の残りの利息）"
+        daily_rate_label: 日ごとの金利
+        closes_on_days:
+          zero: 締め日 %{date}（今日）
+          one: 締め日 %{date}（1日後）
+          other: 締め日 %{date}（%{count}日後）
+        due_overdue_days:
+          one: 支払期限 %{date}（1日超過）
+          other: 支払期限 %{date}（%{count}日超過）
+        due_on_days:
+          zero: 支払期限 %{date}（今日）
+          one: 支払期限 %{date}（1日後）
+          other: 支払期限 %{date}（%{count}日後）
+        credit_limit: 利用限度額
+        credit_toward_next: 次回の請求に充てられる額
+        earlier_bill_remaining: "以前の請求の%{amount}も、その日までに支払いが必要です"
+        earlier_bill_unknown: "以前の請求の未払い分も、その日までに支払いが必要です（金額は不明）"
+        edit_card_details: カードの情報を編集
+        next_statement_forecast: このあと支払いも利用もなければ、次回の請求は約%{amount}です（支払期限 %{date}）
+        payments_applied: 充当された支払い
+        scheduled_payment: "%{date}に%{amount}を支払う予定"
+        since_last_statement: 前回の締め日以降
+        statement_balance: 請求残高
+        statement_gap: 口座の記録にない額
+        statement_gap_on_records: 記録にあり、明細にない額
+        status_paid: 支払い済み
+        status_partial: 一部支払い済み
+        multi_currency_unavailable: この請求には複数の通貨の記録が含まれており、すべての為替レートがそろわないと合計できません。推測の値は表示せず、残高を空欄にしています。
+        no_cycle_description: 締め日と支払日を設定すると、このタブに前回の請求額と、次回の請求に向けて増えている額が表示されます。連携したカードでは、通常は自動で入力されます。
+        no_cycle_title: 締め日と支払日が設定されていません
+        unknown: 不明
+        utilization: 限度額の%{percent}を利用中
+    new:
+      title: クレジットカードの情報を入力
+    update:
+      sophtron_balance_sign_error: Sophtronの残高の意味を変更できませんでした。以前の設定のままです。もう一度お試しください。

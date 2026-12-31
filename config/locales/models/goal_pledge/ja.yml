@@ -1,0 +1,20 @@
+---
+ja:
+  activerecord:
+    attributes:
+      goal_pledge:
+        amount: 金額
+        currency: 通貨
+        account: 口座
+        kind: 種類
+        status: 状態
+        expires_at: 有効期限
+    errors:
+      models:
+        goal_pledge:
+          attributes:
+            account:
+              must_be_linked_to_goal: 目標に割り当てた口座から選んでください。
+            currency:
+              must_match_goal: 入金予定の通貨は、目標の通貨と同じにしてください。
+          duplicate_open_pledge: この口座には、同じ額の確認待ちの入金予定がすでにあります。新しく記録する前に、既存のものを取り消すか延長してください。

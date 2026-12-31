@@ -1,0 +1,20 @@
+---
+ja:
+  goal_pledges:
+    new:
+      helper_transfer: 割り当てた口座への一致する入金をSureが探します。入金予定は7日間確認待ちになり、見つかると自動で確認済みになります。
+      helper_manual: 次に残高を手動で更新したときに、Sureが入金を確認して記録します。
+      amount_label: 金額
+      account_label: 入金先の口座
+      submit: 入金予定を記録
+      preview_zero: "現在、{target}のうち{current}を積み立てています。"
+      preview_nonzero: "{target}のうち{newTotal}（{percent}%）になります。"
+      preview_reached: "目標額の{target}に達し、目標を達成します。"
+    create:
+      success: 入金予定を記録しました。次回の同期時にSureが確認します。
+    renew:
+      success: 入金予定の期限を7日延長しました。
+      not_open: 延長できるのは、確認待ちの入金予定だけです。
+    destroy:
+      success: 入金予定を取り消しました。
+      not_open: 取り消せるのは、確認待ちの入金予定だけです。

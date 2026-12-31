@@ -42,7 +42,7 @@ module AccountStatementsHelper
   end
 
   def account_statement_month_label(date)
-    l(date, format: "%b %Y")
+    l(date, format: :short_month_year)
   end
 
   def account_statement_coverage_range(coverage)

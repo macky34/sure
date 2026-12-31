@@ -1143,7 +1143,7 @@ class Goal < ApplicationRecord
 
       {
         percent: percent, amount: amount.to_f, reached: reached, date: date&.to_s,
-        label: date && I18n.t("goals.show.milestone", percent: percent, date: I18n.l(date, format: "%b %Y"))
+        label: date && I18n.t("goals.show.milestone", percent: percent, date: I18n.l(date, format: :short_month_year))
       }
     end
   end
@@ -1315,7 +1315,7 @@ class Goal < ApplicationRecord
     when :on_track
       if target_date && (date = on_track_date)
         I18n.t("goals.show.status_callout.on_track",
-               date: I18n.l(date, format: "%b %Y"))
+               date: I18n.l(date, format: :short_month_year))
       end
     when :no_target_date
       I18n.t("goals.show.status_callout.no_target_date")
@@ -1393,7 +1393,7 @@ class Goal < ApplicationRecord
       elsif (date = on_track_date)
         I18n.t(
           "goals.show.projection.on_track_html",
-          date: I18n.l(date, format: "%b %Y")
+          date: I18n.l(date, format: :short_month_year)
         )
       elsif pace.positive?
         # Past due, a pace that covers what is left counts as on track, but

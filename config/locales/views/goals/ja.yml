@@ -1,0 +1,390 @@
+---
+ja:
+  goals:
+    currency_warning:
+      title: 合計に含まれていない残高があります
+      body:
+        one: "%{from}から%{to}への為替レートをまだ取得できていないため、%{from}の残高はこの合計に含まれていません。"
+        other: "%{from}から%{to}への為替レートをまだ取得できていないため、これらの残高はこの合計に含まれていません。"
+      settings_link: 為替レートの取得元の設定
+    color_picker:
+      trigger_label: 色とアイコンを選ぶ
+      color_heading: 色
+      icon_heading: アイコン
+      poor_contrast: コントラストが不足しています。濃い色を選ぶか、
+      auto_adjust: 自動調整してください。
+    index:
+      title: 目標
+      subtitle: 大切なことのために貯めましょう。
+      new_goal: 目標を追加
+      empty_filtered: 該当する目標はありません。
+      pending_pledges_callout: 確認待ちの入金予定があります。次回の同期時にSureが確認します。
+      kpi:
+        contributed_label: 積立額（過去30日）
+        velocity_delta_up: "↑ その前の30日比 %{percent}%%"
+        velocity_delta_down: "↓ その前の30日比 %{percent}%%"
+        velocity_delta_flat: その前の30日と同じ
+        velocity_delta_zero_base: 最初の30日間の実績
+        needs_this_month_label: 今月必要な額
+        needs_this_month_sub:
+          one: 1件の目標が遅れています
+          other: "%{count}件の目標が遅れています"
+        needs_this_month_zero_sub: 遅れている目標はありません
+        on_track_label: 順調な目標
+        on_track_value: "%{on_track} / %{total}"
+        on_track_sub_parts:
+          reached:
+            one: 達成1件
+            other: "達成%{count}件"
+          behind:
+            one: 遅れ1件
+            other: "遅れ%{count}件"
+          no_date:
+            one: 期限なし1件
+            other: "期限なし%{count}件"
+          paused:
+            one: 一時停止中1件
+            other: "一時停止中%{count}件"
+          pace_unknown:
+            one: ペース不明1件
+            other: "ペース不明%{count}件"
+        on_track_sub_all_good: 進行中の目標はすべて順調です
+        on_track_all_caught_up: すべて順調です
+      goals_section:
+        heading: 目標
+        subtitle: 大切なことのために貯めましょう。
+      ongoing_section:
+        heading: 目標
+      archived_section:
+        heading: アーカイブ済み
+      search:
+        placeholder: 目標を検索…
+        aria_label: 目標を検索
+        empty: 該当する目標はありません。
+        empty_with_query: "「%{query}」に該当する目標はありません。"
+        empty_with_filter: この条件に該当する目標はありません。
+        empty_with_both: "「%{query}」とこの条件に該当する目標はありません。"
+        clear_search: 検索をクリア
+        show_all: すべて表示
+      chips_aria: 状態で目標を絞り込む
+      chips:
+        all: すべて
+        on_track: 順調
+        behind: 遅れ
+        no_target_date: 期限なし
+        paused: 一時停止中
+        completed: 完了
+    new:
+      heading: 目標を追加
+      subtitle: 具体的な目的のために貯めましょう。
+    edit:
+      heading: 目標を編集
+      save: 変更を保存
+    create:
+      success: 目標を作成しました。
+    update:
+      success: 目標を更新しました。
+    destroy:
+      success: 目標を削除しました。
+    pause:
+      success: 目標を一時停止しました。
+      invalid_transition: 現在の状態では、この目標を一時停止できません。
+    resume:
+      success: 目標を再開しました。
+      invalid_transition: 現在の状態では、この目標を再開できません。
+    complete:
+      success: 目標を完了にしました。
+      invalid_transition: 現在の状態では、この目標を完了にできません。
+    archive:
+      success: 目標をアーカイブしました。
+      invalid_transition: 現在の状態では、この目標をアーカイブできません。
+    unarchive:
+      success: 目標を元に戻しました。
+      invalid_transition: 現在の状態では、この目標を元に戻せません。
+    reopen:
+      success: 完了した目標を再開しました。
+      invalid_transition: 現在の状態では、この目標を再開できません。
+    consume:
+      title: 使った額を記録
+      subtitle: "%{goal}"
+      amount_label: いくら使いましたか？
+      amount_hint: "現在、この目標には%{saved}が積み立てられています。"
+      account_label: どの口座から使いましたか？
+      earmark_note: 記録した額は、この目標への割り当てから外れます。その分は、同じ口座を使うほかの目標に回せるようになります。
+      goal_currency_hint: "%{currency}で金額を入力してください。通貨が異なる口座では、今日のレートで換算してから、その口座の割り当てを減らします。"
+      cancel: キャンセル
+      submit: 記録する
+      success: "%{amount}を使用済みとして記録しました。"
+      errors:
+        missing_exchange_rate: この口座の通貨の為替レートをまだ取得できていないため、使った額を記録できません。
+        non_positive: 0より大きい金額を入力してください。
+        maintained: 準備資金は「使う」のではなく、取り崩して補充するものです。不足額は目標の画面にすでに表示されています。
+        exceeds_target: この目標の目標額を超えています。
+        account_required: この目標には複数の口座が割り当てられています。どの口座から使ったかを選んでください。
+        account_not_linked: その口座は、この目標に割り当てられていません。
+        not_active: この目標は進行中ではないため、記録できません。
+        exceeds_earmark: この口座で目標に割り当てた額を超えています。
+        transaction_already_claimed: その出金はすでに割り当て済みです。
+        transaction_not_found: その出金は、もう割り当てられません。
+        no_linked_account: この目標に割り当てられた口座がありません。
+    unattributed_outflows:
+      heading: 割り当てた口座から出金がありました
+      body: "%{goal}のために使ったものがあれば指定してください。目標額に対する不足として数えられなくなります。"
+      attribute: この出金です
+    show:
+      edit: 編集
+      consume: この資金を使った
+      pause: 一時停止
+      resume: 再開
+      complete: 完了にする
+      archive: アーカイブ
+      unarchive: 元に戻す
+      reopen: 目標を再開
+      delete: 削除
+      reserve_shortfall:
+        heading: 準備資金が目標残高を下回っています
+        body: "%{target}に対して、現在は%{saved}です。目標残高に戻すには、あと%{missing}必要です。"
+      record_pledge_cta: 入金予定を記録
+      pledge_just_transferred: 行った振替を記録
+      pledge_just_saved: 取り分けたお金を記録
+      funding_accounts_heading: 積立に使う口座
+      funding_accounts:
+        earmarked_of: "%{balance}のうち%{earmarked}を割り当て"
+        converted: "≈ %{amount}"
+        rate_unavailable: 為替レートをまだ取得できていないため、この口座は合計に含まれていません。
+        empty:
+          heading: 積立に使う口座がまだありません
+          body: 目標を編集して、貯蓄に使っている預金口座を選んでください。
+      notes: メモ
+      funding_last_30d: 過去30日
+      funding_last_90d: 過去90日
+      milestone: "%{percent}% · %{date}"
+      status_callout:
+        depleted: "目標残高を%{amount}下回っています。補充して準備資金を元に戻しましょう"
+        behind: "遅れを取り戻すには、毎月あと%{amount}必要です"
+        behind_covered: "確認待ちの入金予定で不足分を補えます"
+        on_track: "%{date}ごろに目標を達成する見込みです"
+        no_target_date: "期限を設定すると、達成時期の見通しを表示できます"
+        pace_unknown: "これらの口座からは、まだペースを計算できません。過去1年以内の残高の更新と、1年分の残高履歴が必要です"
+      pending_pledge:
+        title:
+          zero: "確認待ち：%{account}に%{amount}（今日が期限）"
+          one: "確認待ち：%{account}に%{amount}（残り1日）"
+          other: "確認待ち：%{account}に%{amount}（残り%{count}日）"
+        body_transfer: 次回以降の同期で一致する入金が見つかると、自動で確認済みになります。
+        body_manual: 次に残高を手動で更新すると、確認済みになります。
+        pledged_at: "%{time_ago}前に記録"
+        extend: 7日延長
+        cancel: 取り消す
+        confirm_cancel_title: この入金予定を取り消しますか？
+        confirm_cancel_body: "%{amount}の入金予定を削除します。あとからいつでも新しく記録できます。"
+        confirm_cancel_cta: 入金予定を取り消す
+      header:
+        target: "目標額 %{amount}"
+        target_by: "目標額 %{amount}（期限 %{date}）"
+        target_by_past: "目標額 %{amount}（期限 %{date}を過ぎています）"
+      ring:
+        including_used: "使用済みの%{amount}を含む"
+        saved: 積立済み
+        of: "/ %{target}"
+        to_go: "あと%{amount}"
+        of_target: 目標比
+        market_value: "時価 %{amount}"
+        basis:
+          balance: 口座の現在の評価額で計算しています
+          contributions: 入金した額だけで計算しています
+        basis_at_completion:
+          balance: 目標を完了した時点の口座の評価額で計算しています
+          contributions: 目標を完了した時点までに入金した額だけで計算しています
+        aria_label: "目標の%{percent}%を達成しました。%{target}のうち%{amount}を積み立てています。"
+        aria_label_with_used: "目標の%{percent}%を達成しました。%{target}のうち%{amount}です（使用済みの%{used}を含む）。"
+      projection:
+        heading: 見通し
+        legend_saved: 積立済み
+        legend_projection: 見通し
+        legend_required: 必要額
+        reserve: "準備資金は目標残高を保つものなので、達成時期の見通しはありません。"
+        reached: 目標額に達したため、見通しは不要です。
+        no_target_date: 期限が設定されていません。設定すると、達成時期の見通しを表示できます。
+        no_pace: まだ入金がありません。割り当てた口座に入金すると、見通しの表示が始まります。
+        pace_never_reaches: この利回りと現在のペースでは、目標額に届きません。
+        pace_unknown: これらの口座には、ペースを計算できるだけの履歴がまだないため、見通しを表示できません。
+        behind: 現在のペースでは目標額に届きません。
+        assumed_return: "年%{rate}の利回りを想定しています。"
+        on_track_html: 現在のペースでは、<strong class="text-primary whitespace-nowrap">%{date}</strong>ごろに目標を達成する見込みです。
+        aria_label: "%{name}の見通しのグラフ"
+        today_marker: 今日
+        tooltip_projected: "見通し：%{amount}"
+        tooltip_saved: "積立済み：%{amount}"
+        tooltip_target_relation: "目標額%{target}の%{percent}%"
+        target_label: "目標額 · %{amount}"
+        shortfall_label: "%{amount}不足"
+      catch_up:
+        title: "遅れを取り戻すには、毎月あと%{amount}必要です"
+        body: "現在のペースは月%{avg}です。目標の達成には月%{required}が必要です。"
+        adjust_target_cta: 代わりに目標を見直す
+      confirm_complete_title: この目標を完了にしますか？
+      confirm_complete_body: 割り当てた資金は、同じ口座を使うほかの目標に回せるようになります。進行中の一覧からは外れますが、あとからアーカイブしたり元に戻したりできます。
+      confirm_complete_body_short: "現在の進捗は%{progress}%（%{target}のうち%{saved}）です。完了にすると、元の目標額ではなく、この額が達成額として記録されます。続けますか？目標を見直す場合は、この画面を閉じてください。"
+      confirm_complete_cta: 完了にする
+      confirm_archive_title: この目標をアーカイブしますか？
+      confirm_archive_body: アーカイブした目標は一覧に表示されなくなりますが、あとから元に戻せます。アーカイブでは達成額が記録されません。記録を残すには、先に目標を完了にしてください。
+      confirm_archive_cta: アーカイブ
+      confirm_delete_title: この目標を削除しますか？
+      confirm_delete_body: "%{name}と入金予定の履歴を完全に削除します。割り当てた口座、残高、入出金には影響しません。記録として残すには、代わりにアーカイブしてください。"
+      confirm_delete_cta: 目標を削除
+      paused_banner:
+        title: この目標は一時停止中です
+        body: 再開すると、引き続き進捗を確認できます。
+        resume_cta: 目標を再開
+      archived_banner:
+        title: この目標はアーカイブ済みです
+        body: 元に戻して積立を続けることも、記録として残しておくこともできます。
+        restore_cta: 目標を元に戻す
+      celebration:
+        heading_reserve: 準備資金は目標残高に達しています
+        body_reserve: "%{target}に対して%{saved}があり、目標残高に達しています。割り当てはそのまま続くため、操作は必要ありません。"
+        heading: 目標を達成しました。おめでとうございます。
+        body_reached: "%{target}に対して%{saved}となり、目標額に達しました。まだ完了にはなっておらず、資金はこの目標に割り当てられたままです。"
+        close_cta: この目標を完了にする
+        close_hint: 完了にすると、割り当てた資金を同じ口座のほかの目標に回せるようになります。実際に使ったあとに行ってください。
+        frozen: "%{date}に達成 · %{amount}"
+        body: "%{target}に対して%{saved}で目標を完了しました。記録として残すことも、アーカイブすることもできます。"
+        archive_cta: 目標をアーカイブ
+      inactive:
+        heading_paused: この目標は一時停止中です
+        heading_archived: この目標はアーカイブ済みです
+        body: "これまでに%{target}のうち%{saved}を積み立てました。"
+      no_target_date:
+        heading: 期限を追加
+        body: 期限を設定すると、達成時期の見通しと必要なペースを確認できます。
+        cta: 期限を設定
+      empty:
+        heading: まだ入金がありません
+        body: 割り当てた口座に入金すると、次回の同期でSureが検出します。手動の口座の場合は、残高を更新してください。
+    errors:
+      not_found: この目標が見つかりませんでした。削除された可能性があります。
+    states:
+      active: 進行中
+      paused: 一時停止中
+      completed: 完了
+      archived: アーカイブ済み
+    status:
+      funded: 目標残高を維持
+      depleted: 補充が必要
+      on_track: 順調
+      behind: 遅れ
+      reached: 達成
+      completed: 完了
+      no_target_date: 期限なし
+      pace_unknown: ペース不明
+      paused: 一時停止中
+      archived: アーカイブ済み
+    empty_state:
+      heading: 目標がまだありません
+      body: 目標額を決めて、貯蓄に使う口座を選ぶと、積み立ての進み具合を確認できます。
+      subtitle: 目標額を決めて、積み立てを始めましょう。
+      new_goal: 最初の目標を作成
+      no_depository_accounts: 目標を作成するには、預金口座（普通預金、貯蓄預金、定期預金など）が1つ以上必要です。
+      add_account: 口座を追加
+    goal_card:
+      including_used: "使用済みの%{amount}を含む"
+      partial_total: 合計に含まれていない残高があります（為替レート未取得）
+      no_accounts: 割り当てた口座はありません
+      n_accounts: "%{first} +%{count}"
+      left: 残り
+      aria_progress: "%{target}の%{percent}%"
+      accounts:
+        one: 1口座
+        other: "%{count}口座"
+      no_target_date: 期限なし
+      completed: 完了
+      past_due: 期限切れ
+      days_left:
+        one: 残り1日
+        other: "残り%{count}日"
+      pace_with_target: "月%{avg} · 目標は月%{target}"
+      pace_no_target: "月平均%{avg}"
+      pace_unknown_with_target: "ペース不明 · 目標は月%{target}"
+      pace_unknown: ペース不明
+      footer_paused: 一時停止中
+      footer_archived: アーカイブ済み
+      footer_reserve_intact: 目標残高を維持
+      footer_reserve_short: "あと%{amount}の補充が必要"
+      footer_reached: 目標達成
+      footer_catch_up: "取り戻すには月%{amount}必要"
+      footer_no_deadline: 期限なし
+      pending_pledge: 確認待ちの入金予定
+      pending_count:
+        one: 確認待ち1件
+        other: "確認待ち%{count}件"
+      footer_no_pledges: 確認できた入金予定はまだありません
+      footer_last_today: 最後に入金を確認した日：今日
+      footer_last_days:
+        one: 最後に入金を確認した日：1日前
+        other: "最後に入金を確認した日：%{count}日前"
+    form:
+      target_modes:
+        fixed: 金額で指定
+        months_of_expenses: 支出の月数で指定
+      progress_basis_locked: この目標の進捗は、完了した時点で固定されています。計算方法を変えるには、目標を再開するか元に戻してください。
+      progress_bases:
+        balance:
+          label: 口座の現在の評価額
+          hint: 時価で計算します。運用の損益も進捗に含まれます。
+        contributions:
+          label: 入金した額だけ
+          hint: 差し引きの入金額で計算します。相場による損益は含みません。
+      kinds:
+        one_off:
+          hint: 目的のために貯め、使ったら完了にします。
+          label: 一度きりの目標
+        maintained:
+          hint: 生活防衛資金のように、保っておく残高です。完了にはなりません。
+          label: 維持する準備資金
+      create: 目標を作成
+      save: 変更を保存
+      suggested_with_date: "期限までに達成するには、{accounts}で月{monthly}を積み立ててください。"
+      suggested_no_date: 期限を設定すると、達成時期の見通しを表示できます。
+      errors:
+        name_required: 目標の名前を入力してください。
+        amount_required: 0より大きい目標額を入力してください。
+        accounts_required: 積立に使う口座を1つ以上選んでください。
+      earmark:
+        headroom: "この口座には、あと{left}を割り当てられます。"
+        converted: "この割り当ては約{amount}です。"
+        prorata: "この口座を使う目標の合計は{total}ですが、残高は{balance}です。進捗は割り当て額の比率に応じて計算されます。"
+        whole_balance: この口座では、ほかの割り当てを除いた残りをこの目標に使います。
+        whole_balance_alone: "この目標には、この口座の残高すべてを使います。"
+      fields:
+        target_mode: 目標残高の決め方
+        target_months: 支出の月数
+        target_months_hint: 毎月1日に、月間支出の中央値から計算し直します。
+        name: 名前
+        name_placeholder: 生活防衛資金、住宅の頭金など
+        target_amount: 目標額
+        target_balance: "目標残高"
+        target_balance_pending: "保存時に計算します"
+        target_balance_hint: "月間支出の中央値に、上の月数を掛けた額です。毎月更新されます。"
+        target_date: 期限
+        expected_annual_return: 想定する年間利回り（%）
+        expected_annual_return_placeholder: "0"
+        expected_annual_return_balance_trend: 割り当てた口座の残高の推移には、すでに値上がり分が含まれています。
+        expected_annual_return_hint: 任意です。割り当てた口座の想定年利で、毎月の複利で計算します。預金の場合は空欄にしてください。「入金した額だけ」で計算する場合は使いません。
+        color: 色
+        notes: メモ（任意）
+        notes_placeholder: 将来の自分へのメモ
+        funding_accounts: 積立に使う口座
+        progress_basis: 進捗の計算方法
+        funding_accounts_hint: これらの口座の残高（または割り当てた分）が、この目標の残高になります。
+        whole_balance: "空欄：残高すべて"
+        earmark_for: "%{account}の割り当て額"
+        earmark_hint: 金額を空欄にすると、その口座の残高すべてを割り当てます。
+        currency_conversion_hint: "口座ごとに通貨が異なっていてもかまいません。合計は%{currency}に換算され、割り当て額は各口座の通貨のままになります。"
+      subtypes:
+        checking: 普通預金
+        savings: 貯蓄預金
+        hsa: 医療貯蓄口座（HSA）
+        cd: 定期預金
+        money_market: マネーマーケット口座
+        other: その他

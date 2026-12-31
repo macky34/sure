@@ -1,0 +1,7 @@
+---
+ja:
+  other_liabilities:
+    edit:
+      edit: "%{account}を編集"
+    new:
+      title: 負債の情報を入力

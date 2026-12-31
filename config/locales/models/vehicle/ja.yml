@@ -1,0 +1,15 @@
+---
+ja:
+  activerecord:
+    attributes:
+      # 口座フォームのエラーメッセージで使う、車両の項目名。
+      account/accountable:
+        purchase_date: 購入日
+      vehicle:
+        purchase_date: 購入日
+    errors:
+      models:
+        vehicle:
+          attributes:
+            purchase_date:
+              must_precede_entries: は、口座の最も古い記録より前の日付にしてください

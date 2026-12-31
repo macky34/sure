@@ -1,0 +1,31 @@
+---
+ja:
+  tags:
+    create:
+      created: タグを作成しました
+      error: 'タグを作成できませんでした：%{error}'
+    destroy:
+      deleted: タグを削除しました
+    destroy_all:
+      all_deleted: すべてのタグを削除しました
+    edit:
+      edit: タグを編集
+    form:
+      placeholder: タグ名
+    index:
+      empty: タグがまだありません
+      new: タグを追加
+      tags: タグ
+      delete_all: すべて削除
+    menu:
+      label: タグを編集
+    new:
+      new: タグを追加
+    summary:
+      add: タグを付ける
+      title: 'タグ：%{names}'
+    tag:
+      delete: 削除
+      edit: 編集
+    update:
+      updated: タグを更新しました

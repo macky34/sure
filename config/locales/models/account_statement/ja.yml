@@ -1,0 +1,30 @@
+---
+ja:
+  activerecord:
+    attributes:
+      account_statement:
+        account: 口座
+        account_last4_hint: 口座番号の下4桁
+        account_name_hint: 口座名の手がかり
+        closing_balance: 期末残高
+        content_sha256: ファイルのハッシュ値
+        currency: 通貨
+        filename: ファイル名
+        institution_name_hint: 金融機関の手がかり
+        opening_balance: 期首残高
+        original_file: 明細ファイル
+        period_end_on: 期間の終了日
+        period_start_on: 期間の開始日
+    errors:
+      models:
+        account_statement:
+          attributes:
+            checksum:
+              duplicate_statement_file: は、すでにアップロードされています
+            content_sha256:
+              duplicate_statement_file: は、すでにアップロードされています
+            original_file:
+              invalid_format: は、PDF、CSV、XLSXのいずれかにしてください
+              too_large: が大きすぎます。上限は%{max_mb}MBです
+            period_end_on:
+              on_or_after_start: は、期間の開始日以降にしてください

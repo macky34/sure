@@ -1,0 +1,23 @@
+---
+ja:
+  entries:
+    create:
+      success: 記録を作成しました
+    destroy:
+      success: 記録を削除しました
+    empty:
+      description: 記録を追加するか、絞り込みや検索の条件を変えてみてください
+      title: 記録が見つかりません
+    loading:
+      loading: 記録を読み込んでいます...
+    update:
+      success: 記録を更新しました
+    unlock:
+      success: 保護を解除しました。次回の同期で更新される場合があります。
+    protection:
+      tooltip: 同期から保護されています
+      title: 同期から保護されています
+      description: この記録への編集は、連携サービスの同期で上書きされません。
+      locked_fields_label: "保護されている項目："
+      unlock_button: 同期での更新を許可
+      unlock_confirm: 同期によるこの記録の更新を許可しますか？次回の同期で、変更した内容が上書きされる場合があります。

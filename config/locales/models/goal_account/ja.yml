@@ -1,0 +1,9 @@
+---
+ja:
+  activerecord:
+    errors:
+      models:
+        goal_account:
+          attributes:
+            base:
+              account_already_fully_earmarked: この口座の残高は、すべて「%{goal_name}」に割り当てられています。分けて使うには、金額を入力してください。

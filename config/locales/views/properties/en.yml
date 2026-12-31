@@ -139,6 +139,24 @@ en:
       link_failed: "%{provider} couldn't value this property, so it wasn't linked. Check that the address is correct, then try again."
       not_linkable: "This property can't be linked to that provider. Check that its address is complete and in a supported country, and that the account currency matches the provider."
     subtypes:
+      single_family_home:
+        short: Single Family Home
+        long: Single Family Home
+      multi_family_home:
+        short: Multi-Family Home
+        long: Multi-Family Home
+      condominium:
+        short: Condo
+        long: Condominium
+      townhouse:
+        short: Townhouse
+        long: Townhouse
+      investment_property:
+        short: Investment Property
+        long: Investment Property
+      second_home:
+        short: Second Home
+        long: Second Home
       apartment:
         short: Apartment
         long: Apartment

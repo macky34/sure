@@ -1572,4 +1572,16 @@ class GoalsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to goals_path
     assert_equal I18n.t("goals.errors.not_found"), flash[:alert]
   end
+
+  test "new names funding account types in the user's language" do
+    crypto = accounts(:crypto)
+    crypto.accountable.update!(subtype: "exchange")
+    @user.update!(locale: "ja")
+
+    get new_goal_url
+
+    assert_response :success
+    assert_includes response.body, "取引所"
+    assert_not_includes response.body, "Exchange ·"
+  end
 end

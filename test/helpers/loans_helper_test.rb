@@ -45,4 +45,17 @@ class LoansHelperTest < ActionView::TestCase
 
     assert_equal english, untranslated
   end
+
+  test "labels a known rate type in the current locale" do
+    assert_equal "Variable", loan_rate_type_label(Loan.new(rate_type: "variable"))
+    I18n.with_locale(:ja) { assert_equal "変動金利", loan_rate_type_label(Loan.new(rate_type: "variable")) }
+  end
+
+  test "falls back to the stored value for a rate type the form does not know" do
+    assert_equal "Arm", loan_rate_type_label(Loan.new(rate_type: "arm"))
+  end
+
+  test "has no label without a rate type" do
+    assert_nil loan_rate_type_label(Loan.new(rate_type: nil))
+  end
 end

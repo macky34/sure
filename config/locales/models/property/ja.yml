@@ -1,0 +1,12 @@
+---
+ja:
+  activerecord:
+    attributes:
+      property:
+        cost_tag: 費用のタグ
+    errors:
+      models:
+        property:
+          attributes:
+            cost_tag:
+              other_family: には、自分のタグを選んでください

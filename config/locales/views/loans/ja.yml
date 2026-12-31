@@ -1,0 +1,164 @@
+---
+ja:
+  loans:
+    edit:
+      edit: "%{account}を編集"
+      stale_rate_schedule: このフォームの内容は最新ではありません。ローンを読み込み直してから、もう一度変更してください。変更は保存されていません。
+    form:
+      interest_rate: 金利
+      interest_rate_placeholder: '5.25'
+      initial_balance: 当初の借入額
+      day_count_convention: 利息の計算基準
+      day_count_convention_actual_365: 実日数/365
+      day_count_convention_actual_actual: 実日数/実日数
+      day_count_convention_hint: 各期間を1年に対してどう数えるかの基準です。実日数/365は月の日数に応じて計算し、イギリスやオーストラリアの住宅ローンで一般的です。30/360は毎月、年利の12分の1で計算し、Sureが従来から使っている基準です。
+      day_count_convention_thirty_360: 30/360（毎月12分の1）
+      rate_type: 金利の種類
+      term_months: 返済期間（か月）
+      term_months_placeholder: '360'
+      none: なし
+      subtype_prompt: ローンの種類を選択
+      subtype_none: なし
+      rate_type_adjustable: 固定期間選択型
+      rate_type_fixed: 固定金利
+      rate_type_variable: 変動金利
+      rate_changes: 金利の変更
+      rate_changes_hint: 各行の金利は、適用開始日から次の変更日まで使われます。同じ日付をもう一度入力すると、行は追加されず置き換わります。
+      rate_changes_empty: 金利の変更は記録されていません。上の金利で計算します。
+      rate_change_effective_date: 適用開始日
+      rate_change_rate: 金利
+      rate_change_add: 金利の変更を追加
+      rate_change_remove: 削除
+      start_date: 借入日
+      start_date_hint: 融資が実行された日です。新しいローンの残高履歴は、開始残高の日付ではなくこの日から始まります。空欄にすると、開始残高の日付を使います。
+      down_payment: 頭金
+      insurance_rate: 保険料率
+      insurance_rate_placeholder: '0.36'
+      insurance_rate_hint: 年率です。返済とあわせて毎月かかります。定額型は当初の借入額、逓減型は残りの借入額に対して計算します。
+      insurance_rate_type: 保険の種類
+      insurance_rate_type_decreasing_life: 逓減型
+      insurance_rate_type_level_term: 定額型
+      principal_only_transfers: 紐づけた振替は元金のみ
+      principal_only_transfers_hint: 元金だけを振替にして、利息を別に記録している場合にオンにしてください。返済額の全額を振替にしている場合は、オフのままにしてください。
+    new:
+      title: ローンの情報を入力
+    overview:
+      interest_rate: 金利
+      monthly_payment: 毎月の返済額
+      not_applicable: 該当なし
+      original_payoff_date: 当初の完済予定日
+      original_principal: 当初の借入額
+      remaining_principal: 残りの借入額
+      term: 返済期間
+      type: 種類
+      unknown: 不明
+    subtypes:
+      auto:
+        long: 自動車ローン
+        short: 自動車ローン
+      business:
+        long: 事業性ローン
+        short: 事業性ローン
+      home_equity:
+        long: 不動産担保ローン
+        short: 不動産担保
+      line_of_credit:
+        long: カードローン・融資枠
+        short: カードローン・融資枠
+      mortgage:
+        long: 住宅ローン
+        short: 住宅ローン
+      other:
+        long: その他のローン
+        short: その他のローン
+      student:
+        long: 教育ローン・奨学金
+        short: 教育ローン・奨学金
+    tabs:
+      extra_repayments:
+        amount_label: 繰上返済額
+        amount_placeholder: "0.00"
+        apply: 適用
+        baseline_not_cleared: 現在の返済額では当初の満期までに完済できず、%{balloon}が残ります。そのため、短縮できる期間や節約できる利息は比べられません。この繰上返済を加えると、上の日付に完済します。
+        clear: クリア
+        comparison_basis: 今日の残高から、繰上返済をせずに現在の返済額を払い続けた場合と比べています。
+        dated_note: 毎週または2週間ごとの繰上返済は、支払ったあとの次の返済日に反映します。そのため、実際に節約できる利息は表示より多い場合があります。
+        extra: 繰上返済
+        extra_not_cleared: この繰上返済を加えても、当初の満期までに完済できません。金額を増やしてみてください。
+        frequencies:
+          fortnightly: 2週間ごと
+          monthly: 毎月
+          weekly: 毎週
+        frequency_label: 頻度
+        interest_saved: 節約できる利息
+        intro: 通常の返済に加えて、毎週、2週間ごと、または毎月の繰上返済をした場合に、完済がどれだけ早まり、利息をどれだけ節約できるかを確認できます。
+        invalid_amount: 0以上の金額を数字で入力してください。
+        invalid_frequency: 毎週、2週間ごと、毎月のいずれかを選んでください。
+        months_sooner:
+          zero: 同じ月に完済
+          one: "%{count}か月早い"
+          other: "%{count}か月早い"
+        no_scheduled_repayments: 返済予定は残っていませんが、残高があります。そのため、繰上返済を加える対象の返済がありません。
+        not_applicable: このローンに残高はないため、繰上返済の試算はできません。
+        payoff_with_extra: 繰上返済した場合の完済日
+        revised_schedule: 変更後の返済予定
+        revised_schedule_intro: 繰上返済を含めた、完済までの各回の返済です。「返済額」は通常の返済、「繰上返済」はその期間に追加する額です。
+        total_cost: 今日からの総支払額
+        total_cost_not_cleared: 当初の満期までに完済できません
+        total_cost_saved: "繰上返済しない場合より%{amount}少ない"
+        variable_rate_notice: このローンは金利が変わります。記録済みの金利の変更は反映していますが、まだ記録していない変更があると、この数字は変わります。
+      repayment_progress:
+        estimated_interest: 利息は返済予定からの見込みです。
+        incomplete_data: ローンの通貨に換算できない返済があるため、この合計は正確でない場合があります。
+        instalment: "%{number}回目の返済 · %{date}"
+        insurance: 保険料
+        interest: 利息
+        of_original: "/ %{amount}"
+        paid_so_far: これまでの返済 · %{date}
+        principal: 元金
+        principal_and_interest: 元金＋利息
+        repaid: 返済済み
+        total: 合計
+      schedule:
+        date: 日付
+        description: 当初の借入額、金利、返済期間をもとに、%{start_date}からの予定を計算しています。繰上返済は反映していません。
+        variable_rate_notice: このローンは金利が変わります。記録した変更のたびに、当初の完済予定日は変えずに返済額を計算し直します。まだ記録していない変更があると、この数字は変わります。
+        opening_payment: 初回の返済額
+        forecasted_payoff_date: 完済の見込み日
+        forecasted_payoff_not_converged: 現在の返済額では完済できません
+        interest: 利息
+        monthly_payment: 毎月の返済額
+        not_applicable: 該当なし
+        number: "#"
+        payment: 返済額
+        principal: 元金
+        remaining_balance: 残高
+        total_cost: 総支払額
+        total_interest: 利息の合計
+      overview:
+        insurance_rate_only: "年%{rate}"
+        interest_rate: 金利
+        leverage: レバレッジ
+        leverage_band_conservative: 低め
+        leverage_band_high: 高め
+        leverage_band_moderate: 標準的
+        leverage_multiple: "%{ratio}倍"
+        loan_to_value: "融資比率%{percentage}（購入価格に対する割合）"
+        monthly_payment: 毎月の返済額
+        not_applicable: 該当なし
+        original_payoff_date: 当初の完済予定日
+        original_principal: 当初の借入額
+        remaining_principal: 残りの借入額
+        total_cost: 総支払額
+        total_cost_with_insurance: 総支払額（保険料込み）
+        total_insurance: 保険料
+        term: 返済期間
+        term_months:
+          one: 1か月
+          other: "%{count}か月"
+        term_years:
+          one: 1年
+          other: "%{count}年"
+        type: 種類
+        unknown: 不明
+        edit_loan_details: "ローンの情報を編集"

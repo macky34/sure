@@ -1,0 +1,179 @@
+---
+ja:
+  properties:
+    edit:
+      edit: "%{account}を編集"
+      title: 不動産を手動で入力
+    form:
+      address_line1: 番地
+      address_line1_placeholder: 1-2-3
+      area: 延床面積
+      area_placeholder: '80'
+      area_unit: 面積の単位
+      country: 国
+      country_placeholder: JP
+      locality: 市区町村
+      locality_placeholder: 千代田区
+      none: なし
+      postal_code: 郵便番号
+      postal_code_placeholder: 100-0001
+      region: 都道府県
+      region_placeholder: 東京都
+      subtype_prompt: 不動産の種類を選択
+      year_built: 建築年
+      year_built_placeholder: '2000'
+    avm_providers:
+      rentcast: RentCast
+      realie: Realie
+      chimnie: Chimnie
+      terrascoutx: TerraScoutX
+    new:
+      title: 不動産を手動で入力
+      next: "次へ"
+      avm_option: "%{provider}で追加"
+      avm_title: "%{provider}で不動産を追加"
+      avm_description: "不動産の名前と住所を入力してください。%{provider}が物件の情報と推定時価を調べます。"
+      avm_us_only: "%{provider}が対応しているのは、アメリカにある不動産だけです。"
+      avm_uk_only: "%{provider}が対応しているのは、イギリスにある居住用不動産だけです。"
+      avm_uprn_label: "UPRN"
+      avm_uprn_placeholder: "100023336956"
+      avm_uprn_help: "UPRN（最大12桁）は、イギリスのすべての住所に付けられた固有の番号です。GeoPlaceのfindmyaddress.co.ukで調べるか、地元の自治体に問い合わせてください。%{provider}はこの番号を使って、無料で不動産を評価します。"
+      avm_county_label: "郡（任意）"
+      avm_town_label: "市町村"
+      avm_postcode_label: "郵便番号"
+      avm_submit: "物件を調べる"
+      avm_preview_title: "物件の情報を確認"
+      avm_preview_description: "%{provider}で見つかった情報です。追加する前に内容を確認してください。まだ何も作成されていません。"
+      avm_descriptions:
+        terrascoutx: "不動産の名前と住所を入力してください。%{provider}が物件の情報と、最新の課税台帳にある郡の評価額を調べます。これは現在の時価の推定ではありません。"
+      avm_roll_value_notes:
+        terrascoutx: "%{provider}が示すのは、最新の課税台帳にある郡の評価額です。現在の時価の推定ではないため、実際の売却価格とは異なる場合があります。"
+      avm_preview_no_record: "%{provider}ではこの住所の物件が見つからなかったため、周辺地域をもとにした推定額を表示しています。続ける前に、住所をもう一度確認してください。"
+      avm_preview_back: "戻る"
+      avm_preview_uprn: "UPRN"
+      avm_preview_range: "推定額の範囲"
+      avm_preview_confidence: "信頼度"
+      avm_confidence:
+        high: "高"
+        medium: "中"
+        low: "低"
+      avm_attribution_chimnie: "Valuation data from Chimnie. Contains OS data © Crown copyright and database right, Royal Mail data © Royal Mail copyright and database right, and HM Land Registry data © Crown copyright and database right, licensed under the Open Government Licence v3.0."
+      avm_preview_confirm: "不動産を追加"
+    address:
+      title: "不動産を手動で入力"
+      address_line1_label: "番地"
+      address_line1_placeholder: "1-2-3"
+      city_label: "市区町村"
+      city_placeholder: "千代田区"
+      state_region_label: "都道府県"
+      state_region_placeholder: "東京都"
+      postal_code_label: "郵便番号"
+      postal_code_placeholder: "100-0001"
+      country_label: "国"
+      country_placeholder: "日本"
+      save: "保存"
+    balances:
+      title: "不動産を手動で入力"
+      market_value_label: "推定時価"
+      market_value_tooltip: "不動産の推定時価です。不動産情報サイトなどで調べられますが、正確な金額ではありません。"
+      purchase_date_label: "購入日"
+      save: "保存"
+      next: "次へ"
+    overview_fields:
+      notes_label: "メモ"
+      notes_placeholder: "登記や地番の番号、権利証の情報、司法書士など"
+      name_label: "名前"
+      name_placeholder: "別荘"
+      subtype_prompt: "種類を選択"
+      property_type_label: "不動産の種類"
+      year_built_label: "建築年（任意）"
+      year_built_placeholder: "1990"
+      area_label: "面積（任意）"
+      area_placeholder: "80"
+      square_feet: "平方フィート"
+      square_meters: "平方メートル"
+      area_unit_label: "面積の単位"
+      cost_tag_label: "費用のタグ（任意）"
+      cost_tag_prompt: "なし"
+      cost_tag_hint: "登記費用や税金など、このタグを付けた入出金を、不動産の取得費に含めます。"
+    overview:
+      living_area: 延床面積
+      market_value: 時価
+      purchase_price: 購入価格
+      trend: 推移
+      unknown: 不明
+      year_built: 建築年
+    tabs:
+      overview:
+        living_area: 延床面積
+        market_value: 時価
+        purchase_price: 購入価格
+        trend: 推移
+        trend_in_currency: "推移（%{currency}）"
+        rate_unavailable: "為替レートを取得できません"
+        purchase_costs: 購入時の諸費用
+        purchase_costs_in_currency: "購入時の諸費用（%{currency}）"
+        cost_transactions:
+          one: "%{tag}のタグが付いた入出金1件"
+          other: "%{tag}のタグが付いた入出金%{count}件"
+        cost_basis: 取得費
+        cost_basis_in_currency: "取得費（%{currency}）"
+        gain_after_costs: 諸費用を引いた損益
+        gain_after_costs_in_currency: "諸費用を引いた損益（%{currency}）"
+        unknown: 不明
+        year_built: 建築年
+        edit_account_details: "口座の情報を編集"
+        refresh_valuation: "評価額を更新"
+        valuation_source: "%{provider}による評価、最終更新日 %{date}"
+        link_valuation: "%{provider}で評価額を自動更新"
+        link_valuation_description: "この不動産の評価額は、手動でのみ更新されます。"
+    update_balances:
+      invalid_currency: "一覧から通貨を選んでください。"
+      invalid_purchase_date: "購入日には、過去30年以内で今日までの日付を入力してください。"
+    refresh_valuation:
+      queued: "評価額の更新を始めました。まもなく新しい金額が表示されます。"
+      not_linked: "この不動産は、評価サービスと連携していません。"
+      not_configured: "%{provider}が設定されていません。評価額を更新するには、「設定」→「セルフホスト」でAPIキーを追加してください。"
+    link_valuation:
+      linked: "%{provider}と連携し、不動産の評価額を更新しました。"
+      link_failed: "%{provider}でこの不動産を評価できなかったため、連携しませんでした。住所が正しいか確認して、もう一度お試しください。"
+      not_linkable: "この不動産は、そのサービスと連携できません。住所がすべて入力されていて対応国にあること、口座の通貨がサービスの通貨と同じであることを確認してください。"
+    subtypes:
+      single_family_home:
+        short: 一戸建て
+        long: 一戸建て
+      multi_family_home:
+        short: 集合住宅（一棟）
+        long: 集合住宅（一棟）
+      condominium:
+        short: 分譲マンション
+        long: 分譲マンション
+      townhouse:
+        short: 長屋・連棟住宅
+        long: 長屋・連棟住宅
+      investment_property:
+        short: 投資用
+        long: 投資用不動産
+      second_home:
+        short: 別荘
+        long: 別荘・セカンドハウス
+      apartment:
+        short: 賃貸マンション・アパート
+        long: 賃貸マンション・アパート
+      plot:
+        short: 土地
+        long: 土地
+      commercial:
+        short: 商業用
+        long: 商業用不動産
+      rented:
+        short: 賃貸用
+        long: 賃貸用不動産
+      agri_land:
+        short: 農地
+        long: 農地
+    form_tabs:
+      address: 住所
+      aria_label: 不動産の情報
+      overview: 概要
+      value: 評価額
