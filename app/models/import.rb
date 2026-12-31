@@ -1074,8 +1074,10 @@ class Import < ApplicationRecord
         detected_encoding = detection["encoding"]
         confidence = detection["confidence"]
 
+        if japanese_shift_jis?(detected_encoding)
+          self.raw_file_str = raw_file_str.dup.force_encoding(Encoding::Windows_31J).encode("UTF-8", invalid: :replace, undef: :replace)
         # Only convert if we have reasonable confidence in the detection
-        if detected_encoding && confidence > 0.75
+        elsif detected_encoding && confidence > 0.75
           # Force encoding and convert to UTF-8
           self.raw_file_str = raw_file_str.force_encoding(detected_encoding).encode("UTF-8", invalid: :replace, undef: :replace)
         else
@@ -1089,6 +1091,20 @@ class Import < ApplicationRecord
         # Handle encoding errors by falling back to common encodings
         try_common_encodings
       end
+    end
+
+    # rchardet's confidence grows with the amount of Japanese text, so a file with
+    # one or two rows scores below the general threshold. Windows-31J is the
+    # superset banks export, with characters such as "㈱" and "①" that strict
+    # Shift_JIS lacks. Two full-width Japanese characters in a row tell it apart
+    # from single-byte European text that happens to form valid Shift_JIS.
+    def japanese_shift_jis?(detected_encoding)
+      return false unless detected_encoding.to_s.casecmp?("SHIFT_JIS")
+
+      text = raw_file_str.dup.force_encoding(Encoding::Windows_31J)
+      return false unless text.valid_encoding?
+
+      text.encode("UTF-8", invalid: :replace, undef: :replace).match?(/[\p{Hiragana}\p{Han}ァ-ヶー]{2}/)
     end
 
     # PostgreSQL text columns cannot store NUL bytes. Strip them after the

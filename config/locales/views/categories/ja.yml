@@ -1,0 +1,75 @@
+---
+ja:
+  categories:
+    bootstrap:
+      success: 標準カテゴリを作成しました
+    locked: カテゴリはロックされています。新しいカテゴリを追加するには、ロックを解除してください。
+    toggle_lock:
+      locked: カテゴリをロックしました
+      unlocked: カテゴリのロックを解除しました
+    category:
+      delete: カテゴリを削除
+      edit: カテゴリを編集
+    create:
+      success: カテゴリを作成しました
+    destroy:
+      success: カテゴリを削除しました
+    edit:
+      edit: カテゴリを編集
+    form:
+      placeholder: カテゴリ名
+      name_label: 名前
+      unassigned: （未設定）
+      parent_category_label: 親カテゴリ（任意）
+      trigger_label: 色とアイコンを選択
+      color: 色
+      icon: アイコン
+      auto_adjust: 自動調整してください。
+      poor_contrast: 文字が見えにくい色です。より濃い色を選ぶか、
+    destroy_all:
+      success: すべてのカテゴリを削除しました
+    index:
+      bootstrap: 標準カテゴリを使う（推奨）
+      categories: カテゴリ
+      categories_expenses: 支出のカテゴリ
+      categories_incomes: 収入のカテゴリ
+      delete_all: すべて削除
+      empty: カテゴリがありません
+      lock_categories: カテゴリの作成をロック
+      locked_message: カテゴリの作成はロックされています。インポートと銀行の同期では引き続き追加されます。
+      merge: カテゴリを統合
+      new: 新しいカテゴリ
+      unlock_categories: カテゴリ作成のロックを解除
+    merge:
+      title: カテゴリを統合
+      description: 統合先と、統合するカテゴリを選んでください。該当する入出金と予算は統合先に移ります。
+      target_label: 統合先
+      select_target: 統合先のカテゴリを選択...
+      sources_label: 統合するカテゴリ
+      sources_hint: 選択したカテゴリは、入出金と予算を統合先に移した後に削除されます。統合先は選ばないでください。
+      submit: 選択したカテゴリを統合
+    new:
+      new_category: 新しいカテゴリ
+    perform_merge:
+      success:
+        one: "カテゴリ%{count}件を統合しました"
+        other: "カテゴリ%{count}件を統合しました"
+      no_categories_selected: 統合するカテゴリが選択されていません
+      target_not_found: 統合先のカテゴリが見つかりません
+      invalid_categories: 選択したカテゴリが正しくありません
+      target_selected_as_source: 統合先と統合するカテゴリには、別々のものを選んでください。
+    update:
+      success: カテゴリを更新しました
+    virtual:
+      transfer: 振替
+      payment: 返済
+      trade: 売買
+  category:
+    dropdowns:
+      show:
+        bootstrap: 標準カテゴリを作成
+        empty: カテゴリがありません
+        match_transfer: 振替・返済と紐づける
+        one_time: "一時的な%{type}"
+        income: 収入
+        expense: 支出

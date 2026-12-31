@@ -13,6 +13,7 @@ module InterfaceLocales
     "ca",   # Catalan
     "ro",   # Romanian
     "ru",   # Russian
+    "ja",   # Japanese
     "pl",   # Polish
     "pt-PT", # Portuguese (Portugal)
     "pt-BR", # Brazilian Portuguese

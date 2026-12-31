@@ -1,0 +1,24 @@
+---
+ja:
+  activerecord:
+    attributes:
+      import:
+        col_sep: 列の区切り文字
+        col_seps:
+          comma: カンマ（,）
+          semicolon: セミコロン（;）
+        currency: 通貨
+        number_format: 数値の形式
+    errors:
+      models:
+        import:
+          duplicate_headers: "CSVの見出しが重複しています: %{columns}"
+          attributes:
+            raw_file_str:
+              invalid_csv_format: は正しいCSV形式ではありません
+        import/row:
+          attributes:
+            entity_type:
+              unsupported_trade_activity: はBuy、Sell、Dividend、Interest、Feeのいずれかにしてください
+            amount:
+              required_for_trade_activity: はDividend、Interest、Feeの行に必要です

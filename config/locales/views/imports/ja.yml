@@ -1,0 +1,688 @@
+---
+ja:
+  import:
+    qif_category_selections:
+      update:
+        success: カテゴリとタグを保存しました。
+      show:
+        title: 設定と選択
+        description: "検出した日付の形式を確認し、QIFファイルから%{product_name}に取り込むカテゴリとタグを選んでください。"
+        categories_heading: カテゴリ
+        categories_found:
+          one: カテゴリが1件見つかりました
+          other: "カテゴリが%{count}件見つかりました"
+        category_name_col: カテゴリ名
+        transactions_col: 入出金
+        tags_heading: タグ
+        tags_found:
+          one: タグが1件見つかりました
+          other: "タグが%{count}件見つかりました"
+        tag_name_col: タグ名
+        txn_count:
+          one: 1件
+          other: "%{count}件"
+        split_warning_title: 分割された入出金があります
+        split_warning_description: このQIFファイルには分割された入出金が含まれています。取り込む前に、下の分割カテゴリとタグを確認してください。
+        split_badge: 分割
+        selection_list_changed_title: カテゴリとタグが変わりました
+        selection_list_changed_description: 新しい日付の形式では、含まれるカテゴリやタグが異なります。すべて選択した状態に戻したので、下の選択を確認してください。
+        unknown_account_type_name: "「%{type}」"
+        unknown_account_type_title:
+          one: 不明な口座の種類
+          other: 不明な口座の種類
+        unknown_account_type_description:
+          one: "このQIFファイルには、%{product_name}が対応していない口座の種類%{types}が含まれています。その入出金は、預金口座として取り込みます。"
+          other: "このQIFファイルには、%{product_name}が対応していない口座の種類%{types}が含まれています。その入出金は、預金口座として取り込みます。"
+        skipped_future_entries_title:
+          one: 明日以降の日付の1件を除外しました
+          other: "明日以降の日付の%{count}件を除外しました"
+        skipped_future_entries_description: "%{product_name}は、支払い予定や株式の権利確定など、未来の日付のデータを取り込めません。後で追加するには、その日を過ぎてから該当する日付だけをエクスポートしてください。"
+        empty_state_primary: このQIFファイルにはカテゴリもタグもありません。
+        empty_state_secondary: すべての入出金を、カテゴリとタグなしで取り込みます。
+        submit: 確認へ進む
+    cleans:
+      show:
+        not_configured: 先にインポートの設定を行ってください。
+        description: 下の表でデータを編集してください。赤いセルは正しくない値です。
+        errors_notice: データにエラーがあります。エラーにカーソルを合わせると詳細を確認できます。
+        errors_notice_mobile: データにエラーがあります。エラーの印を押すと詳細を確認できます。
+        title: データを整える
+        data_cleaned: データの確認が終わりました
+        next_step: 次へ
+        all_rows: すべての行
+        error_rows: エラーのある行
+    configurations:
+      update:
+        success: インポートを設定しました。
+        monarch_success: 口座の選択を保存しました。
+      monarch:
+        title: Monarchの口座を確認
+        description: 口座ごとに、取り込み先、種類、取り込む内容を選んでください。
+        help_title: 各項目の説明
+        help_account: "新しい口座（名前は自由）か、既存の手入力の口座に取り込めます。既存の口座では、名前、種類、元のデータは変わりません。開始残高がMonarchの履歴の途中にある場合は、履歴の始まりに移ります。状態は、選択した「状態」に従います。保有銘柄や売買のある口座には取り込めません。"
+        help_closed: "解約した口座は、状態を「解約済み」にしてください。Monarchの最後の残高の翌日に残高が0になり、現在の残高には表示されませんが、純資産の履歴には残ります。「動きなし」は過去%{days}日間に入出金がなかった口座で、解約済みとは限りません。"
+        help_transactions: 残高の履歴だけを取り込む場合は、入出金を無効にしてください。
+        help_balance: 「今日の残高」には、Monarchの最新の残高が入っています。古い場合は変更すると、今日の残高として記録されます。カードやローンの借入額は、正の数で入力してください。
+        table_label: Monarchの口座
+        import_column: 取り込む
+        account_column: 口座名
+        destination_column: 取り込み先
+        type_column: 種類
+        status_column: 状態
+        status_open: 利用中
+        status_closed: 解約済み
+        toggle_all_label: "すべての口座の「%{column}」"
+        transactions_column: 入出金
+        balance_column: 今日の残高
+        import_label: "%{name}を取り込む"
+        destination_label: "%{name}の取り込み先"
+        name_label: "Sureでの%{name}の名前"
+        monarch_name: "Monarchでの名前: %{name}"
+        type_label: "%{name}の種類"
+        status_label: "%{name}は利用中"
+        transactions_label: "%{name}の入出金を取り込む"
+        balance_label: "%{name}の今日の残高"
+        new_account: 新しい口座
+        inactive: 動きなし
+        last_activity: "最後の入出金: %{date}"
+        no_activity: 入出金なし
+        no_transactions: なし
+        submit: 取り込み内容を確認
+      account_import:
+        leave_empty: 空欄のまま
+        default: 既定
+        entity_type: 種類
+        name: 名前
+        balance: 残高
+        currency: 通貨
+        balance_date: 残高の日付
+        date_format: 日付の形式
+        select_format: 形式を選択
+        apply_configuration: 設定を適用
+      transaction_import:
+        date_label: 日付
+        select_column: 列を選択
+        select_format: 形式を選択
+        amount_label: 金額
+        default: 既定
+        currency_label: 通貨
+        format_label: 形式
+        amount_type_strategy_label: 入金と出金の判定方法
+        select_strategy: 判定方法を選択
+        set: "選択:"
+        as_amount_type_column: を、入金か出金かを示す列にする
+        select_value: 値を選択
+        as_identifier_value: を、判定に使う値にする
+        treat_as_html: "「<span class=\"font-medium\">%{value}</span>」の扱い:"
+        income_inflow: 収入（入金）
+        expense_outflow: 支出（出金）
+        select_type: 種類を選択
+        leave_empty: 空欄のまま
+        account_label: 口座
+        name_label: 名前
+        category_label: カテゴリ
+        tags_label: タグ
+        notes_label: メモ
+        apply_configuration: 設定を適用
+        incomes_are_positive: 収入がプラス
+        incomes_are_negative: 収入がマイナス
+        amount_type_label: 金額の符号
+        select_convention: 符号の扱いを選択
+        date_format_label: 日付の形式
+        rows_to_skip_label: 先頭から読み飛ばす行数
+      trade_import:
+        select_column: 列を選択
+        date_label: 日付
+        quantity_label: 数量
+        buys_are_positive: 買付の数量がプラス
+        buys_are_negative: 買付の数量がマイナス
+        default: 既定
+        currency_label: 通貨
+        format_label: 形式
+        select_format: 形式を選択
+        ticker_label: ティッカー
+        leave_empty: 空欄のまま
+        stock_exchange_code_label: 取引所コード
+        price_label: 価格
+        account_label: 口座
+        name_label: 名前
+        activity_label: 取引の種類
+        amount_label: 金額
+        activity_hint: 種類がDividend、Interest、Feeの行は、金額の列の値で取り込みます。BuyとSellの行は数量と価格を使い、種類で売買の方向を決めます。数量の符号の設定は、種類のない行にのみ適用されます。
+        note_label: メモ
+        no_security_provider_warning: 銘柄の価格を取得するサービスが設定されていません。売買は取り込めますが、過去の価格は取得されません。設定画面で設定してください。
+        date_format_label: 日付の形式
+        apply_configuration: 設定を適用
+      category_import:
+        button_label: 続ける
+        description: 簡単なCSVファイル（データのエクスポートで作られるものなど）をアップロードしてください。列は自動で対応づけます。
+        instructions: 「続ける」を押すと、CSVを読み込んで確認へ進みます。
+      merchant_import:
+        button_label: 続ける
+        description: 支払先のCSVファイルをアップロードしてください。列は自動で対応づけます。
+        instructions: 「続ける」を押すと、CSVを読み込んで確認へ進みます。
+      mint_import:
+        date_format_label: 日付の形式
+        account_optional: 口座（任意）
+        amount: 金額
+        apply_configuration: 設定を適用
+        category_optional: カテゴリ（任意）
+        currency: 通貨
+        date: 日付
+        format: 形式
+        incomes_negative: 収入がマイナス
+        incomes_positive: 収入がプラス
+        intro: Mintのインポートは設定済みです。次へ進んでください。
+        leave_empty: 空欄のまま
+        name_optional: 名前（任意）
+        select_format: 形式を選択
+        tags_optional: タグ（任意）
+      actual_import:
+        preconfigured_notice: Actual Budgetのインポートは設定済みです。次へ進んでください。
+        leave_empty: 空欄のまま
+        date_label: 日付
+        date_format_label: 日付の形式
+        amount_label: 金額
+        signage_convention_label: 符号の扱い
+        incomes_are_negative: 収入がマイナス
+        incomes_are_positive: 収入がプラス
+        account_label: 口座（任意）
+        name_label: 支払先（任意）
+        category_label: カテゴリ（任意）
+        notes_label: メモ（任意）
+        apply_configuration: 設定を適用
+      ynab_import:
+        preconfigured_notice: YNABのインポートは設定済みです。次へ進んでください。
+        amount_notice: 金額は、OutflowとInflowの列から自動で判定します。
+        leave_empty: 空欄のまま
+        date_label: 日付
+        date_format_label: 日付の形式
+        account_label: 口座（任意）
+        name_label: 支払先（任意）
+        category_label: カテゴリ（任意）
+        notes_label: メモ（任意）
+        apply_configuration: 設定を適用
+      rule_import:
+        description: ルールのインポートを設定します。CSVの内容に基づいてルールを作成または更新します。
+        process_button: ルールを読み込む
+        process_help: 下のボタンを押すと、CSVを読み込んでルールの行を作成します。
+      show:
+        description: CSVの各列が、どの項目にあたるかを選んでください。
+        title: インポートを設定
+        template_found: 以前の設定が見つかりました
+        template_description: この口座の以前のインポート設定があります。今回のインポートにも適用しますか？
+        manually_configure: 手動で設定
+        apply_template: 以前の設定を適用
+        sample_caption: アップロードしたCSVのサンプル
+    confirms:
+      sure_import:
+        title: インポート内容を確認
+        description: エクスポートファイルから取り込むデータを確認してください。
+        summary: インポートの概要
+        empty_summary: 取り込めるデータがこのファイルに見つかりませんでした。ファイルが空か、形式が異なる可能性があります。各行は、対応する種類の「type」と「data」のキーを持つJSONオブジェクトにしてください。
+        publish_button: インポートを開始
+        cancel: キャンセル
+      mappings:
+        create_account: 口座を作成
+        csv_mapping_label: "CSVの%{mapping}"
+        sure_mapping_label: "%{product_name}の%{mapping}"
+        no_accounts: 口座がまだありません。CSVの（未設定）の行に使う口座を作成するか、データの確認に戻って口座名を入力してください。
+        rows_label: 行数
+        unassigned_account: 未設定の行に使う新しい口座が必要ですか？
+        next: 次へ
+      show:
+        invalid_data: 正しくないデータがあります。すべてのエラーがなくなるまで編集してください
+        account_mapping_description: "ファイルの口座を、%{product_name}の既存の口座に対応づけてください。新しい口座を追加したり、未設定のままにしたりすることもできます。"
+        account_mapping_title: 口座の対応づけ
+        account_type_mapping_description: "ファイルの口座の種類を、%{product_name}の種類に対応づけてください"
+        account_type_mapping_title: 口座の種類の対応づけ
+        category_mapping_description: "ファイルのカテゴリを、%{product_name}の既存のカテゴリに対応づけてください。新しいカテゴリを追加したり、未分類のままにしたりすることもできます。"
+        category_mapping_title: カテゴリの対応づけ
+        tag_mapping_description: "ファイルのタグを、%{product_name}の既存のタグに対応づけてください。新しいタグを追加したり、未設定のままにしたりすることもできます。"
+        tag_mapping_title: タグの対応づけ
+    uploads:
+      sample_csv:
+        unavailable: この種類のインポートにはサンプルCSVがありません。
+      handle_qif_upload:
+        qif_uploaded: QIFファイルをアップロードしました。
+        qif_account_required: QIFを取り込む口座を選択してください
+      update:
+        qif_uploaded: QIFファイルをアップロードしました。
+        qif_account_required: QIFを取り込む口座を選択してください
+        monarch_uploaded: Monarchのエクスポートをアップロードしました。
+        monarch_balances_required: Monarchの残高のエクスポートを選んでください。
+      show:
+        monarch_title: Monarchのエクスポートをアップロード
+        monarch_description: Monarchの口座、入出金、残高の履歴を取り込みます。
+        monarch_export_title: Monarchからデータをダウンロード
+        monarch_export_step_settings_html: "Web版のMonarchにログインし、%{link}を開きます。"
+        monarch_export_settings_link: Settings → Data
+        monarch_export_step_download: 入出金と口座残高の履歴を、それぞれCSVファイルでダウンロードします。
+        monarch_export_step_upload: 下でファイルを選びます。
+        monarch_export_help_html: "ダウンロード方法は、Monarchの%{link}に説明があります。"
+        monarch_export_help_link: ヘルプ記事
+        monarch_balances_label: 残高のエクスポート
+        monarch_transactions_label: 入出金のエクスポート
+        monarch_transactions_hint: 残高の履歴だけを取り込む場合は、入出金のエクスポートを選ばないでください。
+        monarch_upload_button: エクスポートをアップロード
+        csv_invalid: 見出し行と1行以上のデータがある、正しいCSVにしてください
+        drop_csv_title: CSVをドロップしてアップロード
+        drop_csv_subtitle: ファイルは自動でアップロードされます
+        upload_csv_tab: CSVをアップロード
+        copy_paste_tab: 貼り付け
+        account_optional_label: 口座（任意）
+        multi_account_import: 複数の口座を取り込む
+        upload_csv_button: CSVをアップロード
+        paste_csv_placeholder: CSVの内容をここに貼り付け
+        download_sample_csv: サンプルCSVをダウンロード
+        to_see_format: して、必要な形式を確認できます
+        qif_title: QIFファイルをアップロード
+        qif_description: 1口座分のファイルの場合は口座を選んでください。QIFに口座名が含まれる場合は、空欄のままにしてください。
+        qif_account_label: 口座
+        qif_account_placeholder: 口座を選択…
+        qif_file_prompt: してQIFファイルを追加
+        qif_file_hint: .qifファイルのみ
+        qif_submit: QIFをアップロード
+        browse: ファイルを選択
+        csv_file_prompt: してCSVファイルを追加
+        description: 下でCSVファイルを貼り付けるか、アップロードしてください。始める前に、下の表の説明を確認してください。
+        instructions_1: 取り込める列を示したCSVの例です。
+        instructions_2: CSVには見出し行が必要です
+        instructions_3: 列の名前は自由です。後の手順で対応づけます。
+        instructions_4: アスタリスク（*）の付いた列は必須です。
+        instructions_5: 数値に、カンマ、通貨記号、かっこを使わないでください。
+        title: データをインポート
+      sure_import:
+        title: エクスポートから取り込む
+        description: データのエクスポートに含まれるall.ndjsonファイルをアップロードすると、口座、入出金、カテゴリなどを復元できます。
+        drop_title: NDJSONをドロップしてアップロード
+        drop_subtitle: ファイルは自動でアップロードされます
+        browse: ファイルを選択
+        browse_hint: してall.ndjsonファイルを追加
+        upload_button: NDJSONをアップロード
+        hint_html: データのエクスポートZIPに含まれる<strong>all.ndjson</strong>ファイルをアップロードしてください
+        ndjson_invalid: 1件以上のデータがある、正しいNDJSONにしてください
+  imports:
+    configuration_locked: このインポートのデータはすでにSureに入っているため、ファイルと選択内容は変更できません。再試行して完了するか、削除して最初からやり直してください。
+    mapping_labels:
+      account_type: 口座の種類
+      account: 口座
+      category: カテゴリ
+      tag: タグ
+    dry_run_resources:
+      transactions: 入出金
+      balances: 残高
+      accounts: 口座
+      categories: カテゴリ
+      tags: タグ
+      rules: ルール
+      merchants: 支払先
+      recurring_transactions: 定期的な入出金
+      transfers: 振替
+      rejected_transfers: 却下した振替
+      trades: 売買
+      holdings: 保有銘柄
+      valuations: 評価額
+      budgets: 予算
+      budget_categories: 予算カテゴリ
+    column_labels:
+      date: 日付
+      amount: 金額
+      name: 名前
+      currency: 通貨
+      category: カテゴリ
+      tags: タグ
+      account: 口座
+      notes: メモ
+      qty: 数量
+      ticker: ティッカー
+      exchange: 取引所
+      price: 価格
+      entity_type: 種類
+      category_parent: 親カテゴリ
+      category_color: 色
+      category_icon: Lucideアイコン
+      merchant_color: 色
+      merchant_website: ウェブサイトのURL
+    summary:
+      title: インポートの概要
+      subtitle: "この明細書の各入出金が、%{account}でどう処理されたかを示します。"
+      subtitle_no_account: この明細書の各入出金が、どう処理されたかを示します。
+      extracted: 明細書の入出金
+      already_recorded: 記録済み
+      already_recorded_hint: この口座にあった入出金と一致したため、照合済みにしました。
+      imported: 新しく取り込み
+      awaiting_review: 取り込み待ち
+      fully_reconciled:
+        one: 新しく取り込むものはありません。明細書の入出金1件は、すでに記録されていました。
+        other: "新しく取り込むものはありません。入出金%{count}件は、すべて記録されていました。"
+      statement_evidence_html: "%{statement}と照合しました。"
+      close: 閉じる
+    update:
+      account_saved: 口座を保存しました。
+      account_locked: このインポートは反映済みのため、口座を変更できません。別の口座に取り込むには、先に取り消してください。
+      invalid_account: 口座が見つかりません。
+    publish:
+      started: インポートを開始しました。
+      enqueue_failed: インポートを開始できませんでした。データは反映されていません。もう一度お試しください。
+      already_claimed: このインポートはすでに処理中です。しばらくしてから確認してください。
+      max_rows_exceeded: "インポートの行数が上限の%{max}行を超えています。"
+      guest_new_categories_or_tags: ゲストはカテゴリやタグを作成できません。既存のものに対応づけるか、空欄のままにしてください。
+    revert:
+      started: インポートを取り消しています。
+    cancel:
+      cancelled: インポートを失敗として扱いました。インポート画面から再試行できます。
+      not_cancellable: 処理中の可能性があるため、今は失敗として扱えません。1時間動きがなければ、もう一度お試しください。
+    apply_template:
+      template_applied: 以前の設定を適用しました。
+      no_template_found: 以前の設定が見つかりません。手動で設定してください。
+    destroy:
+      deleted: インポートを削除しました。
+    failure:
+      title: インポートに失敗しました
+      description: ファイルの形式にエラーがないか、必須項目がすべて入力されているかを確認して、もう一度お試しください。
+      try_again: 再試行
+    success:
+      title: インポートが完了しました
+      description: データを取り込みました。すぐに利用できます。
+      back_to_dashboard: ダッシュボードに戻る
+      verification:
+        title: 取り込み結果の検証
+        checked: 確認した件数
+        mismatches: 不一致
+        status:
+          not_verified: 未検証
+          matched: 一致
+          mismatch: 不一致
+          failed: 失敗
+          reverted: 取り消し済み
+    importing:
+      title: インポート中
+      description: インポートを処理しています。状況はインポートの一覧で確認するか、「状況を確認」を押してページを更新してください。その間も他の画面を利用できます。
+      check_status: 状況を確認
+      back_to_dashboard: ダッシュボードに戻る
+    revert_failure:
+      title: インポートを取り消せませんでした
+      description: もう一度お試しください
+      try_again: 再試行
+    date_format:
+      heading: 日付の形式
+      description: 日付の形式はファイルから自動で判定しました。日付が正しくない場合は変更してください。
+      preview: 最初の日付
+      error_title: 日付の形式を判定できません
+      error_description: 対応している形式では、このファイルの日付を読み取れませんでした。正しい日付が含まれているか確認してください。
+    type_labels:
+      transaction_import: 入出金のインポート
+      trade_import: 売買のインポート
+      account_import: 口座のインポート
+      mint_import: Mintのインポート
+      actual_import: Actualのインポート
+      ynab_import: YNABのインポート
+      monarch_import: Monarchのインポート
+      qif_import: QIFのインポート
+      category_import: カテゴリのインポート
+      rule_import: ルールのインポート
+      merchant_import: 支払先のインポート
+      pdf_import: PDFのインポート
+      document_import: 書類のインポート
+      sure_import: Sureのインポート
+    steps:
+      upload: アップロード
+      accounts: 口座
+      configure: 設定
+      clean: 確認
+      map: 対応づけ
+      confirm: 確定
+      select: 選択
+      label: "手順%{step}"
+      progress: "手順%{step}/%{total}"
+    empty:
+      message: インポートがありません。
+    index:
+      title: インポート
+      new: 新しいインポート
+    table:
+      title: インポート
+      header:
+        date: 日付
+        operation: 内容
+        status: 状態
+        actions: 操作
+      row:
+        type_labels:
+          transaction_import: 入出金
+          trade_import: 売買
+          account_import: 口座
+          mint_import: Mint
+          actual_import: Actual
+          ynab_import: YNAB
+          qif_import: QIF
+          category_import: カテゴリ
+          rule_import: ルール
+          merchant_import: 支払先
+          pdf_import: PDF
+          document_import: 書類
+          sure_import: Sure
+        status:
+          in_progress: 処理中
+          uploading: 行を処理中
+          cancelled: 停止
+          reverting: 取り消し中
+          revert_failed: 取り消し失敗
+          complete: 完了
+          failed: 失敗
+        actions:
+          revert: 取り消す
+          confirm_revert: 取り込んだ入出金を削除します。データはいつでも確認し、もう一度取り込めます。
+          delete: 削除
+          view: 表示
+          mark_failed: 失敗として扱う
+          confirm_mark_failed: このインポートはしばらく動きがなく、処理が中断された可能性があります。失敗として扱い、再試行できるようにしますか？取り込み途中のデータは残りません。
+      empty: インポートはまだありません。
+    new:
+      description: 他の家計管理ツールから取り込むか、データファイルをアップロードします。
+      tab_financial_tools: ツールとファイル
+      tab_raw_data: CSVデータ
+      import_ynab: YNABから取り込む
+      import_monarch: Monarchから取り込む
+      import_accounts: 口座を取り込む
+      import_categories: カテゴリを取り込む
+      import_merchants: 支払先を取り込む
+      import_mint: Mintから取り込む
+      import_actual: Actual Budgetから取り込む
+      import_portfolio: 投資を取り込む
+      import_rules: ルールを取り込む
+      import_transactions: 入出金を取り込む
+      import_qif: Quicken（QIF）から取り込む
+      import_sure: Sureから取り込む
+      import_sure_description: 全データをエクスポートした.ndjsonファイル
+      import_file: 書類を取り込む
+      import_file_description: AIによるPDFの分析と、検索できるファイルのアップロード
+      requires_account: 先に口座を取り込むと利用できます。
+      failed_documents_title: 検索用に登録できなかった書類があります
+      failed_documents_description: これらの書類は検索できません。もう一度アップロードしてください。
+      resume: "%{type}を再開"
+      sources: 取り込み元
+      title: 新しいインポート
+    create:
+      file_too_large: "ファイルが大きすぎます。上限は%{max_size}MBです。"
+      invalid_file_type: ファイルの種類が正しくありません。CSVファイルをアップロードしてください。
+      csv_uploaded: CSVをアップロードしました。
+      ndjson_uploaded: NDJSONファイルをアップロードしました。
+      pdf_too_large: "PDFファイルが大きすぎます。上限は%{max_size}MBです。"
+      pdf_processing: PDFを処理しています。分析が終わるとメールでお知らせします。
+      invalid_pdf: アップロードされたファイルは正しいPDFではありません。
+      missing_upload: ファイルを受け取れませんでした。もう一度アップロードしてください。
+      duplicate_pdf_unavailable: このPDFは、アクセス権のない明細書としてすでに保存されています。
+      document_too_large: "書類のファイルが大きすぎます。上限は%{max_size}MBです。"
+      invalid_document_file_type: 現在のベクトルストアが対応していないファイルの種類です。
+      document_uploaded: アップロードしました。登録が終わると検索できます。
+      document_upload_failed: 書類をベクトルストアにアップロードできませんでした。もう一度お試しください。
+      invalid_ndjson_file_type: ファイルの種類または形式が正しくありません。正しい.ndjsonまたは.jsonのエクスポートファイルをアップロードしてください。
+      document_provider_not_configured: 書類のアップロードに使うベクトルストアが設定されていません。
+    show:
+      finalize_upload: 先にファイルのアップロードを完了してください。
+      finalize_mappings: 先に対応づけを完了してください。
+    ready:
+      description: このインポートを反映すると、次の項目が追加されます。
+      monarch_existing_names_title: 同じ名前の口座がすでにあります
+      monarch_existing_names_description: "%{names}という名前の口座がすでにあります。反映すると、別の新しい口座が作られます。既存の口座に取り込むには、「口座」の手順で選んでください。"
+      monarch_conflicts_title: 既存の残高の一部がMonarchと異なります
+      monarch_conflicts_description:
+        one: 取り込み先の口座には、Monarchと異なる残高の記録が1日分あります。既存の値を残します。
+        other: "取り込み先の口座には、Monarchと異なる残高の記録が%{count}日分あります。既存の値を残します。"
+      monarch_overlap_title: 同じ期間に既存の入出金があります
+      monarch_overlap_description:
+        one: 取り込み先の口座には、Monarchの履歴の期間内に、Monarchと一致しない入出金が1件あります。この入出金は残り、残高に含まれます。
+        other: "取り込み先の口座には、Monarchの履歴の期間内に、Monarchと一致しない入出金が%{count}件あります。これらの入出金は残り、残高に含まれます。"
+      monarch_duplicates_title: Sureにある入出金は取り込みません
+      monarch_duplicates_description:
+        one: Monarchの入出金1件は、以前のインポート、または日付と金額の一致により、取り込み先にすでにあるため取り込みません。
+        other: "Monarchの入出金%{count}件は、以前のインポート、または日付と金額の一致により、取り込み先にすでにあるため取り込みません。"
+      monarch_kept_title: 一部の開始残高は、編集後の値のままです
+      monarch_kept_description: "%{names}の開始残高は、インポート後に変更されていたため、取り消しても元に戻していません。もう一度取り込む前に確認してください。"
+      monarch_opening_title: 開始残高の日付が変わります
+      monarch_opening_description:
+        one: 既存の口座1件の開始残高が、Monarchの履歴の始まりに移ります。インポートを取り消すと元に戻ります。
+        other: "既存の口座%{count}件の開始残高が、Monarchの履歴の始まりに移ります。インポートを取り消すと元に戻ります。"
+      title: インポートするデータを確認
+      summary_item_label: 項目
+      summary_count_label: 件数
+      empty_summary: 取り込めるデータがこのファイルに見つかりませんでした。ファイルが空か、形式が異なる可能性があります。各行は、対応する種類の「type」と「data」のキーを持つJSONオブジェクトにしてください。
+      publish_import: インポートを反映
+      back_to_imports: インポート一覧に戻る
+      missing_merchant_warning_title: 一部の支払先がこのエクスポートに含まれていません
+      missing_merchant_warning_description:
+        one: このファイルには、含まれていない支払先への参照が1件あります。連携サービスの支払先に対応する前のエクスポートで起こることがあります。このまま反映できますが、該当するデータは支払先なしで取り込まれます。後から設定できます。
+        other: "このファイルには、含まれていない支払先への参照が%{count}件あります。連携サービスの支払先に対応する前のエクスポートで起こることがあります。このまま反映できますが、該当するデータは支払先なしで取り込まれます。後から設定できます。"
+      skipped_recurring_description:
+        one: 定期的な入出金1件は、名前も支払先もないため取り込みません。自動で検出された定期的な入出金は、インポート後に作り直されます。
+        other: "定期的な入出金%{count}件は、名前も支払先もないため取り込みません。自動で検出された定期的な入出金は、インポート後に作り直されます。"
+      reused_taxonomy_notice_title: 一部のカテゴリ、タグ、支払先がすでにあります
+      reused_taxonomy_notice_description:
+        one: このファイルのカテゴリ、タグ、支払先のうち1件は、すでにあります（初期設定の標準カテゴリなど）。重複を作らず、既存のものをこのファイルの内容で更新します。
+        other: "このファイルのカテゴリ、タグ、支払先のうち%{count}件は、すでにあります（初期設定の標準カテゴリなど）。重複を作らず、既存のものをこのファイルの内容で更新します。"
+      provider_merchant_diff_title: 詳細が異なる支払先がすでにあります
+      provider_merchant_diff_description:
+        one: このファイルの支払先1件は、詳細の異なるものがすでにあります。既存の支払先を残し、ファイルの値は適用しません。
+        other: "このファイルの支払先%{count}件は、詳細の異なるものがすでにあります。既存の支払先を残し、ファイルの値は適用しません。"
+      provider_merchant_diff_summary: 違いを見る
+      provider_merchant_diff_none: なし
+      provider_merchant_diff_fields:
+        website_url: ウェブサイト
+        name: 名前
+        provider_merchant_id: 連携サービスのID
+      provider_merchant_diff_row: "%{field}: 残す値は%{kept}、ファイルの値は%{imported}"
+    errors:
+      custom_column_requires_inflow: 列で入金と出金を判定するには、入金を示す値の選択が必要です
+      interrupted: 完了前に処理が中断されました。取り込んだデータは元に戻したので、安心して再試行できます。
+      presumed_lost: 処理が失われたと判断し、失敗として扱いました。取り込んだデータは元に戻したので、安心して再試行できます。
+      blank_dates: 反映する前に、すべての行に日付を入力してください。
+    document_types:
+      bank_statement: 銀行の明細書
+      credit_card_statement: クレジットカードの明細書
+      investment_statement: 投資の明細書
+      financial_document: 金融関連の書類
+      contract: 契約書
+      other: その他の書類
+      unknown: 不明な書類
+    pdf_import:
+      processing_title: PDFを処理しています
+      processing_description: AIで書類を分析しています。しばらく時間がかかることがあります。分析が終わるとメールでお知らせします。
+      check_status: 状況を確認
+      stop: 停止
+      stopped_title: 処理を停止しました
+      back_to_dashboard: ダッシュボードに戻る
+      failed_title: 処理に失敗しました
+      failed_description: PDFを処理できませんでした。もう一度試すか、サポートにお問い合わせください。
+      try_again: 再試行
+      delete_import: インポートを削除
+      complete_title: 書類を分析しました
+      complete_description: PDFの分析結果は次のとおりです。
+      document_type_label: 書類の種類
+      source_statement: 元の明細書
+      summary_label: 概要
+      email_sent_notice: 次の手順をメールでお送りしました。
+      back_to_imports: インポート一覧に戻る
+      unknown_state_title: 不明な状態
+      unknown_state_description: このインポートは予期しない状態です。インポート一覧に戻ってください。
+      processing_failed_with_message: "%{message}"
+      processing_failed_generic: "処理に失敗しました: %{error}"
+      account_errors:
+        no_credit: AIの提供元の利用残高がありません。
+        unauthorized: AIの提供元がAPIキーを拒否しました。
+        rate_limited: AIの提供元の利用制限に達しました。
+        model_missing: 設定したモデルがAIの提供元にありません。
+      errors:
+        unavailable:
+          default: このPDFを読み取れるモデルが設定されていません。
+          not_configured: PDFのインポートにはAIの提供元が必要です。管理者に設定を依頼してください。
+          capability_missing: 設定されているAIモデルは書類を読み取れません。
+          no_text_layer: このPDFは文字情報のないスキャン画像のため、テキストとして読み取れません。スキャン画像を読めるモデルがあれば、「自動」「画像」「OCR」のいずれかで読み取ってください。
+          needs_documents: 設定されているAIモデルはPDFを直接読み取れません。テキストまたは画像として読み取ってください。
+          needs_vision: 設定されているAIモデルは画像を読み取れません。テキストとして読み取ってください。
+          needs_ocr_route: OCRのモデルが設定されていません。
+          too_large: このPDFは、AIの提供元が1ファイルとして受け付ける上限を超えています。小さく分けるか、テキストまたは画像として読み取ってください。
+          page_too_large: 画像として読み取るには大きすぎるページがあります。ページサイズを小さくして保存し直し、もう一度アップロードしてください。
+          missing_binary: pdftoppm（poppler-utils）がないため、PDFを画像に変換できません。管理者にインストールを依頼してください。
+          render_failed: PDFを画像に変換できませんでした。もう一度試すか、管理者にログの確認を依頼してください。
+          unreadable: このファイルをPDFとして開けませんでした。
+          invalid_output: AIモデルの回答を明細書として読み取れませんでした。別の読み取り方法を試すか、JSONの指示に従えるモデルを使ってください。
+      read_as:
+        label: PDFの読み取り方法
+        options:
+          auto: 自動
+          pdf: PDF
+          images: 画像
+          ocr: OCR
+          text: テキスト
+        unavailable: "%{option}（%{reason}）"
+        reasons:
+          needs_documents: PDFを読めるモデルが必要
+          needs_vision: 画像を読めるモデルが必要
+          needs_ocr_route: OCRのモデルが必要
+      reread:
+        label: 別の方法で読み取る
+        submit: もう一度読み取る
+        success: 明細書をもう一度読み取っています。
+        enqueue_failed: 再読み取りを開始できなかったため、現在の結果を残しました。もう一度お試しください。
+        not_allowed: 入出金を反映した後は、もう一度読み取れません。
+      review_flag:
+        title: 反映する前に入出金を確認してください
+        description: "明細書を「%{way}」で読み取りましたが、次の確認項目に問題がありました。誤った行や抜けている行がある可能性があります。"
+        checks:
+          balances: 明細書の開始残高と終了残高が見つからず、入出金と照合できませんでした。
+          reconciles: 開始残高に入出金を足しても、終了残高と一致しません。
+          amounts_in_source: 明細書の文字情報にない金額があります。
+          dates_anchored: 金額の横に印字された日付と一致しない日付が多くあります。
+          complete: 読み取れないページがあったため、入出金が抜けている可能性があります。
+        confirm_title: 問題のある入出金を反映しますか？
+        confirm_body: 誤った行や抜けている行がある可能性があります。先に確認するか、別の方法で明細書を読み取ってください。
+        confirm_button: このまま反映
+      ready_for_review_title: 確認の準備ができました
+      ready_for_review_description:
+        one: "明細書の入出金%{count}件が、まだこの口座にありません。確認して反映すると追加されます。"
+        other: "明細書の入出金%{count}件が、まだこの口座にありません。確認して反映すると追加されます。"
+      transactions_extracted: 読み取った入出金
+      transactions_extracted_count:
+        one: "%{count}件"
+        other: "%{count}件"
+      select_account: 取り込み先の口座
+      select_account_placeholder: 口座を選択...
+      select_account_hint: 入出金を取り込む口座を選んでください。
+      no_accounts: 利用できる口座がありません。先に口座を作成してください。
+      create_account: 口座を作成
+      save_account: 保存
+      publish_transactions:
+        one: "入出金%{count}件を反映"
+        other: "入出金%{count}件を反映"
+      review_transactions: 入出金を確認
+      view_summary: インポートの概要を見る
+      already_recorded_note:
+        one: "%{count}件はすでにこの口座にあり、明細書と一致しました。"
+        other: "%{count}件はすでにこの口座にあり、明細書と一致しました。"
+      complete_fully_reconciled:
+        one: "この明細書の入出金は、すべて口座にありました。%{count}件を照合済みにし、新しく取り込むものはありませんでした。"
+        other: "この明細書の入出金は、すべて口座にありました。%{count}件を照合済みにし、新しく取り込むものはありませんでした。"
+      select_account_to_continue: 続けるには、上で口座を選択してください。
+      unknown_document_type: 不明

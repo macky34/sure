@@ -1,0 +1,289 @@
+---
+ja:
+  account:
+    entries:
+      destroy:
+        success: 削除しました。
+        part_transferred: この分割の一部が振替に紐づいています。入出金を削除する前に、振替を解除してください。
+  accounts:
+    reconciliation_indicator:
+      matched: すべての入出金を照合済み
+      needs_attention: 照合が必要な入出金があります
+    not_authorized: この口座を管理する権限がありません
+    reconcile_all:
+      success:
+        one: "入出金%{count}件を「%{status}」にしました。"
+        other: "入出金%{count}件を「%{status}」にしました。"
+      invalid_status: 正しい照合の状態を選んでください。
+      not_manual_account: 一括照合は手入力の口座でのみ利用できます。
+    scheduled_balance_tooltip:
+      description: 予定されている入出金がすべて反映された後の残高
+      current: 現在の残高
+      scheduled: 予定
+      projected: 見込み残高
+    account:
+      complete_setup: 設定を完了
+      edit: 編集
+      link_lunchflow: Lunch Flowと連携
+      link_provider: 連携サービスとつなぐ
+      unlink_provider: 連携を解除
+      change_simplefin_account: SimpleFINの口座を変更
+      troubleshoot: 問題を解決
+      enable: 口座を有効にする
+      disable: 口座を無効にする
+      exclude_from_reports: すべてのレポートから除外
+      include_in_reports: レポートに含める
+      excluded_from_reports_indicator: レポートから除外中
+      set_default: 既定にする
+      remove_default: 既定を解除
+      default_label: 既定
+      delete: 口座を削除
+      sharing: 共有
+    chart:
+      data_not_available: 選択した期間のデータはありません
+    create:
+      success: "%{type}の口座を作成しました"
+    logo_caption:
+      appstore: App Storeから取得
+      brandfetch: Brandfetchから取得
+      duckduckgo: DuckDuckGoから取得
+      google: Googleから取得
+      googleplay: Google Playから取得
+      none: アイコンはまだありません
+      rustore: RuStoreから取得
+      uploaded: アップロードした画像
+      yandex: Yandexから取得
+    logo_field:
+      current: 使用中
+      domain_needed: アイコンを選ぶには、tbank.ruのような金融機関のドメインを入力してください。
+      empty: このドメインのアイコンが見つかりません。下から画像をアップロードしてください。
+      pick: アイコンを選ぶ
+      pending: 保存時に適用されます
+      remove: 削除
+      removal: 保存時に削除され、自動のアイコンに戻ります
+      searching: 検索しています…
+    logo_options:
+      size: "%{size} px"
+      sources:
+        appstore: App Store
+        brandfetch: Brandfetch
+        duckduckgo: DuckDuckGo
+        google: Google
+        googleplay: Google Play
+        rustore: RuStore
+        yandex: Yandex
+      stored: 保存済みのアイコン
+    set_default:
+      depository_only: 既定にできるのは、預金口座とクレジットカードのみです。
+    destroy:
+      success: "%{type}の口座の削除を予約しました"
+      cannot_delete_linked: 連携中の口座は削除できません。先に連携を解除してください。
+      failed: 削除できませんでした。しばらくしてからもう一度お試しください。
+    empty:
+      empty_message: 連携、インポート、手入力のいずれかで口座を追加してください。
+      new_account: 口座を追加
+      no_accounts: 口座がありません
+    form:
+      balance: "指定日の残高:"
+      opening_balance_date_hint: この日の終了時点の残高を入力してください。残高に影響するのは、この日より後の入出金だけです。現在の残高なら今日を、過去の入出金も追加するなら最初の入出金の前日を選んでください。
+      opening_balance_date_label: 開始残高の日付
+      name_label: 口座名
+      name_placeholder: 口座名の例
+      additional_details: その他の詳細
+      institution_name_label: 金融機関名
+      institution_name_placeholder: "例: サンプル銀行"
+      institution_domain_label: 金融機関のドメイン
+      institution_domain_placeholder: "例: example.com"
+      institution_domain_hint: 金融機関のアイコンを探すために使います。
+      institution_domain_missing_logo_key_hint: 金融機関のアイコンを探すために使います。BrandfetchのクライアントIDが設定されていないため、Brandfetchのロゴは利用できません。
+      institution_domain_settings_link: セルフホストの設定で追加
+      logo_label: アイコン
+      logo_hint: 1 MBまでのPNG、JPEG、GIF、WebP、ICO画像をアップロードすることもできます。Brandfetchのロゴの代わりに使われます。
+      notes_label: メモ
+      notes_placeholder: 支店名や口座の用途などの補足情報を保存できます。
+      exclude_from_reports: すべてのレポートから除外
+      enable_category_matcher_label: カテゴリの自動対応を有効にする
+      enable_category_matcher_hint: 有効にすると、連携サービスが提案したカテゴリを取り込んだ入出金に設定します。無効にすると、新しい入出金は未分類のままになります。
+      cost_basis_method_label: 取得単価の計算方法
+      cost_basis_method_hint: 売却した分を、どの買付分に対応させるかの方法です。変更すると、過去の実現損益と保有分の平均取得単価を計算し直します。取得費が不明な売却の損益は「不明」と表示します。
+      cost_basis_methods:
+        average: 平均取得単価
+        fifo: 先入先出法（FIFO）
+    index:
+      accounts: 口座
+      financekit_accounts:
+        title: Apple Wallet
+        description: Apple Walletの連携と同期は、iOS版のSureアプリで管理します。
+      cancel_sync: 同期を中止
+      manual_accounts:
+        other_accounts: その他の口座
+      new_account: 口座を追加
+      sync: すべて同期
+    sync_all:
+      syncing: 口座を同期しています...
+    new:
+      bank_account_hint: 普通預金、貯蓄預金、現金
+      import_accounts: 口座をインポート
+      container:
+        select: 選択
+        navigate: 移動
+        close: 閉じる
+        next: 次へ
+        previous: 前へ
+      method_selector:
+        connected_entry: 口座を連携
+        connected_entry_eu: EUの口座を連携
+        link_with_provider: "%{provider}と連携"
+        lunchflow_entry: Lunch Flowの口座を連携
+        manual_entry: 口座の残高を入力
+        title: 追加方法を選んでください
+      title: 何を追加しますか？
+    health_status:
+      negative_positions:
+        detail: "%{name}（%{ticker}）: %{date}から0を下回り、最低は%{qty}"
+        hint: 買付または入庫が抜けている可能性があります。追加するか、保有数量が0を下回る原因となった売買を修正してください。
+        link: 保有銘柄を確認
+        message: 保有数量が0を下回った銘柄があります
+      sync_failed:
+        message: 前回の同期に失敗しました
+      sync_hint: ここの数値は古い可能性があります。もう一度同期すると最新になります。
+      sync_stale:
+        message: 前回の同期が完了していません
+    show:
+      limited_fx_history_warning: "為替レートの履歴は%{date}以降しかありません。それより前の入出金は、おおよそのレートで換算しています。為替の提供元が、限られた期間の履歴しか提供していない場合に起こります。"
+      tabs:
+        activity: 履歴
+        extra_repayments: 繰上返済
+        holdings: 保有銘柄
+        overview: 概要
+        schedule: 返済予定
+        statements: 明細書
+      activity:
+        amount: 金額
+        balance: 残高
+        date: 日付
+        entries: 件
+        entry: 件
+        filter: 絞り込み
+        new: 新規
+        new_activity: 新しい履歴
+        new_balance: 新しい残高
+        new_trade: 新しい売買
+        new_transaction: 新しい入出金
+        new_transfer: 新しい振替
+        no_entries: 履歴がありません
+        search:
+          placeholder: 名前で検索
+        search_placeholder: 名前で検索
+        title: 履歴
+      chart:
+        balance: 残高
+        owed: 借入残高
+      header:
+        complete_setup: 設定を完了
+      menu:
+        confirm_accept: "「%{name}」を削除"
+        confirm_body_html: "<p>この口座を削除すると、残高の履歴も消えます。純資産の計算と口座のグラフに直接影響します。</p><br /> <p>削除した口座の情報は元に戻せません。必要な場合は、新しい口座として追加し直してください。</p>"
+        confirm_title: 口座を削除しますか？
+        delete_account: 口座を削除
+        edit: 編集
+        import: 入出金をインポート
+        import_trades: 売買をインポート
+        import_transactions: 入出金をインポート
+        manage: 口座を管理
+        reconcile_all:
+          cleared: すべて確認済みにする
+          confirm_accept: "すべて「%{status}」にする"
+          confirm_body: この口座のすべての入出金の照合の状態を変更します。アップロードした明細書は変わりません。
+          confirm_title: "すべての入出金を「%{status}」にしますか？"
+          reconciled: すべて照合済みにする
+          unreconciled: すべて未照合にする
+        sharing: 共有
+        statements: 明細書
+        exclude_from_reports: すべてのレポートから除外
+        include_in_reports: レポートに含める
+    update:
+      success: "%{type}の口座を更新しました"
+      logo_not_applied: 口座は保存しましたが、選択したアイコンをダウンロードできませんでした。もう一度試すか、画像をアップロードしてください。
+    sidebar:
+      missing_data: 過去のデータが不足しています
+      missing_data_description: "%{product}は、過去の為替レートや銘柄の価格などを外部サービスから取得します。過去の口座残高を正しく計算するには、このデータが必要です。"
+      configure_providers: 外部サービスはこちらで設定できます。
+      tabs:
+        all: すべて
+        assets: 資産
+        debts: 負債
+      new_asset: 資産を追加
+      new_debt: 負債を追加
+      new_account: 口座を追加
+      new_account_group: "%{account_group}を追加"
+      expand_all: すべて開く
+      collapse_all: すべて閉じる
+      reorder_account: "%{account}を移動"
+      reorder_hint: ドラッグして並べ替えます。キーボードの場合は、Enterキーを押してから矢印キーを使います。
+      sort_mode:
+        start: 口座を並べ替え
+        hint: つまみをドラッグして口座を並べ替えます。
+        done: 完了
+    types:
+      depository: 預金口座
+      investment: 投資
+      crypto: 暗号資産
+      property: 不動産
+      vehicle: 車両
+      other_asset: その他の資産
+      credit_card: クレジットカード
+      loan: ローン
+      other_liability: その他の負債
+    types_plural:
+      depository: 預金・現金
+      investment: 投資
+      crypto: 暗号資産
+      property: 不動産
+      vehicle: 車両
+      other_asset: その他の資産
+      credit_card: クレジットカード
+      loan: ローン
+      other_liability: その他の負債
+    tax_treatments:
+      taxable: 課税
+      tax_deferred: 課税繰延
+      tax_exempt: 非課税
+      tax_advantaged: 税制優遇
+    tax_treatment_descriptions:
+      taxable: 利益の確定時に課税されます
+      tax_deferred: 拠出時は所得控除の対象で、引き出すときに課税されます
+      tax_exempt: 税引き後の資金を拠出し、利益には課税されません
+      tax_advantaged: 条件付きの税制優遇があります
+    subtype_regions:
+      us: アメリカ
+      uk: イギリス
+      ca: カナダ
+      au: オーストラリア
+      eu: ヨーロッパ
+      in: インド
+      generic: 一般
+    confirm_unlink:
+      title: 口座の連携を解除しますか？
+      description_html: "<strong>%{account_name}</strong>と<strong>%{provider_name}</strong>の連携を解除します。この口座は手入力の口座に変わります。"
+      warning_title: 解除後の動作
+      warning_wallet_connection: このApple Wallet連携に含まれるすべての口座が解除されます。入出金と残高は残ります。iOS版のSureアプリで新しくWalletを設定すると、再連携できます。
+      warning_no_sync: 口座は自動で同期されなくなります
+      warning_manual_updates: 入出金の追加と残高の更新は手動で行う必要があります
+      warning_transactions_kept: 既存の入出金と残高はすべて残ります
+      warning_can_delete: 解除後は、必要に応じて口座を削除できます
+      confirm_button: 連携を解除する
+    unlink:
+      success: 連携を解除しました。手入力の口座になりました。
+      not_linked: この口座は連携されていません
+      error: "連携を解除できませんでした: %{error}"
+      generic_error: 予期しないエラーが発生しました。もう一度お試しください。
+    select_provider:
+      title: 連携サービスを選択
+      description: "%{account_name}と連携するサービスを選んでください"
+      already_linked: この口座はすでに連携されています
+      no_providers: 設定済みの連携サービスがありません
+  email_confirmations:
+    new:
+      invalid_token: 確認用のリンクが無効か、期限切れです。
+      success_login: メールアドレスを確認しました。新しいメールアドレスでログインしてください。

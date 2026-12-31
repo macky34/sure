@@ -1,0 +1,44 @@
+---
+ja:
+  layouts:
+    application:
+      insights: インサイト
+      privacy_mode: 金額の表示・非表示を切り替え
+      resize_left_sidebar: 口座サイドバーの幅を変更
+      resize_right_sidebar: アシスタントサイドバーの幅を変更
+      skip_to_main: 本文へ移動
+      release_highlight:
+        title: 新機能
+        done: 閉じる
+      nav:
+        assistant: アシスタント
+        bills: 請求
+        budgets: 予算
+        home: ホーム
+        plan: 計画
+        portfolio: 資産運用
+        reports: レポート
+        goals: 目標
+        transactions: 入出金
+    auth:
+      existing_account: アカウントをお持ちですか？
+      no_account: "%{product_name}は初めてですか？"
+      sign_in: ログイン
+      sign_up: アカウントを作成
+    shared:
+      footer:
+        privacy_policy: プライバシーポリシー
+        terms_of_service: 利用規約
+      confirm_dialog:
+        are_you_sure: よろしいですか？
+        cannot_be_undone: この操作は取り消せません。
+        confirm: 実行
+      notification_tray:
+        download_complete: ダウンロードが完了しました
+        download_failed: ダウンロードできませんでした。もう一度お試しください。
+        download_location: ファイルは「ダウンロード」フォルダーにあります。
+        order_save_failed: 新しい並び順が保存されたか確認できませんでした。接続を確認し、ページを再読み込みして保存済みの並び順を確認してください。
+    trial:
+      open_demo: デモを開く
+      data_deleted_in_days: データは%{days}日後に削除されます
+      contribute: 支援する
