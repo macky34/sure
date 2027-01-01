@@ -10,8 +10,7 @@ dir=/opt/kakeibo
 [ ! -e "$dir" ] || { echo "$dir が既にあります。使い捨ての環境で動かしてください" >&2; exit 1; }
 
 install() {
-  ansible-playbook -i localhost, "$root/deploy/home/ansible/site.yml" \
-    -e "kakeibo_image_tag=$tag" -e kakeibo_pull=false
+  ansible-playbook -i localhost, "$root/deploy/home/ansible/site.yml" -e "kakeibo_image_tag=$tag"
 }
 sql() { docker compose exec -T db psql -qtA -U sure_user -d sure_production -c "$1"; }
 

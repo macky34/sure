@@ -13,7 +13,7 @@
     kakeibo_branch: main
     # 設置するイメージは、取り出したコミットから作られたものに固定する
     kakeibo_image_tag: ""
-    kakeibo_pull: true
+    kakeibo_image: ghcr.io/macky34/sure
     repo_root: "{{ playbook_dir | dirname | dirname | dirname }}"
 
     # .env のうち、このファイルで管理する値。秘密の値はここに書かない
@@ -80,11 +80,43 @@
       ansible.builtin.set_fact:
         image_tag: "{{ kakeibo_image_tag or 'sha-' ~ head.stdout }}"
 
-    # 失敗しやすい取得を先に済ませ、動いている家計簿には触れない
-    - name: イメージを取得する
-      ansible.builtin.command: docker pull --quiet ghcr.io/macky34/sure:{{ image_tag }}
+    # 時間がかかり失敗しやすい用意を先に済ませ、動いている家計簿には触れない
+    - name: 使うイメージが手元にあるか調べる
+      ansible.builtin.command: docker image inspect --format ok {{ kakeibo_image }}:{{ image_tag }}
+      register: image_local
       changed_when: false
-      when: kakeibo_pull | bool
+      failed_when: false
+
+    - name: 公開されたイメージを取得する
+      ansible.builtin.command: docker pull --quiet {{ kakeibo_image }}:{{ image_tag }}
+      register: image_pull
+      changed_when: image_pull.rc == 0
+      failed_when: false
+      when: image_local.rc != 0
+
+    # イメージがまだ公開されていないときは、同じコミットからここで作る
+    - name: イメージをここで作る
+      when:
+        - image_local.rc != 0
+        - image_pull.rc != 0
+      vars:
+        # バックアップは、版の名前から復元に使うイメージを決める
+        local_version: "0.0.0-local.{{ image_tag | regex_replace('^sha-', 'g') | truncate(13, true, '') }}"
+      block:
+        - name: 版の名前を書く
+          ansible.builtin.copy:
+            dest: "{{ repo_root }}/.sure-version"
+            content: "{{ local_version }}\n"
+            mode: "0644"
+
+        - name: イメージを作る（10分以上かかることがある）
+          ansible.builtin.command: >-
+            docker build --quiet
+            --build-arg BUILD_COMMIT_SHA={{ image_tag | regex_replace('^sha-', '') }}
+            --tag {{ kakeibo_image }}:{{ image_tag }}
+            --tag {{ kakeibo_image }}:{{ local_version }}
+            {{ repo_root }}
+          changed_when: true
 
     - name: 設置先のフォルダを作る
       ansible.builtin.file:
