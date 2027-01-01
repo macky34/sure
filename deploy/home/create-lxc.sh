@@ -20,6 +20,8 @@ DISK_GB=${DISK_GB:-24}
 BACKUP_HOST_DIR=${BACKUP_HOST_DIR:-/var/lib/kakeibo-backup}
 REPO=${REPO:-https://github.com/macky34/sure.git}
 BRANCH=${BRANCH:-main}
+# 指定すると、コンテナの中を操作する self-hosted runner をこの非公開リポジトリに登録する
+RUNNER_REPO=${RUNNER_REPO:-}
 
 log() { echo "[kakeibo] $*"; }
 die() { echo "[kakeibo] エラー: $*" >&2; exit 1; }
@@ -79,6 +81,13 @@ pct exec "$CTID" -- env DEBIAN_FRONTEND=noninteractive LC_ALL=C.UTF-8 sh -c \
   'apt-get update -qq && apt-get install -y -qq --no-install-recommends ansible-core git ca-certificates curl'
 pct exec "$CTID" -- env LC_ALL=C.UTF-8 \
   ansible-pull -U "$REPO" -C "$BRANCH" -d /opt/kakeibo-src -i localhost, deploy/home/ansible/site.yml
+
+if [ -n "$RUNNER_REPO" ] && ! pct exec "$CTID" -- test -f /opt/actions-runner/.runner; then
+  log "${RUNNER_REPO}/settings/actions/runners/new を開き、--token の後ろの値をコピーしてください"
+  read -rsp "登録用トークン（画面には出ません）: " token </dev/tty
+  echo
+  pct exec "$CTID" -- env LC_ALL=C.UTF-8 /opt/kakeibo-src/deploy/home/install-runner.sh "$RUNNER_REPO" <<<"$token"
+fi
 
 address=$(pct exec "$CTID" -- hostname -I | awk '{ print $1 }')
 log "完了しました。 http://${address}:3000 を開いてください"
