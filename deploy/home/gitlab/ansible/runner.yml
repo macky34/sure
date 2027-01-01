@@ -1,0 +1,157 @@
+# RunnerのVMの中で ansible-pull が実行する。何度流しても同じ状態になる。
+#   -e @/etc/kakeibo-ci.json で gitlab_host、gitlab_ip、gitlab_ca、runner_tokens、dns_servers を渡す
+- name: GitLab Runnerを設置する
+  hosts: all
+  connection: local
+  gather_facts: true
+  vars:
+    runner_version: alpine-v19.7.0
+    # 同時に動かすテストのジョブの数。増やすときはVMのメモリも増やす
+    runner_tests: 2
+    runner_dir: /srv/gitlab-runner
+    runner_firewall: true
+
+  tasks:
+    # ジョブを1つも動かさないうちに、LANへの通信を止める
+    - name: LANへの通信を止める
+      when: runner_firewall
+      block:
+        - name: nftables を入れる
+          ansible.builtin.apt:
+            name: nftables
+            update_cache: true
+            cache_valid_time: 86400
+
+        - name: IPv6を止める
+          ansible.builtin.copy:
+            dest: /etc/sysctl.d/90-kakeibo-ci.conf
+            content: |
+              net.ipv6.conf.all.disable_ipv6 = 1
+              net.ipv6.conf.default.disable_ipv6 = 1
+            mode: "0644"
+          register: sysctl_conf
+
+        - name: IPv6の設定を反映する
+          ansible.builtin.command: sysctl --quiet --load /etc/sysctl.d/90-kakeibo-ci.conf
+          changed_when: sysctl_conf.changed
+
+        - name: 通信の規則を置く
+          ansible.builtin.template:
+            src: firewall.nft.j2
+            dest: /etc/kakeibo-ci.nft
+            mode: "0644"
+            validate: nft --check --file %s
+          register: firewall
+
+        - name: 起動時に規則を読む service を置く
+          ansible.builtin.copy:
+            dest: /etc/systemd/system/kakeibo-ci-firewall.service
+            mode: "0644"
+            content: |
+              [Unit]
+              Description=Keep CI jobs away from the home network
+              Before=docker.service
+              After=nftables.service
+
+              [Service]
+              Type=oneshot
+              RemainAfterExit=yes
+              ExecStart=/usr/sbin/nft --file /etc/kakeibo-ci.nft
+
+              [Install]
+              WantedBy=multi-user.target
+              RequiredBy=docker.service
+
+        - name: 規則を読み込む
+          ansible.builtin.systemd_service:
+            name: kakeibo-ci-firewall.service
+            enabled: true
+            state: "{{ 'restarted' if firewall.changed else 'started' }}"
+            daemon_reload: true
+
+    - name: Docker を用意する
+      ansible.builtin.include_tasks: ../../ansible/docker.yml
+
+    - name: フォルダを作る
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0755"
+      loop:
+        - "{{ runner_dir }}"
+        - /etc/gitlab-runner
+        - /etc/docker/certs.d/{{ gitlab_host }}:5050
+
+    - name: 自宅の認証局を信頼する
+      ansible.builtin.copy:
+        content: "{{ gitlab_ca }}"
+        dest: "{{ item }}"
+        mode: "0644"
+      loop:
+        - /etc/gitlab-runner/ca.crt
+        - /etc/docker/certs.d/{{ gitlab_host }}:5050/ca.crt
+
+    - name: Runnerの設定を置く
+      ansible.builtin.template:
+        src: config.toml.j2
+        dest: /etc/gitlab-runner/config.toml
+        mode: "0600"
+      no_log: true
+
+    - name: 更新用のコマンドを置く
+      ansible.builtin.template:
+        src: kakeibo-ci-update.j2
+        dest: /usr/local/sbin/kakeibo-ci-update
+        mode: "0755"
+      vars:
+        playbook: runner
+
+    - name: 使っていないイメージを毎週消す service と timer を置く
+      ansible.builtin.copy:
+        dest: "/etc/systemd/system/kakeibo-ci-prune.{{ item.kind }}"
+        mode: "0644"
+        content: "{{ item.content }}"
+      loop:
+        - kind: service
+          content: |
+            [Service]
+            Type=oneshot
+            ExecStart=/usr/bin/docker system prune --all --force --filter until=336h
+        - kind: timer
+          content: |
+            [Timer]
+            OnCalendar=weekly
+            Persistent=true
+
+            [Install]
+            WantedBy=timers.target
+      when: ansible_facts['service_mgr'] == 'systemd'
+
+    - name: 使っていないイメージを毎週消す timer を動かす
+      ansible.builtin.systemd_service:
+        name: kakeibo-ci-prune.timer
+        enabled: true
+        state: started
+        daemon_reload: true
+      when: ansible_facts['service_mgr'] == 'systemd'
+
+    - name: Compose のファイルを置く
+      ansible.builtin.template:
+        src: runner-compose.yml.j2
+        dest: "{{ runner_dir }}/compose.yml"
+        mode: "0644"
+
+    - name: Runnerを起動する
+      ansible.builtin.command:
+        cmd: docker compose up -d --remove-orphans
+        chdir: "{{ runner_dir }}"
+      register: up
+      changed_when: up.stderr_lines | select('search', '(Created|Recreated|Started|Removed)\s*$') | list | length > 0
+
+    - name: GitLabに届くか確かめる
+      ansible.builtin.command: docker exec gitlab-runner gitlab-runner verify
+      register: verify
+      changed_when: false
+      retries: 5
+      delay: 5
+      until: verify.rc == 0

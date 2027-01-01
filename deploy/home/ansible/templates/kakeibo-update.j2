@@ -1,6 +1,19 @@
 #!/bin/sh
-# フォークの {{ kakeibo_branch }} に合わせて更新する。更新の前にバックアップを取る。
+# {{ kakeibo_repo }} の {{ kakeibo_branch }} に合わせて更新する。更新の前にバックアップを取る。
+#   kakeibo-update                更新する
+#   kakeibo-update --if-changed   動いている版と違うときだけ更新する
 set -eu
-export LC_ALL=C.UTF-8
-exec ansible-pull -U {{ kakeibo_repo }} -C {{ kakeibo_branch }} -d /opt/kakeibo-src \
+export LC_ALL=C.UTF-8 HOME=/root
+source=/etc/kakeibo/source.json
+
+if [ "${1:-}" = "--if-changed" ]; then
+  shift
+  head=$(git ls-remote {{ kakeibo_repo }} refs/heads/{{ kakeibo_branch }} | cut -f 1)
+  [ -n "$head" ] || { echo "取得元に {{ kakeibo_branch }} がありません" >&2; exit 1; }
+  if grep -qx "SURE_IMAGE_TAG=sha-$head" {{ kakeibo_dir }}/.env; then exit 0; fi
+fi
+
+if [ -f "$source" ]; then set -- -e "@$source" "$@"; fi
+# --clean は、{{ kakeibo_branch }} が前の版に戻されたときにも追従するために要る
+exec ansible-pull --clean -U {{ kakeibo_repo }} -C {{ kakeibo_branch }} -d /opt/kakeibo-src \
   -i localhost, deploy/home/ansible/site.yml "$@"

@@ -1,0 +1,38 @@
+#!/usr/sbin/nft -f
+# ジョブから自宅のLANへの通信を止める。通すのはGitLab、DNS、インターネットだけ。
+# IPv6は、LANの機器にも公開アドレスが付くため、VMごと止めてある。
+table inet kakeibo_ci
+delete table inet kakeibo_ci
+
+table inet kakeibo_ci {
+  set home {
+    type ipv4_addr
+    flags interval
+    elements = { 10.0.0.0/8, 100.64.0.0/10, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16, 224.0.0.0/4 }
+  }
+
+  chain guard {
+    ct state established,related accept
+    oifname { "lo", "docker*", "br-*" } accept
+    ip daddr {{ gitlab_ip }} tcp dport { 443, 5050 } accept
+    ip daddr { {{ dns_servers | join(', ') }} } meta l4proto { tcp, udp } th dport 53 accept
+    ip daddr @home counter drop
+    meta nfproto ipv6 counter drop
+  }
+
+  chain output {
+    type filter hook output priority filter - 10; policy accept;
+    jump guard
+  }
+
+  chain forward {
+    type filter hook forward priority filter - 10; policy accept;
+    jump guard
+  }
+
+  # ジョブのコンテナから、このVM自身のSSHなどへ入らせない
+  chain input {
+    type filter hook input priority filter - 10; policy accept;
+    iifname { "docker*", "br-*" } ct state new counter drop
+  }
+}

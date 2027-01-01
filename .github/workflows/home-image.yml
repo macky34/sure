@@ -44,7 +44,7 @@ jobs:
 
       - name: Lint the scripts
         run: |
-          shellcheck deploy/home/create-lxc.sh deploy/home/install-runner.sh deploy/home/test/install_e2e.sh
+          shellcheck deploy/home/*.sh deploy/home/gitlab/*.sh deploy/home/gitlab/ansible/files/kakeibo-gitlab-cert deploy/home/test/install_e2e.sh
           python3 -m unittest discover -s deploy/home/test
 
       - name: Download the runner release that install-runner.sh picks

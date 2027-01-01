@@ -1,0 +1,6 @@
+#!/bin/sh
+# フォークの {{ ci_branch | default('main') }} に合わせて、このVMの構成と版を更新する。
+set -eu
+export LC_ALL=C.UTF-8
+exec ansible-pull -U {{ ci_repo | default('https://github.com/macky34/sure.git') }} -C {{ ci_branch | default('main') }} -d /opt/kakeibo-src \
+  -i localhost, deploy/home/gitlab/ansible/{{ playbook }}.yml -e @/etc/kakeibo-ci.json "$@"

@@ -1,0 +1,80 @@
+# GitLabのVMの中で ansible-pull が実行する。何度流しても同じ状態になる。
+#   -e @/etc/kakeibo-ci.json で gitlab_host（アドレスかホスト名）を渡す
+- name: GitLabを設置する
+  hosts: all
+  connection: local
+  gather_facts: true
+  vars:
+    # 更新するときは、この版と runner.yml の版をそろえて変える
+    gitlab_version: 19.7.0-ce.0
+    gitlab_dir: /srv/gitlab
+
+  tasks:
+    - name: Docker を用意する
+      ansible.builtin.include_tasks: ../../ansible/docker.yml
+
+    - name: 設置先のフォルダを作る
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0755"
+      loop: ["{{ gitlab_dir }}", "{{ gitlab_dir }}/config"]
+
+    - name: 操作用のコマンドを置く
+      ansible.builtin.copy:
+        src: "{{ item }}"
+        dest: "/usr/local/sbin/{{ item }}"
+        mode: "0755"
+      loop: [kakeibo-gitlab-cert, kakeibo-gitlab-bootstrap]
+
+    - name: 更新用のコマンドを置く
+      ansible.builtin.template:
+        src: kakeibo-ci-update.j2
+        dest: /usr/local/sbin/kakeibo-ci-update
+        mode: "0755"
+      vars:
+        playbook: gitlab
+
+    - name: syncプロジェクトに入れるファイルを置く
+      ansible.builtin.copy:
+        src: "../ci/{{ item }}"
+        dest: "{{ gitlab_dir }}/sync/"
+        mode: "0644"
+      loop: [sync.yml, sync.py]
+
+    - name: 証明書を用意する
+      ansible.builtin.command: /usr/local/sbin/kakeibo-gitlab-cert {{ gitlab_host }} {{ gitlab_dir }}/config/ssl
+      register: cert
+      changed_when: "'changed' in cert.stdout"
+
+    - name: Compose のファイルを置く
+      ansible.builtin.template:
+        src: gitlab-compose.yml.j2
+        dest: "{{ gitlab_dir }}/compose.yml"
+        mode: "0600"
+
+    - name: GitLabを起動する
+      ansible.builtin.command:
+        cmd: docker compose up -d --remove-orphans
+        chdir: "{{ gitlab_dir }}"
+      register: up
+      changed_when: up.stderr_lines | select('search', '(Created|Recreated|Started|Removed)\s*$') | list | length > 0
+
+    - name: 応答を待つ（初回は10分ほどかかることがある）
+      ansible.builtin.uri:
+        url: "https://{{ gitlab_host }}/users/sign_in"
+        ca_path: "{{ gitlab_dir }}/config/ssl/ca.crt"
+      register: health
+      until: health.status == 200
+      retries: 120
+      delay: 10
+
+    - name: 新しい証明書を読み込ませる
+      ansible.builtin.command: docker exec gitlab gitlab-ctl hup nginx
+      changed_when: true
+      when: cert.changed and not up.changed
+
+    - name: プロジェクトと権限をそろえる
+      ansible.builtin.command: /usr/local/sbin/kakeibo-gitlab-bootstrap
+      register: bootstrap
+      changed_when: "'changed' in bootstrap.stderr"

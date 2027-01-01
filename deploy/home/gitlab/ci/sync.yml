@@ -1,0 +1,11 @@
+# kakeibo/sync の .gitlab-ci.yml。元は macky34/sure の deploy/home/gitlab/ci/sync.yml。
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE =~ /^(schedule|web|api)$/
+
+sync:
+  image: python:3.13
+  timeout: 20 minutes
+  resource_group: sync
+  script:
+    - python3 sync.py
