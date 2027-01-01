@@ -251,6 +251,10 @@ ja:
         qif_account_required: QIFを取り込む口座を選択してください
         monarch_uploaded: Monarchのエクスポートをアップロードしました。
         monarch_balances_required: Monarchの残高のエクスポートを選んでください。
+        money_forward_files_required: MoneyForward MEから書き出したCSVを1つ以上選んでください。
+        money_forward_uploaded:
+          one: ファイルを1件アップロードしました。
+          other: "ファイルを%{count}件アップロードしました。"
       show:
         monarch_title: Monarchのエクスポートをアップロード
         monarch_description: Monarchの口座、入出金、残高の履歴を取り込みます。
@@ -265,6 +269,17 @@ ja:
         monarch_transactions_label: 入出金のエクスポート
         monarch_transactions_hint: 残高の履歴だけを取り込む場合は、入出金のエクスポートを選ばないでください。
         monarch_upload_button: エクスポートをアップロード
+        money_forward_title: "MoneyForward MEのCSVをアップロード"
+        money_forward_description: "MoneyForward MEの入出金、カテゴリ、振替を取り込みます。"
+        money_forward_export_title: "MoneyForward MEからデータをダウンロード"
+        money_forward_export_step_open: "プレミアム会員の状態で、アプリのマイページ下部にある「入出金データをダウンロード」を開きます。"
+        money_forward_export_step_download: "1年分ずつCSVファイルをダウンロードします。"
+        money_forward_export_step_upload: "下ですべてのファイルを選びます。"
+        money_forward_export_help_html: "ダウンロード方法は、MoneyForward MEの%{link}に説明があります。"
+        money_forward_export_help_link: "サポート記事"
+        money_forward_files_label: "CSVファイル"
+        money_forward_files_hint: "複数のファイルを一度に選べます。Web版の1か月単位のファイルも使えます。複数のファイルに同じ明細があっても、取り込むのは1件だけです。"
+        money_forward_upload_button: "アップロード"
         csv_invalid: 見出し行と1行以上のデータがある、正しいCSVにしてください
         drop_csv_title: CSVをドロップしてアップロード
         drop_csv_subtitle: ファイルは自動でアップロードされます
@@ -419,6 +434,7 @@ ja:
       actual_import: Actualのインポート
       ynab_import: YNABのインポート
       monarch_import: Monarchのインポート
+      money_forward_import: MoneyForward MEのインポート
       qif_import: QIFのインポート
       category_import: カテゴリのインポート
       rule_import: ルールのインポート
@@ -426,6 +442,9 @@ ja:
       pdf_import: PDFのインポート
       document_import: 書類のインポート
       sure_import: Sureのインポート
+    money_forward:
+      new_account: "%{type}（新規）"
+      unmapped_account: "「%{account}」の取り込み先の口座を選んでください。"
     steps:
       upload: アップロード
       accounts: 口座
@@ -456,6 +475,7 @@ ja:
           mint_import: Mint
           actual_import: Actual
           ynab_import: YNAB
+          money_forward_import: MoneyForward ME
           qif_import: QIF
           category_import: カテゴリ
           rule_import: ルール
@@ -485,6 +505,7 @@ ja:
       tab_raw_data: CSVデータ
       import_ynab: YNABから取り込む
       import_monarch: Monarchから取り込む
+      import_money_forward: MoneyForward MEから取り込む
       import_accounts: 口座を取り込む
       import_categories: カテゴリを取り込む
       import_merchants: 支払先を取り込む
@@ -525,6 +546,12 @@ ja:
       finalize_mappings: 先に対応づけを完了してください。
     ready:
       description: このインポートを反映すると、次の項目が追加されます。
+      money_forward_duplicates_title: 取り込み済みの入出金は取り込みません
+      money_forward_duplicates_description:
+        one: 入出金1件は、以前のMoneyForward MEのインポートで取り込み済みです。
+        other: "入出金%{count}件は、以前のMoneyForward MEのインポートで取り込み済みです。"
+      money_forward_balances_title: 取り込んだ後に、口座の残高を入力してください
+      money_forward_balances_description: "CSVには口座の残高が含まれません。インポート後に、新しい口座ごとに今日の残高を入力してください。"
       monarch_existing_names_title: 同じ名前の口座がすでにあります
       monarch_existing_names_description: "%{names}という名前の口座がすでにあります。反映すると、別の新しい口座が作られます。既存の口座に取り込むには、「口座」の手順で選んでください。"
       monarch_conflicts_title: 既存の残高の一部がMonarchと異なります

@@ -1,0 +1,9 @@
+---
+en:
+  activerecord:
+    errors:
+      models:
+        money_forward_import:
+          missing_columns: "File %{number} is missing the columns %{columns}. Check that it was exported from MoneyForward ME."
+          malformed_csv: "File %{number} can't be read as CSV: %{error}"
+          no_rows: "The files have no transactions. Check that the right period was exported from MoneyForward ME."

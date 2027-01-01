@@ -148,8 +148,8 @@ RSpec.describe 'API V1 Imports', type: :request do
           type: {
             type: :string,
             enum: Import.api_creatable_types,
-            description: 'Import type (defaults to TransactionImport when omitted). MonarchImport is created in the web app and ' \
-                         'the API refuses it with 422 unsupported_type. Any other type outside this list returns 422 invalid_import_type.'
+            description: 'Import type (defaults to TransactionImport when omitted). MonarchImport and MoneyForwardImport are created in the web app and ' \
+                         'the API refuses them with 422 unsupported_type. Any other type outside this list returns 422 invalid_import_type.'
           },
           account_id: {
             type: :string,
@@ -278,7 +278,7 @@ RSpec.describe 'API V1 Imports', type: :request do
         run_test!
       end
 
-      response '422', 'validation error, publish rejection, invalid_import_type, or unsupported_type (MonarchImport)' do
+      response '422', 'validation error, publish rejection, invalid_import_type, or unsupported_type (MonarchImport, MoneyForwardImport)' do
         schema oneOf: [
           { '$ref' => '#/components/schemas/ErrorResponse' },
           { '$ref' => '#/components/schemas/ErrorResponseWithImportId' }

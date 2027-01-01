@@ -89,6 +89,17 @@ class Api::V1::ImportsControllerTest < ActionDispatch::IntegrationTest
     assert_equal "unsupported_type", JSON.parse(response.body)["error"]
   end
 
+  test "refuses to create a MoneyForward import" do
+    assert_no_difference -> { @family.imports.count } do
+      post api_v1_imports_url,
+        params: { type: "MoneyForwardImport", raw_file_content: file_fixture("imports/money_forward_2026.csv").read },
+        headers: api_headers(@api_key)
+    end
+
+    assert_response :unprocessable_entity
+    assert_equal "unsupported_type", JSON.parse(response.body)["error"]
+  end
+
   test "refuses to create an import of an unknown type" do
     assert_no_difference -> { @family.imports.count } do
       post api_v1_imports_url,

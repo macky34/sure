@@ -53,6 +53,16 @@
     <% end %>
   <% end %>
 
+  <% if import.is_a?(MoneyForwardImport) %>
+    <% already_imported = import.rows_count - dry_run[:transactions] %>
+    <% if already_imported > 0 %>
+      <%= render DS::Alert.new(variant: :info, title: t(".money_forward_duplicates_title"),
+            message: t(".money_forward_duplicates_description", count: already_imported)) %>
+    <% end %>
+    <%= render DS::Alert.new(variant: :info, title: t(".money_forward_balances_title"),
+          message: t(".money_forward_balances_description")) %>
+  <% end %>
+
   <% if reused_taxonomy_count > 0 %>
     <%= render DS::Alert.new(
       variant: :info,

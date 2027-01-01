@@ -25,7 +25,7 @@ class Import::AccountMapping < Import::Mapping
     family_accounts = accounts.alphabetically.map { |account| [ account.name, account.id ] }
 
     unless key.blank?
-      family_accounts.unshift [ "Add as new account", CREATE_NEW_KEY ]
+      family_accounts.unshift [ import.new_account_option_label(key), CREATE_NEW_KEY ]
     end
 
     family_accounts
@@ -50,8 +50,7 @@ class Import::AccountMapping < Import::Mapping
       new_account.balance = 0
       new_account.import = import
       new_account.owner = import.publisher
-      new_account.currency = import.family.currency
-      new_account.accountable = Depository.new
+      new_account.assign_attributes(import.new_account_attributes(key))
     end
 
     account.auto_share_with_family! if import.family.share_all_by_default?

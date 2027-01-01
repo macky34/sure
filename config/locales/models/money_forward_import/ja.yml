@@ -1,0 +1,9 @@
+---
+ja:
+  activerecord:
+    errors:
+      models:
+        money_forward_import:
+          missing_columns: "%{number}番目のファイルに列%{columns}がありません。MoneyForward MEから書き出したファイルか確認してください。"
+          malformed_csv: "%{number}番目のファイルをCSVとして読み取れません: %{error}"
+          no_rows: "ファイルに入出金が含まれていません。MoneyForward MEで正しい期間を書き出したか確認してください。"
