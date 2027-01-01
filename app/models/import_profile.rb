@@ -6,7 +6,7 @@ class ImportProfile < ApplicationRecord
   # The types whose columns the configuration step maps. Category, merchant and
   # rule files have fixed column names, so that step has nothing to choose; the
   # others do not read a CSV through it.
-  IMPORT_TYPES = (Import::TYPES - %w[CategoryImport MerchantImport MonarchImport PdfImport QifImport RuleImport SureImport]).freeze
+  IMPORT_TYPES = (Import::TYPES - %w[CategoryImport MerchantImport MonarchImport MoneyForwardImport PdfImport QifImport RuleImport SureImport]).freeze
 
   belongs_to :family
 

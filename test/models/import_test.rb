@@ -10,8 +10,8 @@ class ImportTest < ActiveSupport::TestCase
     assert_equal "date,amount\n2024-01-01,10\n", import.reload.raw_file_str
   end
 
-  test "the API can create every import type except Monarch" do
-    assert_equal Import::TYPES - %w[MonarchImport], Import.api_creatable_types
+  test "the API can create every import type except Monarch and MoneyForward" do
+    assert_equal Import::TYPES - %w[MonarchImport MoneyForwardImport], Import.api_creatable_types
   end
 
   test "publish_later releases the claim when enqueueing raises" do

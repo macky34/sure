@@ -31,6 +31,8 @@ class Import::UploadsController < ApplicationController
       update_sure_import_upload
     elsif @import.is_a?(MonarchImport)
       update_monarch_import_upload
+    elsif @import.is_a?(MoneyForwardImport)
+      update_money_forward_import_upload
     elsif csv_valid?(csv_str)
       @import.account = import_account_id.present? ? accessible_accounts.find(import_account_id) : nil
       @import.assign_attributes(raw_file_str: csv_str, col_sep: upload_params[:col_sep])
@@ -82,10 +84,8 @@ class Import::UploadsController < ApplicationController
 
       error = if balances.blank?
         t("import.uploads.update.monarch_balances_required")
-      elsif [ balances, transactions ].compact.any? { |file| file.size > Import::MAX_CSV_SIZE }
-        t("imports.create.file_too_large", max_size: Import::MAX_CSV_SIZE / 1.megabyte)
-      elsif [ balances, transactions ].compact.any? { |file| !Import::ALLOWED_CSV_MIME_TYPES.include?(file.content_type) }
-        t("imports.create.invalid_file_type")
+      else
+        csv_files_error([ balances, transactions ].compact)
       end
 
       unless error
@@ -100,6 +100,33 @@ class Import::UploadsController < ApplicationController
 
       flash.now[:alert] = error
       render :show, status: :unprocessable_entity
+    end
+
+    def update_money_forward_import_upload
+      # A multiple file field also sends an empty string.
+      files = Array(params.fetch(:import, {}).permit(files: [])[:files]).compact_blank
+      error = files.empty? ? t("import.uploads.update.money_forward_files_required") : csv_files_error(files)
+
+      unless error
+        begin
+          @import.attach_exports!(files.map(&:read))
+          redirect_to import_clean_path(@import), notice: t("import.uploads.update.money_forward_uploaded", count: files.size)
+          return
+        rescue MoneyForwardImport::Exports::Error => e
+          error = e.message
+        end
+      end
+
+      flash.now[:alert] = error
+      render :show, status: :unprocessable_entity
+    end
+
+    def csv_files_error(files)
+      if files.any? { |file| file.size > Import::MAX_CSV_SIZE }
+        t("imports.create.file_too_large", max_size: Import::MAX_CSV_SIZE / 1.megabyte)
+      elsif files.any? { |file| !Import::ALLOWED_CSV_MIME_TYPES.include?(file.content_type) }
+        t("imports.create.invalid_file_type")
+      end
     end
 
     def set_import

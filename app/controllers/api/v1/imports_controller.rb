@@ -65,12 +65,12 @@ class Api::V1::ImportsController < Api::V1::BaseController
       }, status: :unprocessable_entity
     end
 
-    # A Monarch import combines two exports and per-account choices, which
-    # only the web import flow collects.
+    # Some imports combine several files or need choices that only the web
+    # import flow collects.
     unless type.constantize.api_creatable?
       return render json: {
         error: "unsupported_type",
-        message: "Monarch imports need per-account choices that only the web app collects. Use the import flow in the web app."
+        message: "#{type} needs steps that only the web app offers. Use the import flow in the web app."
       }, status: :unprocessable_entity
     end
     return create_sure_import(family) if type == "SureImport"

@@ -52,7 +52,7 @@ class Import < ApplicationRecord
 
   DOCUMENT_TYPES = %w[bank_statement credit_card_statement investment_statement financial_document contract other].freeze
 
-  TYPES = %w[TransactionImport TradeImport AccountImport MintImport ActualImport YnabImport MonarchImport CategoryImport RuleImport MerchantImport PdfImport QifImport SureImport].freeze
+  TYPES = %w[TransactionImport TradeImport AccountImport MintImport ActualImport YnabImport MonarchImport MoneyForwardImport CategoryImport RuleImport MerchantImport PdfImport QifImport SureImport].freeze
   # Imports that write family-wide configuration (categories, tags, rules,
   # merchants), which guests may view but not change.
   FAMILY_CONFIG_TYPES = %w[CategoryImport MerchantImport RuleImport SureImport MonarchImport].freeze
@@ -719,6 +719,16 @@ class Import < ApplicationRecord
 
   def requires_account?
     family.accounts.empty? && has_unassigned_account?
+  end
+
+  # What an account created for a name in the file starts with.
+  def new_account_attributes(_name)
+    { currency: family.currency, accountable: Depository.new }
+  end
+
+  # How the mapping step offers to create that account.
+  def new_account_option_label(_name)
+    "Add as new account"
   end
 
   # Hook for subclasses that recognise a known file format on upload

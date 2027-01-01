@@ -2630,6 +2630,7 @@ components:
           - ActualImport
           - YnabImport
           - MonarchImport
+          - MoneyForwardImport
           - CategoryImport
           - RuleImport
           - MerchantImport
@@ -2689,6 +2690,7 @@ components:
           - ActualImport
           - YnabImport
           - MonarchImport
+          - MoneyForwardImport
           - CategoryImport
           - RuleImport
           - MerchantImport
@@ -8491,6 +8493,7 @@ paths:
           - ActualImport
           - YnabImport
           - MonarchImport
+          - MoneyForwardImport
           - CategoryImport
           - RuleImport
           - MerchantImport
@@ -8537,7 +8540,7 @@ paths:
                 - "$ref": "#/components/schemas/ErrorResponseWithImportId"
         '422':
           description: validation error, publish rejection, invalid_import_type, or
-            unsupported_type (MonarchImport)
+            unsupported_type (MonarchImport, MoneyForwardImport)
           content:
             application/json:
               schema:
@@ -8577,9 +8580,9 @@ paths:
                   - QifImport
                   - SureImport
                   description: Import type (defaults to TransactionImport when omitted).
-                    MonarchImport is created in the web app and the API refuses it
-                    with 422 unsupported_type. Any other type outside this list returns
-                    422 invalid_import_type.
+                    MonarchImport and MoneyForwardImport are created in the web app
+                    and the API refuses them with 422 unsupported_type. Any other
+                    type outside this list returns 422 invalid_import_type.
                 account_id:
                   type: string
                   format: uuid
@@ -8702,9 +8705,9 @@ paths:
                   - QifImport
                   - SureImport
                   description: Import type (defaults to TransactionImport when omitted).
-                    MonarchImport is created in the web app and the API refuses it
-                    with 422 unsupported_type. Any other type outside this list returns
-                    422 invalid_import_type.
+                    MonarchImport and MoneyForwardImport are created in the web app
+                    and the API refuses them with 422 unsupported_type. Any other
+                    type outside this list returns 422 invalid_import_type.
                 account_id:
                   type: string
                   format: uuid

@@ -76,6 +76,33 @@
       <%= form.submit t(".monarch_upload_button"), disabled: @import.complete? %>
     <% end %>
   </div>
+<% elsif @import.is_a?(MoneyForwardImport) %>
+  <div class="space-y-4 mx-auto max-w-md">
+    <div class="text-center space-y-2">
+      <h1 class="text-3xl text-primary font-medium"><%= t(".money_forward_title") %></h1>
+      <p class="text-secondary text-sm"><%= t(".money_forward_description") %></p>
+    </div>
+
+    <%= render DS::Alert.new(variant: :info, title: t(".money_forward_export_title")) do %>
+      <ol class="list-decimal pl-4 space-y-1">
+        <li><%= t(".money_forward_export_step_open") %></li>
+        <li><%= t(".money_forward_export_step_download") %></li>
+        <li><%= t(".money_forward_export_step_upload") %></li>
+      </ol>
+      <p class="text-secondary">
+        <%= t(".money_forward_export_help_html",
+              link: link_to(t(".money_forward_export_help_link"), "https://support.me.moneyforward.com/hc/ja/articles/49505374073497",
+                            target: "_blank", rel: "noopener noreferrer", class: "text-link underline")) %>
+      </p>
+    <% end %>
+
+    <%= styled_form_with model: @import, scope: :import, url: import_upload_path(@import), multipart: true, class: "space-y-4" do |form| %>
+      <%= form.file_field :files, label: t(".money_forward_files_label"), accept: ".csv,text/csv", multiple: true, required: true %>
+      <p class="text-xs text-secondary"><%= t(".money_forward_files_hint") %></p>
+
+      <%= form.submit t(".money_forward_upload_button"), disabled: @import.complete? %>
+    <% end %>
+  </div>
 <% elsif @import.is_a?(QifImport) %>
   <%# ── QIF upload – fixed format, account required ── %>
   <div class="space-y-4 mx-auto max-w-md">

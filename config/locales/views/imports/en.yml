@@ -263,6 +263,10 @@ en:
         qif_account_required: Please select an account for the QIF import
         monarch_uploaded: Monarch exports uploaded.
         monarch_balances_required: Choose the Monarch balances export.
+        money_forward_files_required: Choose at least one MoneyForward ME export.
+        money_forward_uploaded:
+          one: 1 file uploaded.
+          other: "%{count} files uploaded."
       show:
         monarch_title: Upload your Monarch exports
         monarch_description: Bring your accounts, transactions and balance history over from Monarch.
@@ -277,6 +281,17 @@ en:
         monarch_transactions_label: Transactions export
         monarch_transactions_hint: Leave the transactions export out to import balance history only.
         monarch_upload_button: Upload exports
+        money_forward_title: "Upload your MoneyForward ME exports"
+        money_forward_description: "Bring your transactions, categories and transfers over from MoneyForward ME."
+        money_forward_export_title: "Download your data from MoneyForward ME"
+        money_forward_export_step_open: "With a Premium membership, open My Page in the app and choose “入出金データをダウンロード”."
+        money_forward_export_step_download: "Download one CSV file for each year."
+        money_forward_export_step_upload: "Choose all of the files below."
+        money_forward_export_help_html: "MoneyForward explains the download in %{link}."
+        money_forward_export_help_link: "its help article"
+        money_forward_files_label: "CSV files"
+        money_forward_files_hint: "You can choose several files at once. Monthly files from the web version work too, and rows that appear in more than one file are imported once."
+        money_forward_upload_button: "Upload exports"
         csv_invalid: "Must be valid CSV with headers and at least one row of data"
         drop_csv_title: Drop CSV to upload
         drop_csv_subtitle: Your file will be uploaded automatically
@@ -433,6 +448,7 @@ en:
       actual_import: "Actual import"
       ynab_import: "YNAB import"
       monarch_import: "Monarch import"
+      money_forward_import: "MoneyForward ME import"
       qif_import: "QIF import"
       category_import: "Category import"
       rule_import: "Rule import"
@@ -440,6 +456,9 @@ en:
       pdf_import: "PDF import"
       document_import: "Document import"
       sure_import: "Sure import"
+    money_forward:
+      new_account: "%{type} (new account)"
+      unmapped_account: "Choose an account for “%{account}” before importing."
     steps:
       upload: Upload
       accounts: Accounts
@@ -470,6 +489,7 @@ en:
           mint_import: "Mint"
           actual_import: "Actual"
           ynab_import: "YNAB"
+          money_forward_import: MoneyForward ME
           qif_import: "QIF"
           category_import: "Category"
           rule_import: "Rule"
@@ -499,6 +519,7 @@ en:
       tab_raw_data: Raw Data
       import_ynab: Import from YNAB
       import_monarch: Import from Monarch
+      import_money_forward: Import from MoneyForward ME
       import_accounts: Import accounts
       import_categories: Import categories
       import_merchants: Import merchants
@@ -540,6 +561,12 @@ en:
     ready:
       description: Here's a summary of the new items that will be added to your account
         once you publish this import.
+      money_forward_duplicates_title: Transactions already imported are skipped
+      money_forward_duplicates_description:
+        one: 1 transaction is already in the account from an earlier MoneyForward ME import.
+        other: "%{count} transactions are already in their accounts from an earlier MoneyForward ME import."
+      money_forward_balances_title: Set each account's balance afterwards
+      money_forward_balances_description: "The export has no account balances. After the import, enter today's balance on each new account."
       monarch_existing_names_title: Accounts with these names already exist
       monarch_existing_names_description: "You already have accounts named %{names}. Publishing creates new accounts beside them. To import into one of them instead, choose it on the Accounts step."
       monarch_conflicts_title: Some existing balances differ from Monarch
