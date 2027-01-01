@@ -14,6 +14,8 @@
     # 設置するイメージは、取り出したコミットから作られたものに固定する
     kakeibo_image_tag: ""
     kakeibo_image: ghcr.io/macky34/sure
+    # 取得元が動いたら5分以内に自分で更新する。自宅のGitLabから取得するときに使う
+    kakeibo_auto_update: false
     repo_root: "{{ playbook_dir | dirname | dirname | dirname }}"
 
     # .env のうち、このファイルで管理する値。秘密の値はここに書かない
@@ -34,37 +36,8 @@
       AI_RESPONSE_TIMEOUT: 270
 
   tasks:
-    - name: Docker があるか調べる
-      ansible.builtin.command: docker compose version
-      register: docker_check
-      changed_when: false
-      failed_when: false
-
-    - name: Docker を入れる
-      when: docker_check.rc != 0
-      block:
-        - name: Docker の配布元の鍵を置く
-          ansible.builtin.get_url:
-            url: https://download.docker.com/linux/debian/gpg
-            dest: /etc/apt/keyrings/docker.asc
-            mode: "0644"
-
-        - name: Docker の配布元を登録する
-          ansible.builtin.copy:
-            dest: /etc/apt/sources.list.d/docker.sources
-            mode: "0644"
-            content: |
-              Types: deb
-              URIs: https://download.docker.com/linux/debian
-              Suites: {{ ansible_facts['distribution_release'] }}
-              Components: stable
-              Signed-By: /etc/apt/keyrings/docker.asc
-
-        - name: Docker のパッケージを入れる
-          ansible.builtin.apt:
-            name: [docker-ce, docker-ce-cli, containerd.io, docker-compose-plugin]
-            install_recommends: false
-            update_cache: true
+    - name: Docker を用意する
+      ansible.builtin.include_tasks: docker.yml
 
     - name: Docker の中でコンテナが動くか確かめる
       ansible.builtin.command: docker run --rm redis:8 redis-server --version
@@ -163,7 +136,7 @@
         regexp: "^{{ item.key }}="
         line: "{{ item.key }}={{ item.value }}"
         mode: "0600"
-      loop: "{{ (kakeibo_settings | combine({'SURE_IMAGE_TAG': image_tag})) | dict2items }}"
+      loop: "{{ (kakeibo_settings | combine({'SURE_IMAGE_REPO': kakeibo_image, 'SURE_IMAGE_TAG': image_tag})) | dict2items }}"
 
     - name: Compose のファイルを置く
       ansible.builtin.copy:
@@ -202,6 +175,10 @@
       until: health.status == 200
       retries: 60
       delay: 5
+
+    - name: 自動で更新する
+      ansible.builtin.include_tasks: auto-update.yml
+      when: ansible_facts['service_mgr'] == 'systemd'
 
     - name: 約定メールの取り込みを入れる
       ansible.builtin.include_tasks: kabu-mail.yml

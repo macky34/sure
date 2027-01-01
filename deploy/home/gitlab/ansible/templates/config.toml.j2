@@ -1,0 +1,26 @@
+# ansible が作る。手で直しても次の更新で戻る。
+# テストが並んでいても、同期は待たせない
+concurrent = {{ runner_tests + 1 }}
+check_interval = 0
+shutdown_timeout = 0
+
+{% for name in ['test', 'sync', 'release'] %}
+[[runners]]
+  name = "{{ name }}"
+  url = "https://{{ gitlab_host }}"
+  token = "{{ runner_tokens[name] }}"
+  limit = {{ runner_tests if name == 'test' else 1 }}
+  executor = "docker"
+  tls-ca-file = "/etc/gitlab-runner/ca.crt"
+  [runners.docker]
+    image = "debian:13"
+    privileged = false
+    pull_policy = ["if-not-present"]
+{% if name == 'release' %}
+    # このVMのDockerでイメージを作る。VMのrootと同じことができるため、保護ブランチのジョブだけが使う
+    volumes = ["/var/run/docker.sock:/var/run/docker.sock"]
+{% else %}
+    volumes = ["/cache"]
+{% endif %}
+
+{% endfor %}

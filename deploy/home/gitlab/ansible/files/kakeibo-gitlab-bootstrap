@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""GitLabのプロジェクト、権限、トークンをそろえる。何度実行しても同じ状態になる。
+
+    kakeibo-gitlab-bootstrap                     全体をそろえる（ansible が呼ぶ）
+    kakeibo-gitlab-bootstrap --new-runners       Runnerを登録し直し、トークンをJSONで出す
+    kakeibo-gitlab-bootstrap --new-deploy-token  家計簿が読み取りに使うトークンを作り直し、JSONで出す
+    kakeibo-gitlab-bootstrap --set-github-token  テストの合否をGitHubに付けるトークンを入れる
+
+JSONは標準出力、経過は標準エラーに出す。
+"""
+
+import argparse
+import datetime
+import getpass
+import hashlib
+import json
+import os
+import ssl
+import subprocess
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(os.environ.get("KAKEIBO_GITLAB_DIR", "/srv/gitlab"))
+CONFIG = Path(os.environ.get("KAKEIBO_CI_CONFIG", "/etc/kakeibo-ci.json"))
+DEVELOPER, MAINTAINER = 30, 40
+SURE, SYNC = "kakeibo/sure", "kakeibo/sync"
+RENEW_BEFORE = datetime.timedelta(days=60)
+# release は保護ブランチのジョブだけが使えるRunnerとトークンの名前
+RUNNERS = {
+    "test": {"project": SURE, "run_untagged": True, "access_level": "not_protected"},
+    "sync": {"project": SYNC, "run_untagged": True, "access_level": "ref_protected"},
+    "release": {"project": SURE, "run_untagged": False, "access_level": "ref_protected", "tag_list": "release"},
+}
+
+
+def log(text):
+    print(f"[gitlab] {text}", file=sys.stderr)
+
+
+class Api:
+    def __init__(self, url, ca, token):
+        self.url = url + "/api/v4"
+        self.context = ssl.create_default_context(cafile=ca)
+        self.token = token
+
+    def __call__(self, method, path, /, missing_ok=False, **params):
+        request = urllib.request.Request(
+            self.url + path,
+            method=method,
+            data=json.dumps(params).encode() if params else None,
+            headers={"PRIVATE-TOKEN": self.token, "Content-Type": "application/json"},
+        )
+        # 自宅のGitLabなので、プロキシの設定があっても直接つなぐ
+        opener = urllib.request.build_opener(
+            urllib.request.ProxyHandler({}), urllib.request.HTTPSHandler(context=self.context)
+        )
+        try:
+            with opener.open(request, timeout=120) as response:
+                body = response.read()
+                return json.loads(body) if body else None
+        except urllib.error.HTTPError as error:
+            if error.code == 404 and missing_ok:
+                return None
+            detail = error.read(500).decode(errors="replace")
+            raise SystemExit(f"GitLabの応答が {error.code} でした: {method} {path} {detail}") from None
+
+
+def quoted(path):
+    return urllib.parse.quote(path, safe="")
+
+
+def project(path):
+    return f"/projects/{quoted(path)}"
+
+
+def rails_token():
+    """管理者の1日限りのトークンを、コンテナの中から作る。"""
+    code = (
+        "u = User.find_by_username('root'); "
+        "t = u.personal_access_tokens.create!(name: 'kakeibo-bootstrap', scopes: ['api'], "
+        "expires_at: 1.day.from_now); puts \"token=#{t.token}\""
+    )
+    out = subprocess.run(
+        ["docker", "exec", "gitlab", "gitlab-rails", "runner", code], capture_output=True, text=True, check=False
+    )
+    for line in out.stdout.splitlines():
+        if line.startswith("token="):
+            return line.removeprefix("token=")
+    raise SystemExit(f"管理者のトークンを作れませんでした: {out.stderr[-500:]}")
+
+
+def ensure_project(api, path, settings):
+    current = api("GET", project(path), missing_ok=True)
+    if current is None:
+        group = api("GET", "/groups/kakeibo", missing_ok=True)
+        if group is None:
+            group = api("POST", "/groups", name="kakeibo", path="kakeibo", visibility="private")
+        current = api(
+            "POST", "/projects", path=path.split("/")[1], namespace_id=group["id"], visibility="private",
+            default_branch="main",
+        )
+        log(f"changed: {path} を作りました")
+    wrong = {key: value for key, value in settings.items() if current.get(key) != value}
+    if wrong:
+        api("PUT", project(path), **wrong)
+        log(f"changed: {path} の設定 {', '.join(wrong)}")
+
+
+def ensure_protected_branch(api, name, push_level):
+    path = f"{project(SURE)}/protected_branches"
+    current = api("GET", f"{path}/{quoted(name)}", missing_ok=True)
+    if current:
+        levels = [level["access_level"] for level in current["push_access_levels"]]
+        if levels == [push_level] and current["allow_force_push"]:
+            return
+        api("DELETE", f"{path}/{quoted(name)}")
+    # GitHub側の巻き戻しと、以前の版への差し戻しに要るため、強制pushを許す
+    api("POST", path, name=name, push_access_level=push_level, merge_access_level=MAINTAINER, allow_force_push=True)
+    log(f"changed: {name} ブランチの保護")
+
+
+def ensure_protected_images(api):
+    """公開するイメージの名前は、release のトークンだけが書けるようにする。"""
+    path = f"{project(SURE)}/registry/protection/tag/rules"
+    existing = {rule["tag_name_pattern"] for rule in api("GET", path)}
+    for pattern in ("sha-*", "0.0.0-local.*"):
+        if pattern not in existing:
+            api(
+                "POST", path, tag_name_pattern=pattern,
+                minimum_access_level_for_push="maintainer", minimum_access_level_for_delete="maintainer",
+            )
+            log(f"changed: イメージ {pattern} の保護")
+
+
+def ensure_variable(api, path, key, value, scope="*"):
+    settings = {"value": value, "protected": True, "masked": True, "raw": True, "environment_scope": scope}
+    found = [item for item in api("GET", f"{project(path)}/variables?per_page=100") if item["key"] == key]
+    if found:
+        query = f"?filter%5Benvironment_scope%5D={quoted(found[0]['environment_scope'])}"
+        api("PUT", f"{project(path)}/variables/{key}{query}", **settings)
+    else:
+        api("POST", f"{project(path)}/variables", key=key, **settings)
+
+
+def ensure_project_token(api, name, level, scopes, store):
+    """期限が近いか、変数に入っていないトークンを作り直す。GitLabの上限は1年。"""
+    path = f"{project(SURE)}/access_tokens"
+    now = datetime.date.today()
+    active = [token for token in api("GET", f"{path}?state=active&per_page=100") if token["name"] == name]
+    fresh = [token for token in active if datetime.date.fromisoformat(token["expires_at"]) - now > RENEW_BEFORE]
+    where, key = store["path"], store["key"]
+    stored = any(item["key"] == key for item in api("GET", f"{project(where)}/variables?per_page=100"))
+    if fresh and stored:
+        return
+    expires = (now + datetime.timedelta(days=364)).isoformat()
+    created = api("POST", path, name=name, access_level=level, scopes=scopes, expires_at=expires)
+    ensure_variable(api, where, key, created["token"], store.get("scope", "*"))
+    for token in active:
+        api("DELETE", f"{path}/{token['id']}")
+    log(f"changed: {name} のトークン（期限 {expires}）")
+
+
+def ensure_sync_files(api):
+    actions = []
+    for source, target in (("sync.yml", ".gitlab-ci.yml"), ("sync.py", "sync.py")):
+        content = (ROOT / "sync" / source).read_text()
+        current = api("GET", f"{project(SYNC)}/repository/files/{quoted(target)}?ref=main", missing_ok=True)
+        if current is None:
+            actions.append({"action": "create", "file_path": target, "content": content})
+        elif current["content_sha256"] != sha256(content):
+            actions.append({"action": "update", "file_path": target, "content": content})
+    if actions:
+        api("POST", f"{project(SYNC)}/repository/commits", branch="main",
+            commit_message="Update from deploy/home/gitlab/ci [skip ci]", actions=actions)
+        log("changed: sync のファイル")
+
+
+def sha256(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def ensure_schedule(api):
+    path = f"{project(SYNC)}/pipeline_schedules"
+    if not api("GET", path):
+        api("POST", path, description="GitHubと同期", ref="refs/heads/main", cron="*/10 * * * *",
+            cron_timezone="Asia/Tokyo", active=True)
+        log("changed: 同期の予定")
+
+
+def bootstrap(api):
+    ensure_project(api, SURE, {
+        "ci_config_path": "deploy/home/gitlab/ci/sure.yml",
+        "auto_devops_enabled": False,
+        "public_jobs": False,
+        "ci_push_repository_for_job_token_allowed": False,
+        # 以前のコミットのボタンで差し戻せるようにする
+        "ci_forward_deployment_enabled": False,
+        "keep_latest_artifact": False,
+    })
+    ensure_project(api, SYNC, {"auto_devops_enabled": False, "public_jobs": False})
+    ensure_protected_branch(api, "main", DEVELOPER)
+    ensure_protected_branch(api, "production", MAINTAINER)
+    ensure_protected_images(api)
+    ensure_sync_files(api)
+    # テストのジョブは同期役の権限で動く。開発者に留め、本番のブランチとイメージには書けなくする
+    ensure_project_token(api, "sync", DEVELOPER, ["read_api", "write_repository"],
+                         {"path": SYNC, "key": "SURE_TOKEN"})
+    ensure_project_token(api, "release", MAINTAINER, ["write_repository", "read_registry", "write_registry"],
+                         {"path": SURE, "key": "RELEASE_TOKEN", "scope": "release"})
+    ensure_schedule(api)
+
+
+def new_runners(api):
+    tokens = {}
+    for name, spec in RUNNERS.items():
+        target = api("GET", project(spec["project"]))
+        for runner in api("GET", f"{project(spec['project'])}/runners?type=project_type&per_page=100"):
+            if runner["description"] == name:
+                api("DELETE", f"/runners/{runner['id']}")
+        settings = {key: value for key, value in spec.items() if key != "project"}
+        created = api("POST", "/user/runners", runner_type="project_type", project_id=target["id"],
+                      description=name, **settings)
+        tokens[name] = created["token"]
+    log("changed: Runnerを登録しました")
+    return tokens
+
+
+def new_deploy_token(api):
+    path = f"{project(SURE)}/deploy_tokens"
+    for token in api("GET", path):
+        if token["name"] == "kakeibo":
+            api("DELETE", f"{path}/{token['id']}")
+    created = api("POST", path, name="kakeibo", username="kakeibo", scopes=["read_repository", "read_registry"])
+    return {"username": created["username"], "token": created["token"]}
+
+
+def main():
+    parser = argparse.ArgumentParser(description="GitLabのプロジェクトと権限をそろえる")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--new-runners", action="store_true")
+    action.add_argument("--new-deploy-token", action="store_true")
+    action.add_argument("--set-github-token", action="store_true")
+    args = parser.parse_args()
+
+    github_token = ""
+    if args.set_github_token:
+        github_token = getpass.getpass("GitHubのトークン（画面には出ません）: ").strip()
+        if not github_token.startswith("github_pat_"):
+            raise SystemExit("github_pat_ で始まる Fine-grained token を入れてください")
+
+    host = json.loads(CONFIG.read_text())["gitlab_host"]
+    api = Api(f"https://{host}", str(ROOT / "config/ssl/ca.crt"), rails_token())
+    try:
+        if args.new_runners:
+            print(json.dumps(new_runners(api)))
+        elif args.new_deploy_token:
+            print(json.dumps(new_deploy_token(api)))
+        elif args.set_github_token:
+            ensure_variable(api, SYNC, "GITHUB_TOKEN", github_token)
+            log("保存しました。次の同期から、テストの合否がGitHubに付きます")
+        else:
+            bootstrap(api)
+    finally:
+        api("DELETE", "/personal_access_tokens/self")
+
+
+if __name__ == "__main__":
+    main()

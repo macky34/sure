@@ -1,0 +1,35 @@
+#!/bin/sh
+# 自宅の中だけで使う認証局と、GitLabのサーバー証明書を作る。期限が90日を切ったサーバー証明書は作り直す。
+#   kakeibo-gitlab-cert <GitLabのアドレスかホスト名> <フォルダ>
+set -eu
+umask 077
+host=$1
+dir=$2
+mkdir -p "$dir"
+cd "$dir"
+
+if [ ! -s ca.key ]; then
+  openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 3650 -subj "/CN=kakeibo home CA" \
+    -addext "basicConstraints=critical,CA:TRUE" -addext "keyUsage=critical,keyCertSign,cRLSign" \
+    -keyout ca.key -out ca.crt 2>/dev/null
+  echo "changed: ca"
+fi
+
+case "$host" in
+  *[!0-9.]*) name="DNS:$host"; check="-checkhost" ;;
+  *) name="IP:$host"; check="-checkip" ;;
+esac
+if [ -s server.crt ] && openssl x509 -in server.crt -noout -checkend 7776000 >/dev/null \
+  && openssl verify -CAfile ca.crt server.crt >/dev/null 2>&1 \
+  && openssl x509 -in server.crt -noout "$check" "$host" | grep -q "does match"; then
+  exit 0
+fi
+
+# ブラウザが受け付ける上限（825日）より短くする
+printf 'subjectAltName=%s\nbasicConstraints=critical,CA:FALSE\nextendedKeyUsage=serverAuth\nkeyUsage=critical,digitalSignature\n' "$name" > server.ext
+openssl req -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -subj "/CN=$host" -keyout server.key.new -out server.csr 2>/dev/null
+openssl x509 -req -in server.csr -CA ca.crt -CAkey ca.key -CAcreateserial -days 800 -extfile server.ext -out server.crt.new 2>/dev/null
+mv server.key.new server.key
+mv server.crt.new server.crt
+rm -f server.csr server.ext
+echo "changed: server"

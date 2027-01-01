@@ -1,0 +1,30 @@
+- name: 更新の service と timer を置く
+  ansible.builtin.copy:
+    dest: "/etc/systemd/system/kakeibo-update.{{ item.kind }}"
+    mode: "0644"
+    content: "{{ item.content }}"
+  loop:
+    - kind: service
+      content: |
+        [Unit]
+        Description=Update kakeibo when its source moved
+        After=docker.service network-online.target
+
+        [Service]
+        Type=oneshot
+        ExecStart=/usr/local/sbin/kakeibo-update --if-changed
+    - kind: timer
+      content: |
+        [Timer]
+        OnBootSec=5min
+        OnUnitInactiveSec=5min
+
+        [Install]
+        WantedBy=timers.target
+
+- name: 更新の timer を切り替える
+  ansible.builtin.systemd_service:
+    name: kakeibo-update.timer
+    enabled: "{{ kakeibo_auto_update }}"
+    state: "{{ 'started' if kakeibo_auto_update else 'stopped' }}"
+    daemon_reload: true

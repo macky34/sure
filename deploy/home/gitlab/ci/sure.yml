@@ -1,0 +1,181 @@
+# 自宅のGitLabで動かすテスト、イメージ作成、反映。テストの中身は .github/workflows/ci.yml に合わせる。
+# 結果は kakeibo/sync がGitHubに付ける。
+
+workflow:
+  auto_cancel:
+    on_new_commit: interruptible
+  rules:
+    # production は反映する版を指すだけなので、何も動かさない
+    - if: $CI_COMMIT_BRANCH == "production"
+      when: never
+    - if: $CI_COMMIT_BRANCH
+
+stages: [test, image, release]
+
+default:
+  interruptible: true
+  timeout: 30 minutes
+
+variables:
+  BUNDLE_PATH: $CI_PROJECT_DIR/vendor/bundle
+  BUNDLE_JOBS: "4"
+  GIT_DEPTH: "20"
+
+.ruby:
+  stage: test
+  image: ruby:3.4.13
+  cache:
+    key:
+      files: [Gemfile.lock]
+    paths: [vendor/bundle]
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y -qq --no-install-recommends libvips libpq-dev nodejs postgresql-client poppler-utils >/dev/null
+    - bundle install --quiet
+
+.database:
+  extends: .ruby
+  services:
+    - name: postgres:18
+      alias: postgres
+    - name: redis:8
+      alias: redis
+  variables:
+    POSTGRES_USER: postgres
+    POSTGRES_PASSWORD: postgres # pipelock:ignore
+    DATABASE_URL: postgres://postgres:postgres@postgres:5432 # pipelock:ignore
+    REDIS_URL: redis://redis:6379
+    RAILS_ENV: test
+    # 既定はCPUの数だけ並び、進むほどメモリを使う。VMの8GBに収まるよう、数を抑えてジョブも分ける
+    PARALLEL_WORKERS: "2"
+    PLAID_CLIENT_ID: foo
+    PLAID_SECRET: bar
+
+scan_ruby:
+  extends: .ruby
+  script:
+    - bin/brakeman --no-pager
+
+# 新しい脆弱性の公表だけで反映が止まらないよう、警告にする
+audit_ruby:
+  extends: .ruby
+  allow_failure: true
+  script:
+    - bundle exec bundler-audit check --update
+
+scan_js:
+  extends: .ruby
+  allow_failure: true
+  script:
+    - bin/importmap audit
+
+lint:
+  extends: .ruby
+  script:
+    - bin/rubocop
+
+lint_js:
+  stage: test
+  image: node:24
+  script:
+    - npm install
+    - npm run lint
+
+deploy_home:
+  stage: test
+  image: python:3.13
+  script:
+    - python3 -m unittest discover -s deploy/home/test
+
+lint_shell:
+  stage: test
+  image: koalaman/shellcheck-alpine:stable
+  script:
+    - shellcheck deploy/home/*.sh deploy/home/gitlab/*.sh deploy/home/gitlab/ansible/files/kakeibo-gitlab-cert deploy/home/test/install_e2e.sh
+
+test_unit:
+  extends: .database
+  timeout: 1 hour
+  parallel: 2
+  script:
+    - ruby script/ci/deny_provider_http.rb
+    - bin/rails db:create db:schema:load db:seed
+    - files=$(find test -name '*_test.rb' -not -path 'test/system/*' -not -path 'test/dummy/*' -not -path 'test/fixtures/*' | LC_ALL=C sort | awk -v n="$CI_NODE_TOTAL" -v i="$CI_NODE_INDEX" 'NR % n == i % n')
+    - test -n "$files"
+    - bin/rails test:prepare
+    - bin/rails test $files
+    # 暗号化のテストは、鍵があるときだけ動く
+    - if [ "$CI_NODE_INDEX" != 1 ]; then exit 0; fi
+    - export ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY=test ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY=test ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT=test
+    - files=$(grep -rl --include='*_test.rb' 'encryption_ready?' test | sort)
+    - test -n "$files"
+    - bin/rails test $files
+
+test_api_docs:
+  extends: .database
+  script:
+    - bin/rails db:create db:schema:load
+    - bundle exec rspec
+
+test_system:
+  extends: .database
+  parallel: 4
+  services:
+    - !reference [.database, services]
+    - name: selenium/standalone-chromium:latest
+      alias: selenium
+  variables:
+    SELENIUM_REMOTE_URL: http://selenium:4444
+    DISABLE_PARALLELIZATION: "true"
+  script:
+    - bin/rails db:create db:schema:load db:seed
+    - files=$(find test/system -name '*_test.rb' | LC_ALL=C sort | awk -v n="$CI_NODE_TOTAL" -v i="$CI_NODE_INDEX" 'NR % n == i % n')
+    - test -n "$files"
+    - bin/rails test:prepare
+    - bin/rails test $files
+  artifacts:
+    when: on_failure
+    paths: [tmp/screenshots]
+    expire_in: 1 week
+
+# ここから下は main だけ。release のRunnerとトークンは、保護ブランチのジョブしか使えない。
+.release:
+  image: docker:29-cli
+  tags: [release]
+  interruptible: false
+  environment:
+    name: release
+    action: prepare
+  before_script:
+    - echo "$RELEASE_TOKEN" | docker login --username release --password-stdin "$CI_REGISTRY"
+
+# 名前は deploy/home/ansible/site.yml がコンテナの中で作るときと同じにする
+build_image:
+  extends: .release
+  stage: image
+  timeout: 1 hour
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  script:
+    - VERSION=0.0.0-local.$(echo "$CI_COMMIT_SHA" | cut -c1-13)
+    - echo "$VERSION" > .sure-version
+    - docker build --build-arg "BUILD_COMMIT_SHA=$CI_COMMIT_SHA" --tag "$CI_REGISTRY_IMAGE:sha-$CI_COMMIT_SHA" --tag "$CI_REGISTRY_IMAGE:$VERSION" .
+    - docker push --quiet "$CI_REGISTRY_IMAGE:$VERSION"
+    - docker push --quiet "$CI_REGISTRY_IMAGE:sha-$CI_COMMIT_SHA"
+
+# 押すと production がこのコミットに動き、家計簿が5分以内に取りに来る。古いコミットで押せば差し戻せる。
+release:
+  extends: .release
+  stage: release
+  resource_group: production
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      when: manual
+      allow_failure: true
+  environment:
+    name: release
+    action: start
+  before_script: []
+  script:
+    - git config --global "http.$CI_SERVER_URL/.sslCAInfo" "$CI_SERVER_TLS_CA_FILE"
+    - git push --force "https://release:$RELEASE_TOKEN@$CI_SERVER_HOST/$CI_PROJECT_PATH.git" "$CI_COMMIT_SHA:refs/heads/production"

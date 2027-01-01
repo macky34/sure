@@ -1,6 +1,6 @@
 # compose.example.yml への上書き。設置先では compose.yml と同じフォルダに置かれ、自動で重ねられる。
 
-x-image: &image ghcr.io/macky34/sure:${SURE_IMAGE_TAG:?.env に SURE_IMAGE_TAG がありません}
+x-image: &image ${SURE_IMAGE_REPO:-ghcr.io/macky34/sure}:${SURE_IMAGE_TAG:?.env に SURE_IMAGE_TAG がありません}
 
 # compose.example.yml が web と worker に渡していない AI の設定。両方に同じ値が要る。
 x-ai-env: &ai_env
@@ -24,7 +24,7 @@ services:
     image: *image
     environment:
       # バックアップの復元時に使うイメージの取得元
-      SURE_IMAGE_REPO: ghcr.io/macky34/sure
+      SURE_IMAGE_REPO: ${SURE_IMAGE_REPO:-ghcr.io/macky34/sure}
 
   redis:
     image: redis:8

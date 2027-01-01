@@ -74,6 +74,8 @@ kakeibo-up
 
 コンテナの中で作ったイメージは公開されていないため、そのバックアップを別のマシンに復元するときは、先にそのマシンでも同じコミットのイメージを用意してください。
 
+自宅のGitLabでテストとイメージ作成を行い、ボタンで反映する構成は [gitlab/README.md](gitlab/README.md) にあります。
+
 ## 約定メールの取り込み
 
 `kabu-mail` は公開していません。配布物をコンテナの `/opt/kabu-mail.tar.gz` に置いて `kakeibo-update` を実行すると、`/opt/kabu-mail` に入ります。`/etc/kabumail` に `config.toml`、`imap.cred`、`sure.cred` がそろうまで、タイマーは動きません。`config.toml` の `url` は `http://127.0.0.1:3000` にします。
