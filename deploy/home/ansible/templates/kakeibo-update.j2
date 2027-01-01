@@ -1,0 +1,6 @@
+#!/bin/sh
+# フォークの {{ kakeibo_branch }} に合わせて更新する。更新の前にバックアップを取る。
+set -eu
+export LC_ALL=C.UTF-8
+exec ansible-pull -U {{ kakeibo_repo }} -C {{ kakeibo_branch }} -d /opt/kakeibo-src \
+  -i localhost, deploy/home/ansible/site.yml "$@"

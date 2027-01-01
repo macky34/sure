@@ -1,0 +1,175 @@
+# コンテナの中で ansible-pull が実行する。何度流しても同じ状態になる。
+- name: 家計簿を設置する
+  hosts: all
+  connection: local
+  gather_facts: true
+  vars:
+    kakeibo_dir: /opt/kakeibo
+    kakeibo_port: 3000
+    # 03:00 JST。sure-backup の時刻は UTC
+    kakeibo_backup_schedule: "0 18 * * *"
+    kakeibo_backup_keep_days: 14
+    kakeibo_repo: https://github.com/macky34/sure.git
+    kakeibo_branch: main
+    # 設置するイメージは、取り出したコミットから作られたものに固定する
+    kakeibo_image_tag: ""
+    kakeibo_pull: true
+    repo_root: "{{ playbook_dir | dirname | dirname | dirname }}"
+
+    # .env のうち、このファイルで管理する値。秘密の値はここに書かない
+    kakeibo_settings:
+      PORT: "{{ kakeibo_port }}"
+      SURE_LOCALES: ja,en
+      BACKUP_SCHEDULE: "{{ kakeibo_backup_schedule }}"
+      BACKUP_KEEP_DAYS: "{{ kakeibo_backup_keep_days }}"
+      OPENAI_URI_BASE: https://api.ai.sakura.ad.jp/v1
+      OPENAI_MODEL: gpt-oss-120b
+      OPENAI_SUPPORTS_PDF_PROCESSING: "false"
+      LLM_CONTEXT_WINDOW: 32768
+      LLM_MAX_RESPONSE_TOKENS: 4096
+      # 月3,000リクエストの無料枠に収めるため、1回にまとめる件数を増やし、往復を減らす
+      LLM_MAX_ITEMS_PER_CALL: 50
+      ASSISTANT_MAX_TOOL_CALL_ITERATIONS: 3
+      OPENAI_REQUEST_TIMEOUT: 60
+      AI_RESPONSE_TIMEOUT: 270
+
+  tasks:
+    - name: Docker があるか調べる
+      ansible.builtin.command: docker compose version
+      register: docker_check
+      changed_when: false
+      failed_when: false
+
+    - name: Docker を入れる
+      when: docker_check.rc != 0
+      block:
+        - name: Docker の配布元の鍵を置く
+          ansible.builtin.get_url:
+            url: https://download.docker.com/linux/debian/gpg
+            dest: /etc/apt/keyrings/docker.asc
+            mode: "0644"
+
+        - name: Docker の配布元を登録する
+          ansible.builtin.copy:
+            dest: /etc/apt/sources.list.d/docker.sources
+            mode: "0644"
+            content: |
+              Types: deb
+              URIs: https://download.docker.com/linux/debian
+              Suites: {{ ansible_facts['distribution_release'] }}
+              Components: stable
+              Signed-By: /etc/apt/keyrings/docker.asc
+
+        - name: Docker のパッケージを入れる
+          ansible.builtin.apt:
+            name: [docker-ce, docker-ce-cli, containerd.io, docker-compose-plugin]
+            install_recommends: false
+            update_cache: true
+
+    - name: Docker の中でコンテナが動くか確かめる
+      ansible.builtin.command: docker run --rm redis:8 redis-server --version
+      changed_when: false
+
+    - name: 取り出したコミットを調べる
+      ansible.builtin.command: git -C {{ repo_root }} rev-parse HEAD
+      register: head
+      changed_when: false
+      when: not kakeibo_image_tag
+
+    - name: 使うイメージを決める
+      ansible.builtin.set_fact:
+        image_tag: "{{ kakeibo_image_tag or 'sha-' ~ head.stdout }}"
+
+    # 失敗しやすい取得を先に済ませ、動いている家計簿には触れない
+    - name: イメージを取得する
+      ansible.builtin.command: docker pull --quiet ghcr.io/macky34/sure:{{ image_tag }}
+      changed_when: false
+      when: kakeibo_pull | bool
+
+    - name: 設置先のフォルダを作る
+      ansible.builtin.file:
+        path: "{{ kakeibo_dir }}"
+        state: directory
+        mode: "0700"
+
+    - name: 今の設定を調べる
+      ansible.builtin.stat:
+        path: "{{ kakeibo_dir }}/.env"
+      register: env_file
+
+    - name: 今のイメージを調べる
+      ansible.builtin.command: sed -n 's/^SURE_IMAGE_TAG=//p' {{ kakeibo_dir }}/.env
+      register: current_tag
+      changed_when: false
+      when: env_file.stat.exists
+
+    - name: 更新の前にバックアップを取る
+      ansible.builtin.command:
+        cmd: docker compose run --rm backup create
+        chdir: "{{ kakeibo_dir }}"
+      when:
+        - env_file.stat.exists
+        - current_tag.stdout | length > 0
+        - current_tag.stdout != image_tag
+
+    # 鍵を作り直すと暗号化済みのデータが読めなくなるため、初回だけ作る
+    - name: 秘密の値を作る
+      ansible.builtin.copy:
+        dest: "{{ kakeibo_dir }}/.env"
+        force: false
+        mode: "0600"
+        content: |
+          SECRET_KEY_BASE={{ lookup('ansible.builtin.password', '/dev/null', length=128, chars=['hexdigits']) | lower }}
+          POSTGRES_PASSWORD={{ lookup('ansible.builtin.password', '/dev/null', length=40, chars=['ascii_letters', 'digits']) }}
+          OPENAI_ACCESS_TOKEN=
+          TUNNEL_TOKEN=
+      no_log: true
+
+    - name: 設定を .env に書く
+      ansible.builtin.lineinfile:
+        path: "{{ kakeibo_dir }}/.env"
+        regexp: "^{{ item.key }}="
+        line: "{{ item.key }}={{ item.value }}"
+        mode: "0600"
+      loop: "{{ (kakeibo_settings | combine({'SURE_IMAGE_TAG': image_tag})) | dict2items }}"
+
+    - name: Compose のファイルを置く
+      ansible.builtin.copy:
+        src: "{{ repo_root }}/{{ item.src }}"
+        dest: "{{ kakeibo_dir }}/{{ item.dest }}"
+        mode: "0600"
+      loop:
+        - { src: compose.example.yml, dest: compose.yml }
+        - { src: deploy/home/compose.override.yml, dest: compose.override.yml }
+
+    - name: 操作用のコマンドを置く
+      ansible.builtin.template:
+        src: "{{ item }}.j2"
+        dest: "/usr/local/sbin/{{ item }}"
+        mode: "0755"
+      loop: [kakeibo-update, kakeibo-up]
+
+    - name: AIの設定と確認のコマンドを置く
+      ansible.builtin.copy:
+        src: kakeibo-sakura
+        dest: /usr/local/sbin/kakeibo-sakura
+        mode: "0755"
+
+    - name: 家計簿を起動する
+      ansible.builtin.command: /usr/local/sbin/kakeibo-up
+      register: up
+      # db-version-check は起動のたびに動くため、変更に数えない
+      changed_when: >-
+        up.stderr_lines | reject('search', 'db-version-check')
+        | select('search', '(Created|Recreated|Started|Removed)\s*$') | list | length > 0
+
+    - name: 応答を待つ
+      ansible.builtin.uri:
+        url: http://127.0.0.1:{{ kakeibo_port }}/up
+      register: health
+      until: health.status == 200
+      retries: 60
+      delay: 5
+
+    - name: 約定メールの取り込みを入れる
+      ansible.builtin.include_tasks: kabu-mail.yml

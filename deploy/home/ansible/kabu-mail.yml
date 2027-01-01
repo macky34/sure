@@ -1,0 +1,45 @@
+# kabu-mail は公開していないため、/opt/kabu-mail.tar.gz を手で置いたときだけ入れる。
+# 設定と認証情報ができるまで、タイマーは動かさない。
+- name: 約定メールの取り込みの配布物を探す
+  ansible.builtin.stat:
+    path: /opt/kabu-mail.tar.gz
+  register: kabu_archive
+
+- name: 約定メールの取り込みの設定を探す
+  ansible.builtin.stat:
+    path: "/etc/kabumail/{{ item }}"
+  loop: [config.toml, imap.cred, sure.cred]
+  register: kabu_config
+
+- name: 約定メールの取り込みを入れる
+  when: kabu_archive.stat.exists
+  block:
+    - name: 配布物を展開する
+      ansible.builtin.unarchive:
+        src: /opt/kabu-mail.tar.gz
+        dest: /opt
+        remote_src: true
+        owner: root
+        group: root
+
+    - name: 設定の置き場所を作る
+      ansible.builtin.file:
+        path: /etc/kabumail
+        state: directory
+        mode: "0755"
+
+    - name: service と timer を置く
+      ansible.builtin.copy:
+        src: "/opt/kabu-mail/deploy/{{ item }}"
+        dest: "/etc/systemd/system/{{ item }}"
+        remote_src: true
+        mode: "0644"
+      loop: [kabumail.service, kabumail.timer]
+
+    - name: タイマーを動かす
+      ansible.builtin.systemd_service:
+        name: kabumail.timer
+        enabled: true
+        state: started
+        daemon_reload: true
+      when: kabu_config.results | map(attribute='stat.exists') is all
